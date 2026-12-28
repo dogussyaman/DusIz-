@@ -1,0 +1,10 @@
+// Shared branding & environment defaults for Debug builds.
+// To rename the app later, update APP_DISPLAY_NAME here and in Release.xcconfig.
+// Supabase keys are loaded optionally from Secrets.xcconfig (git-ignored) or CI build settings.
+// Do NOT re-assign SUPABASE_URL / SUPABASE_ANON_KEY to $(...) here to avoid recursive expansion.
+
+#include? "Secrets.xcconfig"
+
+APP_DISPLAY_NAME = Rüya Rehberi
+APP_BUNDLE_IDENTIFIER = com.dreamguide.app.debug
+APP_ENVIRONMENT = development

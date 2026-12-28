@@ -1,0 +1,107 @@
+# SwiftLint Configuration for DreamGuide
+# Compatible with SwiftLint 0.65.x
+
+included:
+  - DreamGuide
+  - DreamGuideTests
+  - DreamGuideUITests
+
+excluded:
+  - .build
+  - .swiftpm
+  - DerivedData
+  - DreamGuide.xcodeproj
+  - Documentation
+
+disabled_rules:
+  - trailing_comma
+  - todo
+
+opt_in_rules:
+  - array_init
+  - closure_end_indentation
+  - closure_spacing
+  - collection_alignment
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - empty_collection_literal
+  - empty_count
+  - empty_string
+  - explicit_init
+  - fatal_error_message
+  - first_where
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - last_where
+  - modifier_order
+  - multiline_parameters
+  - overridden_super_call
+  - pattern_matching_keywords
+  - prefer_self_in_static_references
+  - redundant_nil_coalescing
+  - redundant_type_annotation
+  - sorted_first_last
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - vertical_whitespace_closing_braces
+
+line_length:
+  warning: 120
+  error: 150
+  ignores_comments: true
+  ignores_urls: true
+
+file_length:
+  warning: 400
+  error: 600
+
+type_body_length:
+  warning: 250
+  error: 400
+
+function_body_length:
+  warning: 50
+  error: 100
+
+nesting:
+  type_level:
+    warning: 3
+  function_level:
+    warning: 3
+
+identifier_name:
+  min_length:
+    warning: 2
+  max_length:
+    warning: 50
+  excluded:
+    - id
+    - x
+    - y
+
+force_cast: error
+force_try: error
+force_unwrapping: warning
+
+custom_rules:
+  no_print_statements:
+    name: "Avoid print() Statements"
+    regex: '\bprint\s*\('
+    message: "Use PrivacySafeLogger instead of print(). Never log dream content or personal data."
+    severity: error
+  no_raw_hex_colors_in_views:
+    name: "Avoid Hardcoded Hex Colors Outside DesignSystem"
+    regex: 'Color\(hex:\s*"'
+    excluded: "DreamGuide/Core/DesignSystem/Colors/.*"
+    message: "Use ColorTokens instead of hardcoded hex color values."
+    severity: warning
+  no_service_role_key:
+    name: "Forbidden Supabase service_role Key Reference"
+    regex: 'service_role'
+    message: "The Supabase service_role key must NEVER be referenced or bundled in the iOS client."
+    severity: error
+  no_direct_openai_or_ai_key:
+    name: "Forbidden Direct AI Provider Key"
+    regex: '(sk-[a-zA-Z0-9]{20,}|AIza[0-9A-Za-z_-]{35})'
+    message: "API secret keys must NEVER be committed to source code."
+    severity: error

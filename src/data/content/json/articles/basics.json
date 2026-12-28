@@ -1,0 +1,257 @@
+[
+  {
+    "id": "art-what-is-dream",
+    "slug": "ruya-nedir",
+    "categoryId": "cat-basics",
+    "title": "Rüya nedir?",
+    "summary": "Rüya; uyku sırasında zihnin kendi içinden ürettiği görsel, işitsel, duygusal ve düşünsel deneyimlerin bütünüdür.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Rüya, dış dünyadan gelen uyaranların büyük ölçüde azaldığı uyku hâlinde beynin ürettiği öznel bir deneyimdir. Çoğunlukla görüntülerle hatırlansa da sesler, duygular, mekân hissi ve kısa düşünceler de rüyanın doğal parçalarıdır.",
+          "En canlı ve hikâye bütünlüğü yüksek rüyalar genellikle REM (hızlı göz hareketleri) uykusunda görülür; ancak yüksek yoğunluklu EEG araştırmaları NREM uykusunda da daha sade, kısa ve düşünce benzeri rüyaların ortaya çıkabildiğini göstermiştir."
+        ]
+      },
+      {
+        "heading": "Bilimsel çerçeve",
+        "paragraphs": [
+          "Uyku bilimi rüyaları kehanet ya da gizli şifreler olarak değil, uyuyan beynin hafıza ağlarını, duygusal izleri ve duyusal imgeleri birleştirme biçimi olarak ele alır. Rüyaların kesin tek bir işlevi hakkında bilim dünyasında tam uzlaşı yoktur; duygusal düzenleme, hafıza işleme ve tehdit simülasyonu gibi hipotezler birlikte değerlendirilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Rüyalar yalnızca görüntülerden ibaret değildir; duygu, ses ve düşünce de içerir.",
+      "Hem REM hem NREM uykusunda rüya deneyimi oluşabilir.",
+      "Bilimsel yaklaşım rüyaları beyin etkinliği ve bellek süreçleriyle inceler."
+    ],
+    "tags": ["rüya", "tanım", "rem", "nrem", "temel bilgi"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-nrem-dreaming", "fact-dreaming-neurophysiology"],
+    "relatedArticleIds": ["art-dream-formation", "art-rem-nrem"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-ninds-sleep", "src-siclari-2017", "src-nir-tononi-2010"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-dream-formation",
+    "slug": "ruyalarin-olusumu",
+    "categoryId": "cat-basics",
+    "title": "Rüyalar nasıl oluşur?",
+    "summary": "Beyin sapı, talamus ve korteks arasındaki aktivite, gün içi anılar ve duygusal izlerle birleşerek rüyaları oluşturur.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Uyku sırasında beyin tamamen kapanmaz; özellikle REM evresinde duyusal ve duygusal bölgeler oldukça aktif hâle gelir. Talamustan kortekse iletilen sinyaller, dışarıdan gerçek bir görüntü gelmeden de canlı sahnelerin algılanmasına zemin hazırlar.",
+          "Mantıklı değerlendirme, zaman kontrolü ve eleştirel süzgeçle ilişkili prefrontal korteks etkinliği bu evrede görece azalır. Bu dengesizlik, rüyalardaki ani mekân değişimlerini, gerçek dışı olasılıkları ve çağrışımsal geçişleri açıklamaya yardımcı olur."
+        ]
+      },
+      {
+        "heading": "Günlük yaşamın etkisi",
+        "paragraphs": [
+          "Rüya içeriği sıklıkla yakın tarihli deneyimler, uzun süreli anılar ve gündelik kaygıların bir karışımıdır. Tek bir kesin kuram olmasa da araştırmacılar, rüyaların uyanıklık izlerinin uyku sırasında yeniden örgütlenmesiyle ortaya çıktığını kabul eder."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Duyusal ve duygusal merkezler aktifken mantıksal denetim bölgeleri daha pasiftir.",
+      "Yakın tarihli anılar ve eski hafıza izleri yeni sahneler hâlinde birleşir.",
+      "Rüya oluşumunu tek bir teori yerine birden çok bilimsel model birlikte açıklar."
+    ],
+    "tags": ["oluşum", "beyin", "korteks", "prefrontal", "nörobilim"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-dreaming-neurophysiology", "fact-rem-dream-activity"],
+    "relatedArticleIds": ["art-brain-during-dreams", "art-what-is-dream"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-nir-tononi-2010", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-does-everyone-dream",
+    "slug": "her-insan-ruya-gorur-mu",
+    "categoryId": "cat-basics",
+    "title": "Her insan rüya görür mü?",
+    "summary": "Çoğu insan her gece birden fazla rüya görür; ancak herkes sabah bunları hatırlayamaz.",
+    "sections": [
+      {
+        "paragraphs": [
+          "“Ben hiç rüya görmüyorum” ifadesi gündelik hayatta sık duyulur. Oysa uyku laboratuvarı bulguları, insanların büyük çoğunluğunun gece boyunca her REM döneminde ve bazı NREM dönemlerinde rüya deneyimi yaşadığını gösterir.",
+          "Bu konudaki ilginç kanıtlardan biri, hayatı boyunca rüya görmediğini söyleyen ancak REM uyku davranış bozukluğu (RBD) olan bireylerin incelendiği çalışmalardır. Bu kişiler uyurken rüya senaryolarıyla uyumlu hareketler sergileyebilmiş; yani rüyanın oluşmadığı değil, uyanıklık belleğine aktarılmadığı anlaşılmıştır."
+        ]
+      },
+      {
+        "heading": "İstisnai nörolojik durumlar",
+        "paragraphs": [
+          "Belirli beyin bölgelerini etkileyen ağır hasarlar veya bazı ilaçlar rüya bildirimlerini ya da REM süresini azaltabilir. Ancak sağlıklı bireylerde rüya hatırlamamak neredeyse her zaman hatırlama mekanizmasıyla ilgilidir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Rüya hatırlamamak hiç rüya görmemek anlamına gelmez.",
+      "Klinik çalışmalar, rüya görmediğini düşünen kişilerde de rüya etkinliği bulunduğunu göstermiştir.",
+      "Uyanma anı ve dikkat alışkanlığı hatırlama oranını belirgin şekilde etkiler."
+    ],
+    "tags": ["her insan", "hatırlama", "rbd", "uyku"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-non-dreamers-do-dream", "fact-dream-recall-brain"],
+    "relatedArticleIds": ["art-dream-recall", "art-dream-journal-guide"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-herlin-2015", "src-eichenlaub-2014"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-dream-recall",
+    "slug": "ruyalari-hatirlama-ve-unutma",
+    "categoryId": "cat-basics",
+    "title": "Rüyalar neden unutulur?",
+    "summary": "Rüyaların çoğu uyandıktan dakikalar içinde silinir; beyin kimyası, uyanma zamanı ve bireysel dikkat farkları belirleyicidir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "İnsanlar gece boyunca birkaç farklı rüya görmesine karşın sabah yalnızca küçük bir bölümünü ya da hiçbirini hatırlamayabilir. Uykudan uyanıklığa geçişte kısa süreli belleğin uzun süreli belleğe aktarılmasını sağlayan bazı nörokimyasal süreçler henüz tam uyanıklık düzeyine ulaşmamış olur.",
+          "Ayrıca bireyler arasında da belirgin farklar vardır. Yapılan nörogörüntüleme çalışmaları, rüyalarını sık hatırlayan kişilerin belirli beyin bölgelerinde dinlenme hâlinde dahi daha yüksek aktivite sergilediğini ve gece içinde dış seslere daha kolay kısa uyanıklık tepkileri verebildiğini göstermiştir."
+        ]
+      },
+      {
+        "heading": "Unutmayı yavaşlatan basit alışkanlıklar",
+        "paragraphs": [
+          "Bir rüyanın tam ortasında veya REM evresinin sonunda uyanmak hatırlamayı kolaylaştırır. Uyandıktan hemen sonra birkaç saniye gözleri kapalı tutup sahneyi zihinde özetlemek ve kısa anahtar kelimelerle kaydetmek bellek izini güçlendirebilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Uyanma anındaki beyin kimyası rüyanın uzun süreli belleğe geçişini zorlaştırır.",
+      "Gece içi kısa uyanmalar hatırlama sıklığını artırabilir.",
+      "İlk dakikalarda kısa not tutmak hatırlama becerisini destekler."
+    ],
+    "tags": ["hatırlama", "unutma", "uyanma", "bellek", "günlük"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-dream-recall-brain", "fact-non-dreamers-do-dream"],
+    "relatedArticleIds": ["art-does-everyone-dream", "art-dream-journal-guide"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-eichenlaub-2014", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-how-long-dreams-last",
+    "slug": "ruyalar-ne-kadar-surer",
+    "categoryId": "cat-basics",
+    "title": "Rüyalar ne kadar sürer?",
+    "summary": "Yaygın şehir efsanesinin aksine rüyalar birkaç saniyede parlayıp bitmez; dakikalarca hatta sabaha doğru onlarca dakika sürebilir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Eski popüler inanışlardan biri rüyaların yalnızca uyanma anındaki birkaç saniyede oluştuğunu öne sürer. Ancak 1957'den bu yana yürütülen laboratuvar uyanma çalışmaları ve bilinçli rüya deneyleri bu iddiayı desteklememektedir.",
+          "İlk gece döngülerindeki REM dönemleri kısayken (ör. 5–10 dakika), sabaha yaklaşıldığında REM evreleri belirgin biçimde uzar ve tipik olarak 20 ila 45 dakika arasında sürebilir. Katılımcıların rüya uzunluğuna dair tahminleri de çoğu zaman içinde bulundukları REM süresinin uzunluğuyla paralel seyreder."
+        ]
+      },
+      {
+        "heading": "Bir gecedeki toplam süre",
+        "paragraphs": [
+          "Sağlıklı bir yetişkin gecelik uykusunun yaklaşık %20–25'ini REM uykusunda geçirir. Yedi ila sekiz saatlik bir uykuda bu, farklı döngülere yayılmış yaklaşık 90–120 dakikalık toplam REM süresi anlamına gelir; buna NREM'deki kısa rüya parçaları dahil değildir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "“Rüyalar sadece birkaç saniye sürer” inanışı bilimsel olarak desteklenmez.",
+      "REM dönemleri gecenin sonuna doğru uzar ve 20–45 dakikaya ulaşabilir.",
+      "Toplam REM süresi bir yetişkinde gecede ortalama 90–120 dakika civarındadır."
+    ],
+    "tags": ["süre", "rem", "dakika", "zaman", "mit"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "evidenceSummary": "Laboratuvar uyanma ve bilinçli rüya zamanlama çalışmaları rüyaların dakikalarca sürdüğünü destekler.",
+    "scienceFactIds": ["fact-rem-dream-activity", "fact-sleep-cycles-overview", "fact-lucid-dream-time"],
+    "relatedArticleIds": ["art-max-dream-duration", "art-time-perception-in-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-dement-kleitman-1957", "src-ninds-sleep", "src-erlacher-2014"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-max-dream-duration",
+    "slug": "bir-ruya-en-fazla-ne-kadar-surebilir",
+    "categoryId": "cat-basics",
+    "title": "Bir rüya en fazla ne kadar sürebilir?",
+    "summary": "Sağlıklı uyku mimarisinde tek bir REM dönemi sabaha doğru 45–60 dakikaya yaklaşabilir; kesin bir üst biyolojik sınır rakamı yoktur.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Rüya süresine dair evrensel tek bir “maksimum dakika” sınırı belirlenmemiştir. Normal uyku döngüsünde gecenin son REM evreleri çoğu yetişkinde 20–45 dakika sürerken, iyi dinlenmiş veya uyku borcu sonrası telafi yaşayan bireylerde bu süre zaman zaman bir saate yaklaşabilir.",
+          "Uyku yoksunluğu, bazı ilaçların bırakılması veya uyku düzensizliği sonrasında görülen “REM rebound” (REM telafisi) dönemlerinde REM evreleri normalden daha yoğun ve uzun seyredebilir."
+        ]
+      },
+      {
+        "heading": "REM süresi ile tek bir rüya hikâyesi farkı",
+        "paragraphs": [
+          "Polisomnografi bir kişinin fizyolojik olarak ne kadar süre REM uykusunda kaldığını ölçer; ancak bu sürenin tek ve kesintisiz bir senaryoyla mı yoksa birkaç farklı kısa rüya parçasıyla mı dolduğunu tek başına kesinleştiremez."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Tek bir rüya için kesin bir biyolojik üst süre kuralı yoktur.",
+      "Sabah REM evreleri olağan koşullarda 20–45 dakika, bazen 60 dakikaya yakın sürebilir.",
+      "Fizyolojik REM süresi ile kesintisiz hikâye süresi aynı şey değildir."
+    ],
+    "tags": ["maksimum süre", "rem rebound", "süre", "döngü"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "evidenceSummary": "Kesin bir biyolojik tavan rakamı yerine olağan REM evresi aralıkları ve fizyolojik ölçüm sınırları esas alınır.",
+    "scienceFactIds": ["fact-sleep-cycles-overview", "fact-longest-rem-record-caveat"],
+    "relatedArticleIds": ["art-longest-dream-known", "art-how-long-dreams-last"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-ninds-sleep", "src-dement-kleitman-1957"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-longest-dream-known",
+    "slug": "en-uzun-ruya-hakkinda-bilinenler",
+    "categoryId": "cat-basics",
+    "title": "En uzun rüya hakkında bilinenler",
+    "summary": "Popüler kültürde anılan 3 saat 8 dakikalık rekor bir REM evresi ölçümüdür; tek bir rüya hikâyesinin kanıtı değildir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "İnternette “dünyanın en uzun rüyası” başlığıyla sıkça paylaşılan bilgi, 29 Nisan 1994'te Seattle'daki Puget Sound Sleep Disorder Center'da David Powell üzerinde polisomnografi ile kaydedilen 3 saat 8 dakikalık kesintisiz REM uykusu dönemine dayanır. Bu kayıt Guinness Dünya Rekorları'nda “en uzun kaydedilen rüya” olarak listelenir."
+        ]
+      },
+      {
+        "heading": "Neden temkinli okunmalıdır?",
+        "paragraphs": [
+          "Bu veri hakemli bir bilimsel dergide yayımlanmış genel bir nüfus araştırması değil, nadir bir tekil uyku laboratuvarı kaydıdır. Daha önemlisi, EEG/EOG/EMG ölçümleri bir kişinin REM evresinde kaldığını doğrular; fakat zihnin o 3 saat boyunca tek ve kesintisiz bir rüya senaryosu mu gördüğünü yoksa birden çok farklı sahneye mi geçtiğini nesnel olarak kanıtlayamaz.",
+          "Bu nedenle uyku bilimi açısından böyle uç örnekleri insan uykusunun normal standardı olarak değil, istisnai bir fizyolojik kayıt olarak değerlendirmek en doğru yaklaşımdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "1994 tarihli 3 saat 8 dakikalık kayıt bir REM evresi ölçümüdür.",
+      "Hakemli bilimsel norm değil, nadir bir uç laboratuvar kaydıdır.",
+      "REM evresi uzunluğu tek bir kesintisiz rüya hikâyesi anlamına gelmez."
+    ],
+    "tags": ["en uzun rüya", "rekor", "guinness", "rem", "eleştirel okuma"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "evidenceSummary": "Bu kayıt hakemli bir çalışma değildir; popüler başlıklarla bilimsel ölçüm arasındaki ayrım açıkça korunmalıdır.",
+    "scienceFactIds": ["fact-longest-rem-record-caveat", "fact-sleep-cycles-overview"],
+    "relatedArticleIds": ["art-max-dream-duration", "art-how-long-dreams-last"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-guinness-rem-1994", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  }
+]

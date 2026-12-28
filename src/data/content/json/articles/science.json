@@ -1,0 +1,248 @@
+[
+  {
+    "id": "art-rem-nrem",
+    "slug": "rem-ve-nrem-uykusu",
+    "categoryId": "cat-science",
+    "title": "REM ve NREM uykusu",
+    "summary": "İnsan uykusu fiziksel onarımın öne çıktığı NREM ile canlı rüyaların ve hızlı göz hareketlerinin görüldüğü REM evrelerinden oluşur.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Uyku tekdüze bir pasiflik hâli değildir; gece boyunca NREM (Non-Rapid Eye Movement) ve REM (Rapid Eye Movement) adı verilen iki farklı fizyolojik durum arasında düzenli geçişler yaşanır.",
+          "NREM üç evreye ayrılır: N1 uykuya hafif geçiş, N2 kalp atışı ve solunumun yavaşladığı orta derinlikteki uyku, N3 ise bağışıklık ve fiziksel yenilenme açısından kritik olan derin uykudur."
+        ]
+      },
+      {
+        "heading": "REM evresinin özellikleri",
+        "paragraphs": [
+          "REM uykusunda beyin aktivitesi belirgin biçimde artar ve uyanıklık dönemine benzer dalgalar gözlenir. Gözler kapalı kapaklar altında hızla hareket eder; büyük istemli kaslar ise geçici olarak gevşer (kas atonisi). Bu doğal koruma mekanizması rüyaların fiziksel olarak hareketle oynanmasını önler."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "NREM uykusu fiziksel onarım ve derin dinlenme için temeldir.",
+      "REM yetişkin uykusunun yaklaşık %20–25'ini oluşturur.",
+      "Geçici kas gevşemesi rüya sırasında yaralanmayı önler."
+    ],
+    "tags": ["rem", "nrem", "evreler", "kas atonisi", "uyku"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-sleep-cycles-overview", "fact-rem-dream-activity"],
+    "relatedArticleIds": ["art-sleep-cycles", "art-brain-during-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-ninds-sleep", "src-dement-kleitman-1957"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-sleep-cycles",
+    "slug": "uyku-donguleri",
+    "categoryId": "cat-science",
+    "title": "Uyku evreleri ve döngüleri",
+    "summary": "Bir yetişkin gecede ortalama 90–100 dakikalık 4 ila 6 uyku döngüsü tamamlar; sabaha doğru REM payı büyür.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Normal bir gece uykusunda beyin N1, N2, N3 ve REM evrelerini döngüsel olarak tekrarlar. Her döngü ortalama 90–100 dakika sürer; fakat bu süre kişiden kişiye ve geceden geceye değişiklik gösterebilir.",
+          "Gecenin ilk yarısında derin NREM (N3) uykusunun süresi daha uzundur. Sabaha yaklaştıkça derin uyku kısalır ve REM dönemleri belirgin şekilde uzar. Bu yüzden sabah saatlerinde uyanıldığında rüyalar daha net ve uzun hatırlanır."
+        ]
+      },
+      {
+        "heading": "Kesintisiz döngülerin önemi",
+        "paragraphs": [
+          "Sık bölünen uyku, evreler arasındaki doğal geçişi bozarak gün içi dikkat, duygusal denge ve genel dinlenmişlik hissini olumsuz etkileyebilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Tipik bir döngü yaklaşık 90–100 dakika sürer.",
+      "İlk yarıda derin NREM, sabaha doğru ise REM daha uzundur.",
+      "Düzenli uyku saatleri sağlıklı döngü mimarisini destekler."
+    ],
+    "tags": ["uyku evreleri", "döngü", "90 dakika", "n1", "n2", "n3"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-sleep-cycles-overview", "fact-nrem-dreaming"],
+    "relatedArticleIds": ["art-rem-nrem", "art-sleep-schedule-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-ninds-sleep", "src-medlineplus-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-brain-during-dreams",
+    "slug": "beyin-ruya-sirasinda-ne-yapar",
+    "categoryId": "cat-science",
+    "title": "Beyin rüya sırasında ne yapar?",
+    "summary": "Rüya görürken duyusal ve duygusal devreler yoğun biçimde çalışırken mantıksal denetim bölgeleri daha düşük etkinlik gösterir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Görüntüleme ve yüksek yoğunluklu EEG araştırmaları, rüya deneyimi sırasında özellikle görsel-uzamsal korteksin ve duygularla ilişkili limbik ağların oldukça aktif olduğunu ortaya koyar.",
+          "Buna karşılık planlama, gerçeklik testi ve zamansal tutarlılıktan sorumlu prefrontal korteks alanları REM uykusunda genellikle daha düşük aktivite gösterir. Bu yüzden rüya içinde olağan dışı olaylar o an son derece doğal gibi hissedilebilir."
+        ]
+      },
+      {
+        "heading": "REM dışı beyin etkinliği",
+        "paragraphs": [
+          "Beynin arka bölgelerinde düşük frekanslı dalgaların azaldığı kısa dönemler, NREM uykusunda da rüya bildirimleriyle ilişkili bulunmuştur; yani rüya yalnızca tek bir uyku evresinin ürünü değildir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Duyusal ve duygusal ağlar aktif, mantıksal denetim merkezleri daha pasiftir.",
+      "Prefrontal aktivitenin düşüklüğü rüyanın gerçek dışı kabulünü açıklar.",
+      "Arka beyin bölgelerindeki etkinlik değişimi NREM rüyalarıyla da ilişkilidir."
+    ],
+    "tags": ["beyin", "eeg", "limbik sistem", "prefrontal", "nörobilim"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-dreaming-neurophysiology", "fact-nrem-dreaming"],
+    "relatedArticleIds": ["art-dream-formation", "art-memory-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-nir-tononi-2010", "src-siclari-2017"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-memory-dreams",
+    "slug": "uyku-ve-hafiza",
+    "categoryId": "cat-science",
+    "title": "Rüyalar ve hafıza",
+    "summary": "Uyku, gün içinde edinilen bilgilerin seçilip pekiştirilmesini ve eski anı ağlarıyla ilişkilendirilmesini destekler.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Hafıza pekiştirme süreci yalnızca tek bir uyku evresinde gerçekleşmez. Derin NREM uykusu özellikle olgusal bilgilerin ve öğrenilen becerilerin düzenlenmesine katkı sağlarken, REM uykusu yeni izlerin eski anılar ve duygusal bağlamla bütünleşmesine destek olur.",
+          "Bu yeniden örgütlenme sırasında gün içinde karşılaşılan küçük bir detay, yıllar öncesinden kalma bir mekân ya da kişiyle birleşerek rüyada beklenmedik sahnelere dönüşebilir."
+        ]
+      },
+      {
+        "heading": "Yetersiz uykunun bedeli",
+        "paragraphs": [
+          "Sürekli kısa veya bölünmüş uyku dikkat, odaklanma ve yeni bilgiyi hatırlama üzerinde doğrudan olumsuz etki yaratır. Düzenli uyku hijyeni bilişsel sağlığın temel parçasıdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "NREM ve REM evreleri hafıza pekiştirmede birbirini tamamlar.",
+      "Rüyalar yeni ve eski anı parçalarını aynı sahnede birleştirebilir.",
+      "Yetersiz uyku öğrenme ve dikkat performansını zayıflatır."
+    ],
+    "tags": ["hafıza", "öğrenme", "pekiştirme", "nrem", "rem"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-sleep-cycles-overview", "fact-animal-rem-replay"],
+    "relatedArticleIds": ["art-emotions-dreams", "art-sleep-schedule-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-ninds-sleep", "src-medlineplus-sleep", "src-louie-wilson-2001"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-emotions-dreams",
+    "slug": "duygular-ve-ruyalar",
+    "categoryId": "cat-science",
+    "title": "Rüyalar ve duygular",
+    "summary": "REM uykusu, gün içindeki duygusal deneyimlerin daha sakin bir beyin ortamında işlenmesine ve dengelenmesine destek olur.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Duygular rüyaların en belirgin yapı taşlarındandır. Derleme araştırmaları, uyku — özellikle REM evreleri — sırasında duygusal beyin devrelerinin yoğun biçimde çalıştığını ve stresle ilişkili bazı kimyasal ileticilerin düzeyinin düştüğünü göstermektedir.",
+          "Bu ortam, gün içinde gerginlik yaratan yaşantıların duygusal yoğunluğunun yumuşatılmasına katkı sağlayabilir. Buna karşılık kronik uyku eksikliği olumsuz duygulara karşı hassasiyeti artırır."
+        ]
+      },
+      {
+        "heading": "Sağlıklı bakış açısı",
+        "paragraphs": [
+          "Bir rüyada yoğun kaygı veya üzüntü hissetmek tek başına bir psikolojik ya da tıbbi teşhis anlamına gelmez; ancak kendi duygusal yükünü fark etmek için değerli bir gözlem fırsatı sunabilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Sağlıklı REM uykusu duygusal düzenlemeye katkı sağlar.",
+      "Uyku yoksunluğu stres ve olumsuz duygu tepkilerini büyütebilir.",
+      "Rüyalar tek başına klinik teşhis aracı değildir."
+    ],
+    "tags": ["duygu", "duygusal düzenleme", "rem", "psikoloji"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-sleep-emotional-regulation"],
+    "relatedArticleIds": ["art-stress-dreams", "art-role-of-emotions-in-interpretation"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-goldstein-walker-2014", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-stress-dreams",
+    "slug": "stresin-ruyalara-etkisi",
+    "categoryId": "cat-science",
+    "title": "Stresin rüyalara etkisi",
+    "summary": "Yüksek stres ve belirsizlik dönemleri rüyaların duygusal yoğunluğunu, uyanma sıklığını ve kâbus olasılığını artırabilir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "İş yükü, sınav, ilişki değişiklikleri veya uzun süreli kaygı dönemlerinde uykunun bölünme sıklığı artar. Daha sık uyanmak hem rüyaları daha fazla hatırlamamıza hem de daha canlı, gergin temalı rüyalar bildirmemize yol açabilir.",
+          "Stres doğrudan belirli bir sembolü üretmez; ancak tehdit algısı, gecikme, kaçış ya da çaresizlik gibi duygusal tonların rüyalarda daha baskın hâle gelmesine zemin hazırlar."
+        ]
+      },
+      {
+        "heading": "Yatış öncesi sakinleşme",
+        "paragraphs": [
+          "Düzenli uyku saati, yatmadan önce ekran süresini ve geç saat kafeinini azaltmak, zihindeki ertesi gün listelerini kâğıda dökmek uyku kalitesini ve gece sakinliğini destekler. Stres kaynaklı kâbuslar uzun sürüyorsa profesyonel destek alınmalıdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Stres uyku bölünmesini ve duygusal yoğunluklu rüyaları artırabilir.",
+      "Gerginlik rüyalara tek bir sabit sembol değil, genel bir duygu tonu taşır.",
+      "Yatmadan önce gevşeme rutini uyku bütünlüğünü destekler."
+    ],
+    "tags": ["stres", "kaygı", "uyku kalitesi", "kâbus"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-sleep-emotional-regulation", "fact-nightmare-irt-guideline"],
+    "relatedArticleIds": ["art-why-nightmares", "art-sleep-schedule-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-goldstein-walker-2014", "src-aasm-nightmares", "src-medlineplus-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-sleep-schedule-dreams",
+    "slug": "uyku-duzeninin-ruyalara-etkisi",
+    "categoryId": "cat-science",
+    "title": "Uyku düzeninin rüyalara etkisi",
+    "summary": "Düzensiz uyku saatleri ve uyku borcu REM dağılımını değiştirerek alışılmadık derecede canlı rüyalara yol açabilir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Vücudun biyolojik saati (sirkadiyen ritim) uyku evrelerinin gece boyunca nasıl sıralanacağını etkiler. Her gün çok farklı saatlerde yatıp kalkmak, vardiyalı çalışma veya hafta içi biriken uyku borcunu hafta sonu telafi etmeye çalışmak REM evrelerinin zamanlamasını değiştirebilir.",
+          "Yetersiz uyunan gecelerin ardından gelen uzun telafi uykusunda beyin REM oranını artırır (REM telafisi). Bu durum, insanların hafta sonu veya tatil sabahlarında çok daha uzun, canlı ve ilginç rüyalar hatırlamasının yaygın bir açıklamasıdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Düzenli yatış ve kalkış saatleri dengeli bir REM/NREM dağılımını destekler.",
+      "Uyku borcu sonrası telafi uykuları daha canlı rüyalara eşlik edebilir.",
+      "Hafta sonu uzun sabah uykuları en uzun REM döngülerine denk gelir."
+    ],
+    "tags": ["uyku düzeni", "sirkadiyen ritim", "rem telafisi", "uyku hijyeni"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-sleep-cycles-overview"],
+    "relatedArticleIds": ["art-sleep-cycles", "art-stress-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-medlineplus-sleep", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  }
+]

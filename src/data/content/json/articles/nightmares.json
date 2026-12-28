@@ -1,0 +1,248 @@
+[
+  {
+    "id": "art-nightmares",
+    "slug": "kabuslar",
+    "categoryId": "cat-nightmares",
+    "title": "Kâbus nedir?",
+    "summary": "Kâbus, çoğunlukla yoğun korku veya tehdit hissiyle kişiyi uykudan uyandıran canlı ve rahatsız edici rüyadır.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Uyku tıbbında “kötü rüya” ile “kâbus” birbirinden ayrılır: kötü rüya rahatsız edici olsa da kişiyi her zaman uyandırmaz; kâbus ise çoğunlukla tehlike, korku veya yoğun kaygı duygusuyla uykuyu böler.",
+          "REM dönemleri sabaha doğru uzadığı için klasik kâbuslar en sık gecenin son üçte birinde görülür. Uyanıldığında rüyanın ayrıntıları ve duygusal gerilimi genellikle net biçimde hatırlanır."
+        ]
+      },
+      {
+        "heading": "Ne zaman uzman desteği düşünülmeli?",
+        "paragraphs": [
+          "Ara sıra kâbus görmek oldukça yaygındır. Kâbuslar çok sık yaşanıyor, uyumaktan kaçınmaya yol açıyor ve gün içinde belirgin yorgunluk ya da sıkıntı yaratıyorsa bir uyku uzmanına veya sağlık profesyoneline danışılması önerilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Kâbus genellikle kişiyi korku veya tehdit hissiyle uyandıran rüyadır.",
+      "Çoğunlukla gecenin son bölümündeki uzun REM evrelerinde ortaya çıkar.",
+      "Sık tekrar eden ve yaşam kalitesini etkileyen kâbuslarda uzman desteği önemlidir."
+    ],
+    "tags": ["kâbus", "korku", "uyku bölünmesi", "rem", "parasomnia"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-nightmare-irt-guideline", "fact-sleep-cycles-overview"],
+    "relatedArticleIds": ["art-why-nightmares", "art-recurring-nightmares"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-aasm-nightmares", "src-morgenthaler-2018"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-why-nightmares",
+    "slug": "neden-kabus-goruruz",
+    "categoryId": "cat-nightmares",
+    "title": "Neden kâbus görürüz?",
+    "summary": "Yoğun stres, uyku düzensizliği, travmatik deneyimler ve bazı ilaç değişiklikleri kâbus sıklığını artırabilir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Kâbusların tek bir nedeni yoktur. Günlük stres, yüksek kaygı, düzensiz uyku veya uyku yoksunluğu sonrasında gelen telafi dönemleri kâbus görme ihtimalini artırabilir. Bazı kişilerde travma sonrası stres ya da bazı ilaçların (ör. belirli antidepresanlar veya tansiyon ilaçları) etkileri de kâbuslarla ilişkili olabilir.",
+          "Yatmadan hemen önce ağır korku içerikleri izlemek veya zihni yüksek uyarılmışlıkta tutmak bazı hassas kişilerde gece duygusal tonu olumsuz etkileyebilir."
+        ]
+      },
+      {
+        "heading": "Destekleyici alışkanlıklar",
+        "paragraphs": [
+          "Düzenli bir uyku rutini, sakinleştirici yatış öncesi alışkanlıklar ve gün içi stresi yönetmeye yönelik yöntemler yarar sağlayabilir. Tıbbi veya ilaç kaynaklı bir nedenden şüphelenildiğinde doktor bilgisi olmadan ilaç değişikliği yapılmamalıdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Stres, uyku yoksunluğu ve travma kâbus riskini artırabilir.",
+      "Kâbuslar tek bir nedene ya da tek bir sembolik anlama bağlanamaz.",
+      "Sürekli kâbuslarda uyku uzmanı veya hekim değerlendirmesi en güvenli adımdır."
+    ],
+    "tags": ["neden", "kâbus", "stres", "travma", "uyku düzeni"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-nightmare-irt-guideline", "fact-sleep-emotional-regulation"],
+    "relatedArticleIds": ["art-nightmares", "art-stress-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-aasm-nightmares", "src-morgenthaler-2018", "src-goldstein-walker-2014"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-falling-sensation",
+    "slug": "ruyada-dusme-hissi",
+    "categoryId": "cat-nightmares",
+    "title": "Rüyada düşme hissi",
+    "summary": "Uykuya dalarken hissedilen ani düşme ve sıçrama çoğu zaman hipnik sıçrama adı verilen zararsız bir geçiş tepkisidir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Uykuya geçişin ilk dakikalarında (N1/N2 evreleri) pek çok kişi bir boşluğa düşüyor ya da ayağı takılıyormuş gibi hissedip ani bir kas sıçramasıyla uyanır. Bilimsel literatürde “hipnik sıçrama” (uyku başlangıcı sıçraması) olarak adlandırılan bu durum oldukça yaygındır ve çoğunlukla tamamen zararsızdır.",
+          "Stres, uykusuzluk, yoğun akşam egzersizi veya geç saatlerde tüketilen kafein bu sıçramaların sıklığını ve şiddetini artırabilir."
+        ]
+      },
+      {
+        "heading": "Uzun rüya içindeki düşme sahneleri",
+        "paragraphs": [
+          "Bazen düşme hissi uykuya dalarken değil, gecenin ilerleyen saatlerinde uzun bir rüyanın parçası olarak da yaşanır. Bu durumda denge algısının değişmesi ve kontrol kaybı/kaygı gibi duygusal temalar birlikte rol oynayabilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Uykuya dalarkenki ani düşme sıçraması çoğunlukla hipnik sıçramadır ve zararsızdır.",
+      "Stres, kafein ve düzensiz uyku sıklığı artırabilir.",
+      "Uykuyu sürekli bölen veya gündüz sorun yaratan sıçramalar uzmanla görüşülmelidir."
+    ],
+    "tags": ["düşme hissi", "hipnik sıçrama", "n1", "kafein"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-hypnic-jerks"],
+    "relatedArticleIds": ["art-sleep-paralysis", "art-sleep-schedule-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-cuellar-2015", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-being-chased",
+    "slug": "ruyada-kovalanmak",
+    "categoryId": "cat-nightmares",
+    "title": "Rüyada kovalanmak",
+    "summary": "Kovalanma rüyaları en sık bildirilen gergin temalardan biridir; çoğu zaman baskı, kaçınma ve yüksek tehdit algısını yansıtır.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Farklı kültürlerde ve yaş gruplarında kovalanma rüyaları en yaygın kaygılı rüya senaryolarından biri olarak öne çıkar. REM uykusunda tehdit algısıyla ilişkili beyin devrelerinin yüksek aktivite göstermesi, kaçış ve kovalanma benzeri canlı hikâyelerin ortaya çıkmasına elverişli bir zemin oluşturur.",
+          "Bu tür rüyalarda kovalayan figür çoğu zaman belirsizdir. Kişisel değerlendirmede kovalayan kişinin kim olduğundan çok, rüyadaki baskı hissine ve kaçınma tepkisine odaklanmak daha anlamlı olabilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Kovalanmak dünyanın her yerinde sık bildirilen kaygılı bir rüya temasıdır.",
+      "REM uykusundaki duygusal ve tehdit algısı ağlarıyla bağlantılı olabilir.",
+      "Tek bir sabit anlamı yoktur; güncel stres ve kaçınma duygularıyla birlikte okunur."
+    ],
+    "tags": ["kovalanmak", "kaygı", "kaçınma", "kâbus"],
+    "contentKind": "guide",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-sleep-emotional-regulation", "fact-dreaming-neurophysiology"],
+    "relatedArticleIds": ["art-cant-move-in-dream", "art-role-of-emotions-in-interpretation"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-goldstein-walker-2014", "src-nir-tononi-2010"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-cant-move-in-dream",
+    "slug": "ruyada-hareket-edememek",
+    "categoryId": "cat-nightmares",
+    "title": "Rüyada hareket edememek",
+    "summary": "Rüyada koşamamak veya bağıramamak, REM uykusundaki doğal kas gevşemesi (kas atonisi) ile ilişkili öznel bir deneyim olabilir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Pek çok insan rüyasında tehlikeden kaçmaya çalışırken bacaklarının ağırlaştığını, yavaşladığını veya hiç hareket edemediğini deneyimler. REM uykusunda büyük istemli kasların geçici olarak gevşetilmesi (kas atonisi) vücudu rüyayı fiziksel olarak yaşamaktan korur.",
+          "Bu doğal kas baskılanması, rüya anlatısına “koşamama”, “kapı açamama” veya “ses çıkaramama” hissi olarak yansıyabilir."
+        ]
+      },
+      {
+        "heading": "Uyku felciyle farkı nedir?",
+        "paragraphs": [
+          "Rüya içinde koşamamak hâlâ uykudayken yaşanır. Uyku felcinde ise bilinç uyanıklığa oldukça yakınken beden henüz geçici kas gevşemesinden çıkmamıştır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "REM uykusundaki doğal kas gevşemesi hareket edememe hissine zemin hazırlar.",
+      "Bu his rüyayı fiziksel olarak canlandırmayı engelleyen koruyucu bir mekanizmadır.",
+      "Uyanıkken yaşanan hareketsizlik deneyimi ise uyku felci olarak adlandırılır."
+    ],
+    "tags": ["hareket edememek", "kas atonisi", "rem", "koşamamak"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-sleep-cycles-overview", "fact-sleep-paralysis-prevalence"],
+    "relatedArticleIds": ["art-sleep-paralysis", "art-rem-nrem"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-ninds-sleep", "src-sharpless-barber-2011"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-sleep-paralysis",
+    "slug": "uyku-felci",
+    "categoryId": "cat-nightmares",
+    "title": "Uyku felci",
+    "summary": "Uyku felci, uykuya dalarken veya uyanırken bilincin açık olmasına rağmen kısa süreliğine hareket edememe ya da konuşamama hâlidir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Halk arasında farklı geleneksel adlarla da anılan uyku felci, aslında REM uykusuna özgü geçici kas gevşemesinin uyanıklık geçişinde birkaç saniye veya dakika daha sürmesinden kaynaklanır. Kişi çevresinin farkında olabilir ancak kaslarını o an hareket ettiremez; bu duruma bazen canlı görsel veya işitsel algılar eşlik edebilir.",
+          "Sistematik derleme verileri, uyku felcinin toplumda sanılandan daha yaygın olduğunu ve pek çok kişinin yaşamında en az bir kez bu deneyimi yaşayabildiğini göstermektedir."
+        ]
+      },
+      {
+        "heading": "Güvenli ve sakin yaklaşım",
+        "paragraphs": [
+          "Uyku felci korkutucu hissedilse de tekil ve seyrek atakları genellikle fiziksel olarak tehlikeli değildir. Düzensiz uyku, uyku borcu ve yoğun stres atakları tetikleyebilir. Uyku felci sık tekrarlıyor ya da gün içinde aşırı uykululukla birlikte görülüyorsa bir uyku uzmanına danışılmalıdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Uyku felci, REM kas gevşemesinin uyanıklık geçişinde kısa süre devam etmesidir.",
+      "Seyrek deneyimler korkutucu olsa da çoğunlukla fiziksel olarak zararsızdır.",
+      "Düzenli uyku sıklığı azaltmaya yardımcı olur; sık ataklarda uzman değerlendirmesi önerilir."
+    ],
+    "tags": ["uyku felci", "rem", "kas atonisi", "uyku bozukluğu"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-sleep-paralysis-prevalence", "fact-sleep-cycles-overview"],
+    "relatedArticleIds": ["art-cant-move-in-dream", "art-falling-sensation"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-sharpless-barber-2011", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-recurring-nightmares",
+    "slug": "tekrarlayan-kabuslar",
+    "categoryId": "cat-nightmares",
+    "title": "Tekrarlayan kâbuslar",
+    "summary": "Sık tekrarlayan rahatsız edici rüyalar uyku bütünlüğünü bozabilir; klinik rehberler IRT gibi kanıta dayalı yöntemleri öne çıkarır.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Benzer tehdit ya da korku temalı kâbusların haftalar veya aylar boyunca sık sık tekrarlanması, uykudan korkmaya ve gündüz yorgunluğuna neden olabilir. Tekrarlayan kâbuslar özellikle yoğun stres veya travmatik yaşantı dönemlerinden sonra sıklaşabilir.",
+          "Amerikan Uyku Tıbbı Akademisi'nin (AASM) yetişkin kâbus bozukluğu pozisyon makalesi, kanıta dayalı yaklaşımlar arasında “İmgelem Prova Terapisi”ni (IRT) temel seçeneklerden biri olarak öne çıkarır. Bu yöntemde kişi uyanıkken kâbusun senaryosunu değiştirip daha sakin veya nötr bir sonla yeniden hayal etme pratiği yapar."
+        ]
+      },
+      {
+        "heading": "Uzman desteği",
+        "paragraphs": [
+          "Bu uygulama bir teşhis ya da tedavi aracı değildir. Sık tekrarlayan kâbuslarınız günlük yaşamınızı ve uyku kalitenizi etkiliyorsa bir klinik psikolog, psikiyatrist veya uyku uzmanıyla görüşmeniz en doğru adımdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Tekrarlayan kâbuslar stres veya travma sonrası dönemlerde belirginleşebilir.",
+      "IRT, klinik rehberlerde önerilen kanıta dayalı yöntemlerden biridir.",
+      "Hayat kalitesini etkileyen tekrarlayan kâbuslarda profesyonel destek alınmalıdır."
+    ],
+    "tags": ["tekrarlayan kâbus", "irt", "klinik rehber", "aasm"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-nightmare-irt-guideline"],
+    "relatedArticleIds": ["art-nightmares", "art-recurring-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-morgenthaler-2018", "src-aasm-nightmares"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  }
+]

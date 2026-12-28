@@ -1,0 +1,584 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "tab.home": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Ana Sayfa" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Home" } }
+      }
+    },
+    "tab.dreamEntry": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüyamı Yorumla" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Interpret" } }
+      }
+    },
+    "tab.dreamHistory": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüya Geçmişim" } },
+        "en": { "stringUnit": { "state": "translated", "value": "History" } }
+      }
+    },
+    "tab.profile": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Profilim" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Profile" } }
+      }
+    },
+    "disclaimer.symbolicInterpretation": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yorum sembolik ve öznel bir bakış açısı sunar; kesin gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This interpretation offers a symbolic and subjective perspective; it is not factual truth, prophecy, or medical/psychological diagnosis."
+          }
+        }
+      }
+    },
+    "common.developmentPlaceholder": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ekranın detayları sonraki geliştirme aşamasında eklenecektir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details for this screen will be implemented in an upcoming phase."
+          }
+        }
+      }
+    },
+    "common.mockModeNotice": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Geliştirme Modu — Backend bağlı değil" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Development Mode — Backend not connected" } }
+      }
+    },
+    "common.close": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Kapat" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Close" } }
+      }
+    },
+    "common.loading": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Yükleniyor..." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Loading..." } }
+      }
+    },
+    "common.retry": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Tekrar Dene" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Try Again" } }
+      }
+    },
+    "common.premium": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Premium" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Premium" } }
+      }
+    },
+    "error.notConfigured": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ servisi henüz yapılandırılmadı. Uygulama geliştirme modunda çalışıyor."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ service is not configured yet. The app is running in development mode."
+          }
+        }
+      }
+    },
+    "error.featureNotImplemented": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ özelliği sonraki geliştirme aşamasında eklenecektir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %@ feature will be added in a future development phase."
+          }
+        }
+      }
+    },
+    "error.unauthorized": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Bu işlem için oturum açmanız gerekiyor." } },
+        "en": { "stringUnit": { "state": "translated", "value": "You need to sign in to perform this action." } }
+      }
+    },
+    "error.networkUnavailable": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edin." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Unable to connect to the internet. Please check your connection." } }
+      }
+    },
+    "error.notFound": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "İstenen kayıt bulunamadı." } },
+        "en": { "stringUnit": { "state": "translated", "value": "The requested record could not be found." } }
+      }
+    },
+    "error.decodingFailed": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Veriler işlenirken beklenmeyen bir sorun oluştu." } },
+        "en": { "stringUnit": { "state": "translated", "value": "An unexpected error occurred while processing data." } }
+      }
+    },
+    "error.serverError": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Sunucuyla iletişim kurulurken bir sorun oluştu. Lütfen daha sonra tekrar deneyin." } },
+        "en": { "stringUnit": { "state": "translated", "value": "A problem occurred while communicating with the server. Please try again later." } }
+      }
+    },
+    "error.subscriptionUnavailable": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Abonelik sistemi henüz aktif değil." } },
+        "en": { "stringUnit": { "state": "translated", "value": "The subscription system is not active yet." } }
+      }
+    },
+    "error.unknown": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin." } },
+        "en": { "stringUnit": { "state": "translated", "value": "An unexpected error occurred. Please try again." } }
+      }
+    },
+    "mood.calm": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Huzurlu" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Calm" } }
+      }
+    },
+    "mood.curious": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Meraklı" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Curious" } }
+      }
+    },
+    "mood.joyful": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Neşeli" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Joyful" } }
+      }
+    },
+    "mood.anxious": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Kaygılı" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Anxious" } }
+      }
+    },
+    "mood.mysterious": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Gizemli" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Mysterious" } }
+      }
+    },
+    "mood.reflective": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Düşünceli" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Reflective" } }
+      }
+    },
+    "mood.unsettling": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Huzursuz" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Unsettling" } }
+      }
+    },
+    "onboarding.placeholderMessage": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Tanıtım akışı sonraki geliştirme aşamasında tasarlanacaktır." } },
+        "en": { "stringUnit": { "state": "translated", "value": "The onboarding flow will be designed in an upcoming development phase." } }
+      }
+    },
+    "auth.serviceName": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Kimlik Doğrulama (Supabase Auth)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Authentication (Supabase Auth)" } }
+      }
+    },
+    "auth.title": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Giriş / Kayıt" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Sign In / Sign Up" } }
+      }
+    },
+    "auth.subtitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Supabase Auth bağlantısı sonraki aşamada eklenecektir." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Supabase Auth integration will be added in an upcoming phase." } }
+      }
+    },
+    "auth.emailLabel": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "E-posta" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Email" } }
+      }
+    },
+    "auth.emailPlaceholder": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "ornek@eposta.com" } },
+        "en": { "stringUnit": { "state": "translated", "value": "name@example.com" } }
+      }
+    },
+    "auth.passwordLabel": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Şifre" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Password" } }
+      }
+    },
+    "auth.passwordPlaceholder": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "••••••••" } },
+        "en": { "stringUnit": { "state": "translated", "value": "••••••••" } }
+      }
+    },
+    "auth.checkStatusButton": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Giriş Altyapısını Kontrol Et" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Check Auth Infrastructure" } }
+      }
+    },
+    "home.subtitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Kişisel rüya günlüğü iskeleti" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Personal dream journal foundation" } }
+      }
+    },
+    "home.heroTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüya Keşfine Hazır Altyapı" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Foundation Ready for Dream Exploration" } }
+      }
+    },
+    "home.goToDreamEntry": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüyamı Yorumla Ekranına Git" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Go to Interpret Screen" } }
+      }
+    },
+    "home.quickAccess": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Hızlı Erişim" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Quick Access" } }
+      }
+    },
+    "home.openSubscription": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Premium Üyelik İskeleti" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Premium Membership Skeleton" } }
+      }
+    },
+    "dreamEntry.featureName": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Yapay zekâ rüya analizi" } },
+        "en": { "stringUnit": { "state": "translated", "value": "AI dream analysis" } }
+      }
+    },
+    "dreamEntry.title": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüyamı Yorumla" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Interpret My Dream" } }
+      }
+    },
+    "dreamEntry.subtitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Kayıt ve AI analiz akışı iskeleti" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Entry and AI analysis flow skeleton" } }
+      }
+    },
+    "dreamEntry.draftTitleLabel": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Başlık (Taslak)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Title (Draft)" } }
+      }
+    },
+    "dreamEntry.draftTitlePlaceholder": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Kısa bir başlık" } },
+        "en": { "stringUnit": { "state": "translated", "value": "A short title" } }
+      }
+    },
+    "dreamEntry.draftContentLabel": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüya Metni (Taslak)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Dream Text (Draft)" } }
+      }
+    },
+    "dreamEntry.draftContentPlaceholder": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Bu aşamada veri kaydedilmez veya AI servisine gönderilmez." } },
+        "en": { "stringUnit": { "state": "translated", "value": "At this stage data is not saved or sent to any AI service." } }
+      }
+    },
+    "dreamEntry.checkAnalysisStatus": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Analiz Durumunu Gör" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Check Analysis Status" } }
+      }
+    },
+    "dreamEntry.openAnalysisSkeleton": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Analiz Ekranı İskeletini Aç" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Open Analysis Skeleton" } }
+      }
+    },
+    "analysis.navTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Analiz Sonucu" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Analysis Result" } }
+      }
+    },
+    "analysis.placeholderTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüya Analiz Sonucu İskeleti" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Dream Analysis Result Skeleton" } }
+      }
+    },
+    "analysis.placeholderMessage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapılandırılmış AI yorumlama servisi (özet, semboller, duygusal temalar, genel yorum ve düşünme soruları) sonraki aşamada backend üzerinden bağlanacaktır."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The structured AI interpretation service (summary, symbols, emotional themes, general interpretation, and reflection questions) will be connected through the backend in a future phase."
+          }
+        }
+      }
+    },
+    "analysis.plannedSectionsTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Planlanan Bölümler" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Planned Sections" } }
+      }
+    },
+    "analysis.plannedSectionsBody": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Rüyanın genel özeti\n• Sembollerin açıklaması\n• Duygusal temalar\n• Genel sembolik yorum\n• Kişisel düşünmeye yardımcı sorular"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• General summary\n• Symbol explanations\n• Emotional themes\n• Symbolic interpretation\n• Reflection questions"
+          }
+        }
+      }
+    },
+    "history.title": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüya Geçmişim" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Dream History" } }
+      }
+    },
+    "history.subtitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Kişisel arşiv iskeleti" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Personal archive skeleton" } }
+      }
+    },
+    "history.emptyTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Henüz kayıtlı rüya yok" } },
+        "en": { "stringUnit": { "state": "translated", "value": "No dreams recorded yet" } }
+      }
+    },
+    "history.viewFavorites": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Favoriler İskeletini Gör" } },
+        "en": { "stringUnit": { "state": "translated", "value": "View Favorites Skeleton" } }
+      }
+    },
+    "dictionary.title": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Rüya Sözlüğü" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Dream Dictionary" } }
+      }
+    },
+    "dictionary.placeholderMessage": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Sembol arama ve kategori filtreleme özellikleri sonraki aşamada eklenecektir." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Symbol search and category filtering will be added in an upcoming phase." } }
+      }
+    },
+    "favorites.title": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Favoriler" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Favorites" } }
+      }
+    },
+    "favorites.placeholderMessage": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Favori rüyalar dream_favorites tablosu entegre edildiğinde burada listelenecektir." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Favorite dreams will be listed here once the dream_favorites table is integrated." } }
+      }
+    },
+    "profile.title": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Profilim" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Profile" } }
+      }
+    },
+    "profile.subtitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Hesap ve abonelik yönetimi iskeleti" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Account and subscription management skeleton" } }
+      }
+    },
+    "profile.guestTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Misafir Oturumu" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Guest Session" } }
+      }
+    },
+    "profile.devModeStatus": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Geliştirme Modu" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Development Mode" } }
+      }
+    },
+    "profile.signedOutStatus": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Oturum açılmadı" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Signed out" } }
+      }
+    },
+    "profile.openAuth": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Giriş / Kayıt İskeleti" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Sign In / Sign Up Skeleton" } }
+      }
+    },
+    "profile.openOnboarding": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Onboarding İskeletini Gör" } },
+        "en": { "stringUnit": { "state": "translated", "value": "View Onboarding Skeleton" } }
+      }
+    },
+    "settings.title": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Ayarlar" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Settings" } }
+      }
+    },
+    "settings.appInfoTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Uygulama Bilgileri" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Application Info" } }
+      }
+    },
+    "settings.brandNameLabel": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Marka Adı (Geçici)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Brand Name (Temporary)" } }
+      }
+    },
+    "settings.codeNameLabel": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Kod Adı" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Code Name" } }
+      }
+    },
+    "settings.environmentLabel": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Ortam" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Environment" } }
+      }
+    },
+    "settings.backendStatusLabel": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Backend Durumu" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Backend Status" } }
+      }
+    },
+    "settings.backendConfigured": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Yapılandırıldı" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Configured" } }
+      }
+    },
+    "settings.backendMock": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Mock / Yapılandırılmadı" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Mock / Not Configured" } }
+      }
+    },
+    "subscription.title": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Premium Üyelik" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Premium Membership" } }
+      }
+    },
+    "subscription.placeholderTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "StoreKit 2 Altyapısı Hazır" } },
+        "en": { "stringUnit": { "state": "translated", "value": "StoreKit 2 Infrastructure Ready" } }
+      }
+    },
+    "subscription.placeholderMessage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün kimlikleri, fiyatlar ve sunucu tarafı doğrulama sonraki aşamada tanımlanacaktır. Bu aşamada ödeme başlatılmaz."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product identifiers, pricing, and server-side verification will be defined in a future phase. No payments are initiated at this stage."
+          }
+        }
+      }
+    },
+    "subscription.plannedTiersTitle": {
+      "localizations": {
+        "tr": { "stringUnit": { "state": "translated", "value": "Planlanan Kullanıcı Katmanları" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Planned User Tiers" } }
+      }
+    },
+    "subscription.plannedTiersBody": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Free: Temel rüya günlüğü ve sınırlı analiz erişimi\n• Premium: Genişletilmiş analiz ve gelişmiş geçmiş özellikleri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Free: Basic dream journal and limited analysis access\n• Premium: Expanded analysis and advanced history features"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,10 @@
+// Shared branding & environment defaults for Release builds.
+// To rename the app later, update APP_DISPLAY_NAME here and in Debug.xcconfig.
+// Inject real public (publishable/anon) Supabase values via CI or local Secrets.xcconfig.
+// Do NOT re-assign SUPABASE_URL / SUPABASE_ANON_KEY to $(...) here to avoid recursive expansion.
+
+#include? "Secrets.xcconfig"
+
+APP_DISPLAY_NAME = Rüya Rehberi
+APP_BUNDLE_IDENTIFIER = com.dreamguide.app
+APP_ENVIRONMENT = production

@@ -1,0 +1,389 @@
+{
+  "tab": {
+    "home": "Ana Sayfa",
+    "dreams": "Rüyalarım",
+    "explore": "Keşfet",
+    "dreamEntry": "Rüya Yaz",
+    "dreamHistory": "İçgörüler",
+    "profile": "Profil"
+  },
+  "disclaimer": {
+    "symbolicInterpretation": "Bu yorum sembolik ve öznel bir bakış açısı sunar; kesin gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz."
+  },
+  "common": {
+    "developmentPlaceholder": "Rüyalarını sakin bir alanda kaydet, sembolleri keşfet.",
+    "mockModeNotice": "Geliştirme Modu — Backend bağlı değil",
+    "close": "Kapat",
+    "back": "Geri",
+    "cancel": "Vazgeç",
+    "loading": "Yükleniyor...",
+    "retry": "Tekrar Dene",
+    "premium": "Premium"
+  },
+  "error": {
+    "notConfigured": "{{name}} servisi henüz yapılandırılmadı. Uygulama geliştirme modunda çalışıyor.",
+    "featureNotImplemented": "{{name}} özelliği sonraki geliştirme aşamasında eklenecektir.",
+    "unauthorized": "Bu işlem için oturum açmanız gerekiyor.",
+    "networkUnavailable": "İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edin.",
+    "notFound": "İstenen kayıt bulunamadı.",
+    "decodingFailed": "Veriler işlenirken beklenmeyen bir sorun oluştu.",
+    "serverError": "Sunucuyla iletişim kurulurken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.",
+    "subscriptionUnavailable": "Abonelik sistemi henüz aktif değil.",
+    "unknown": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
+  },
+  "mood": {
+    "calm": "Huzurlu",
+    "curious": "Meraklı",
+    "joyful": "Neşeli",
+    "anxious": "Kaygılı",
+    "mysterious": "Gizemli",
+    "reflective": "Düşünceli",
+    "unsettling": "Huzursuz"
+  },
+  "onboarding": {
+    "eyebrow": "Meraklı zihinler için tasarlandı",
+    "headlinePrimary": "Rüyalarını Anla,",
+    "headlineAccent": "Kendini Keşfet",
+    "cta": "Başlayalım",
+    "next": "Devam Et",
+    "back": "Önceki adım",
+    "skip": "Geç",
+    "stepLabel": "Adım {{current}} / {{total}}",
+    "placeholderMessage": "Tanıtım akışı sonraki geliştirme aşamasında tasarlanacaktır.",
+    "steps": {
+      "welcome": {
+        "eyebrow": "Meraklı zihinler için tasarlandı",
+        "titlePrimary": "Rüyalarını Anla,",
+        "titleAccent": "Kendini Keşfet",
+        "description": "Gece zihninin bıraktığı izleri sakin ve sade bir alanda kaydet."
+      },
+      "journal": {
+        "eyebrow": "Kişisel Günlük",
+        "titlePrimary": "Unutmadan Yaz,",
+        "titleAccent": "Güvende Kalsın",
+        "description": "Başlık, rüya metni ve uyandığındaki hissi ekle. Notların yalnızca bu cihazda saklanır."
+      },
+      "symbols": {
+        "eyebrow": "Keşfet",
+        "titlePrimary": "Sembolleri ve,",
+        "titleAccent": "Uyku Bilimini Gör",
+        "description": "Rüya sembollerinin anlamlarını ve uyku bilimi içeriklerini kendi hızında incele."
+      },
+      "insights": {
+        "eyebrow": "İçgörüler",
+        "titlePrimary": "Duygu Dengeni,",
+        "titleAccent": "Zamanla Fark Et",
+        "description": "Favori rüyalarını sakla; haftalık ve aylık duygu eğilimlerinle kendini daha yakından tanı."
+      }
+    }
+  },
+  "auth": {
+    "serviceName": "Kimlik Doğrulama (Supabase Auth)",
+    "title": "Giriş / Kayıt",
+    "subtitle": "Supabase Auth bağlantısı sonraki aşamada eklenecektir.",
+    "emailLabel": "E-posta",
+    "emailPlaceholder": "ornek@eposta.com",
+    "passwordLabel": "Şifre",
+    "passwordPlaceholder": "••••••••",
+    "checkStatusButton": "Giriş Altyapısını Kontrol Et"
+  },
+  "home": {
+    "subtitle": "Zihninin gece izlerini sakin bir alanda kaydet.",
+    "heroTitle": "Bu gece ne gördün?",
+    "goToDreamEntry": "Rüyamı Yaz",
+    "quickAccess": "Keşfet",
+    "previewTag": "Tasarım önizlemesi",
+    "soonTag": "Yakında",
+    "favoritesSubtitle": "Sakladığın rüyalar ve özel anlar burada görünecek.",
+    "openSubscription": "Premium Üyelik İskeleti"
+  },
+  "dreamEntry": {
+    "featureName": "Yapay zekâ rüya analizi",
+    "title": "Rüyamı Yaz",
+    "editTitle": "Rüyayı Düzenle",
+    "subtitle": "Hatırladıklarını kendi sözlerinle bırak",
+    "moodLabel": "Uyandığındaki His",
+    "draftTitleLabel": "Başlık",
+    "draftTitlePlaceholder": "Örn. Bulutlarda süzülen balina",
+    "draftContentLabel": "Rüya Metni",
+    "draftContentPlaceholder": "Hatırladığın detayları yaz; yalnızca bu cihazda saklanır.",
+    "saveButton": "Rüyayı Kaydet",
+    "updateButton": "Değişiklikleri Kaydet",
+    "validationTitleTooShort": "Lütfen en az 2 karakterlik bir başlık yaz.",
+    "validationTitleTooLong": "Başlık en fazla 120 karakter olabilir.",
+    "validationContentTooShort": "Lütfen rüyanı en az 10 karakterle anlat.",
+    "validationContentTooLong": "Rüya metni en fazla 5.000 karakter olabilir.",
+    "checkAnalysisStatus": "Analiz Durumunu Gör",
+    "openAnalysisSkeleton": "Analiz Ekranı Önizlemesini Aç",
+    "templatesLabel": "Hızlı Rüya Şablonları",
+    "replaceDraftTitle": "Taslağı değiştir?",
+    "replaceDraftMessage": "Yazdığın mevcut taslak seçili şablonla değiştirilecek.",
+    "applyTemplate": "Şablonu Uygula",
+    "templates": {
+      "flying": {
+        "chip": "Uçma",
+        "title": "Bulutların Üzerinde Uçmak",
+        "content": "Yerden yavaşça yükseldiğimi ve şehrin üzerinden sakince süzüldüğümü hissettim. Uyandığımda içimde hafiflik vardı."
+      },
+      "water": {
+        "chip": "Deniz / Su",
+        "title": "Sakin Gece Denizi",
+        "content": "Ay ışığıyla parlayan durgun bir denizin kıyısında yürüyordum. Dalgaların sesi bana huzur verdi."
+      },
+      "oldPlace": {
+        "chip": "Eski Bir Yer",
+        "title": "Çocukluk Evimdeki Kapı",
+        "content": "Yıllar önce yaşadığım evde daha önce fark etmediğim aydınlık bir oda keşfettim."
+      },
+      "chased": {
+        "chip": "Takip Edilme",
+        "title": "Karanlık Koridorda Koşmak",
+        "content": "Uzun bir koridorda hızlıca ilerliyordum; arkamdan gelen sesler beni tedirgin etti ama çıkışa ulaştım."
+      }
+    },
+    "voiceButtonLabel": "Rüyamı anlat (ses kaydı yakında)",
+    "voiceComingSoonTitle": "Sesle Rüya Anlatma",
+    "voiceComingSoonMessage": "Ses kaydedip otomatik yazıya dökme özelliği bir sonraki geliştirme aşamasında eklenecektir. Şimdilik rüyanı yazarak kaydedebilirsin."
+  },
+  "analysis": {
+    "navTitle": "Analiz Önizleme",
+    "previewBadge": "Örnek Tasarım Önizlemesi",
+    "sampleTitle": "Okyanusun Üzerinde Uçmak",
+    "feelingLabel": "His",
+    "sampleFeeling": "Özgür, Huzurlu, İlhamlı",
+    "symbolsLabel": "Semboller",
+    "symbol": {
+      "ocean": "Okyanus",
+      "sky": "Gökyüzü",
+      "birds": "Kuşlar",
+      "sunset": "Gün Batımı"
+    },
+    "interpretationLabel": "Yorum",
+    "dreamContentLabel": "Rüya Metni",
+    "editedLabel": "Düzenlendi",
+    "notFoundTitle": "Rüya bulunamadı",
+    "notFoundMessage": "Bu rüya silinmiş veya henüz kaydedilmemiş olabilir.",
+    "deleteButton": "Sil",
+    "deleteConfirmTitle": "Rüyayı sil",
+    "deleteConfirmMessage": "Bu rüya kaydı cihazından kalıcı olarak silinecek. Emin misin?",
+    "shareLabel": "Paylaş",
+    "editButton": "Düzenle",
+    "bottomPrompt": "Yeni bir rüya daha anlat...",
+    "placeholderTitle": "Rüya Analiz Sonucu İskeleti",
+    "placeholderMessage": "Gerçek yapay zekâ yorumu henüz bağlı değildir. Backend entegrasyonu tamamlandığında rüyanın özeti, sembolleri, duygusal temaları ve düşünme soruları burada görünecektir.",
+    "plannedSectionsTitle": "Planlanan Bölümler",
+    "plannedSectionsBody": "• Rüyanın genel özeti\n• Sembollerin açıklaması\n• Duygusal temalar\n• Genel sembolik yorum\n• Kişisel düşünmeye yardımcı sorular",
+    "template": {
+      "badge": "Örnek Şablon",
+      "summaryTitle": "Genel Özet",
+      "summaryBody": "Bu şablon görünümde rüyanın ana akışı, öne çıkan atmosferi ve kapanış duygusu kısa bir paragraf hâlinde özetlenecektir.",
+      "symbolsTitle": "Sembollerin Anlamı",
+      "symbolNotes": {
+        "ocean": "Duygusal derinlik, belirsizlikle barışma ve içsel akış hissiyle ilişkilendirilebilir.",
+        "sky": "Genişleyen bakış açısı, zihinsel ferahlık ve yeni olasılıklara açıklık teması taşır.",
+        "birds": "Özgürlük arayışı, mesaj veya yön değişimi isteğini sembolize edebilir."
+      },
+      "themesTitle": "Duygusal Temalar",
+      "themes": {
+        "freedom": "Özgürlük",
+        "calm": "Huzur",
+        "curiosity": "Merak"
+      },
+      "promptsTitle": "Kendine Sorabileceğin Sorular",
+      "prompts": {
+        "p1": "Son günlerde hayatında daha fazla alan ya da nefes istediğin bir konu var mı?",
+        "p2": "Rüyanın en canlı ânını hatırladığında bedeninde nasıl bir his uyanıyor?",
+        "p3": "Bu görüntü sana şu anki bir karar veya duygu hakkında ne hatırlatıyor?"
+      }
+    }
+  },
+  "history": {
+    "title": "Rüya İçgörüleri",
+    "previewNotice": "Örnek görsel önizleme — gerçek kullanıcı verisi değildir",
+    "rangeWeek": "Hafta",
+    "rangeMonth": "Ay",
+    "rangeAll": "Tümü",
+    "positive": "Olumlu",
+    "neutral": "Nötr",
+    "negative": "Olumsuz",
+    "balanceTitle": "Duygu Dengesi",
+    "sampleDataNote": "Kayıtların eklendikçe otomatik hesaplanacak",
+    "previewTag": "Önizleme",
+    "subtitle": "Kişisel arşiv iskeleti",
+    "dreamCount": "{{count}} kayıt",
+    "listTitle": "Kayıtlı Rüyalar",
+    "emptyTitle": "Henüz kayıtlı rüya yok",
+    "emptySubtitle": "İlk rüyanı kaydettiğinde liste ve duygu dengesi burada görünecek.",
+    "writeFirstDream": "İlk Rüyamı Yaz",
+    "loadErrorTitle": "Rüyalar yüklenemedi",
+    "addFavorite": "Favorilere ekle",
+    "removeFavorite": "Favorilerden çıkar",
+    "viewFavorites": "Favoriler İskeletini Gör"
+  },
+  "explore": {
+    "subtitle": "Rüya sembollerini ve anlamlarını keşfet"
+  },
+  "dictionary": {
+    "title": "Rüya Sözlüğü",
+    "placeholderMessage": "Sembol arama ve kategori filtreleme özellikleri sonraki aşamada eklenecektir."
+  },
+  "favorites": {
+    "title": "Favoriler",
+    "emptySubtitle": "Favori olarak işaretlediğin rüyalar burada listelenecek.",
+    "goToDreams": "Rüyalarıma Git",
+    "placeholderMessage": "Favori rüyalar dream_favorites tablosu entegre edildiğinde burada listelenecektir."
+  },
+  "profile": {
+    "title": "Profilim",
+    "subtitle": "Hesap ve abonelik yönetimi",
+    "guestTitle": "Misafir Oturumu",
+    "devModeStatus": "Geliştirme Modu",
+    "signedOutStatus": "Oturum açılmadı",
+    "savedDreamsLabel": "Kayıtlı Rüya",
+    "favoritesLabel": "Favori",
+    "accountSection": "HESAP",
+    "appSection": "UYGULAMA",
+    "previewSection": "ÖNİZLEME",
+    "testListeningOrb": "Dinleme Orb Önizlemesi",
+    "testAnalyzingOrb": "Analiz Orb Önizlemesi",
+    "testAnalysisTemplate": "Analiz Şablonu Önizlemesi",
+    "openAuth": "Giriş / Kayıt İskeleti",
+    "openOnboarding": "Karşılama Ekranını Gör"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "preferencesSection": "TERCİHLER",
+    "privacySection": "GİZLİLİK & KVKK",
+    "reminderTitle": "Sabah Hatırlatıcısı",
+    "reminderSubtitle": "Bildirim planlaması yakında eklenecek",
+    "reminderPlaceholderMessage": "Günlük rüya hatırlatıcısı bildirim servisi bir sonraki aşamada bağlanacaktır.",
+    "languageLabel": "Uygulama Dili",
+    "languageNotice": "Dil seçimi şu an cihaz ayarlarını otomatik olarak takip eder (Türkçe / English).",
+    "storageLabel": "Kayıt Konumu",
+    "storageLocal": "Yalnızca bu cihazda (Yerel SQLite)",
+    "storageCloud": "Güvenli bulut eşitlemesi aktif",
+    "exportData": "Verilerimi Dışa Aktar",
+    "exportDataMessage": "JSON/PDF dışa aktarma özelliği sonraki geliştirme aşamasında eklenecektir.",
+    "deleteAllTitle": "Tüm Yerel Rüyaları Sil",
+    "deleteAllEmpty": "Silinecek kayıtlı rüya bulunmuyor.",
+    "deleteAllConfirmTitle": "Tüm rüyalar silinsin mi?",
+    "deleteAllConfirmMessage": "Cihazında kayıtlı {{count}} rüya kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+    "appInfoTitle": "Uygulama Bilgileri",
+    "brandNameLabel": "Marka Adı (Geçici)",
+    "codeNameLabel": "Kod Adı",
+    "environmentLabel": "Ortam",
+    "backendStatusLabel": "Backend Durumu",
+    "backendConfigured": "Yapılandırıldı",
+    "backendMock": "Mock / Yapılandırılmadı"
+  },
+  "legal": {
+    "screenTitle": "KVKK & Gizlilik",
+    "templateNotice": "Bu metinler arayüz ve uyum şablonudur. Yayına almadan önce hukuk danışmanı tarafından nihai şirket bilgileriyle güncellenmelidir.",
+    "lastUpdated": "Şablon sürümü • Son güncelleme: Aralık 2026",
+    "tabKvkk": "KVKK",
+    "tabPrivacy": "Gizlilik",
+    "tabTerms": "Koşullar",
+    "kvkk": {
+      "controllerTitle": "1. Veri Sorumlusu",
+      "controllerBody": "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu bilgileri (unvan, adres, iletişim e-postası ve varsa VERBİS kaydı) canlı yayın öncesinde bu alanda yer alacaktır.",
+      "dataTitle": "2. İşlenen Kişisel Veriler",
+      "dataBody": "• Hesap bilgileri (giriş yapıldığında ad, e-posta)\n• Kullanıcı tarafından girilen rüya başlığı, metni ve duygu etiketi\n• Favori ve uygulama tercih kayıtları\n• Şu an geliştirme modunda tüm rüya kayıtları yalnızca cihazınızda yerel olarak saklanır.",
+      "purposeTitle": "3. İşleme Amacı ve Hukuki Sebep",
+      "purposeBody": "Veriler; rüya günlüğü hizmetinin sunulması, isteğe bağlı bulut yedekleme ve ileride açık rızanızla etkinleştirilecek sembolik analiz özelliklerinin çalıştırılması amacıyla işlenir.",
+      "transferTitle": "4. Saklama ve Yurt Dışı Aktarım",
+      "transferBody": "Bulut veya yapay zekâ entegrasyonları devreye alındığında yurt dışındaki sunuculara yapılabilecek aktarımlar KVKK m.9 kapsamında açık bilgilendirme ve gerekli ise açık rıza ile gerçekleştirilir.",
+      "rightsTitle": "5. KVKK Madde 11 Kapsamındaki Haklarınız",
+      "rightsBody": "Kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve itiraz etme haklarına sahipsiniz. Ayrıca Ayarlar bölümünden yerel kayıtlarınızı dilediğiniz an silebilirsiniz."
+    },
+    "privacy": {
+      "localFirstTitle": "Yerel Öncelikli Gizlilik",
+      "localFirstBody": "Rüya notlarınız son derece kişiseldir. Mevcut sürümde rüya içerikleriniz cihazınız dışına gönderilmez ve yalnızca yerel SQLite veritabanında tutulur.",
+      "aiTitle": "Yapay Zekâ İşleme İlkesi",
+      "aiBody": "İleride yapay zekâ yorum özelliği eklendiğinde, analiz için gönderilecek metinler yalnızca talebinizle işlenir ve uygulama geliştirici anahtarları mobil istemcide barındırılmaz.",
+      "micTitle": "Mikrofon ve Ses Kaydı",
+      "micBody": "Sesli rüya anlatımı eklendiğinde mikrofon izni yalnızca siz kayıt başlattığınızda istenir; arka planda dinleme yapılmaz.",
+      "noAdsTitle": "Reklam ve Veri Satışı Yok",
+      "noAdsBody": "Rüya içerikleriniz üçüncü taraflara satılmaz ve hedefli reklam profillemesi amacıyla kullanılmaz."
+    },
+    "terms": {
+      "scopeTitle": "Hizmetin Kapsamı",
+      "scopeBody": "Bu uygulama kişisel rüya günlüğü tutma, uyku bilimi ve rüya sembollerini keşfetme amacıyla hazırlanmıştır.",
+      "healthTitle": "Tıbbi / Psikolojik Teşhis Değildir",
+      "healthBody": "Uygulamadaki tüm içerik ve sembolik yorumlar yalnızca kişisel yansıtma amaçlıdır; kesin gerçek, kehanet, tıbbi veya psikolojik teşhis yerine geçmez. Sağlık konularında uzman bir profesyonele başvurun.",
+      "subscriptionTitle": "Abonelik ve Ücretlendirme",
+      "subscriptionBody": "Ücretli planlar yalnızca App Store / Google Play mağaza altyapısı aktif edildiğinde sunulacaktır. Mevcut sürümde herhangi bir ödeme tahsil edilmez.",
+      "updatesTitle": "Güncellemeler",
+      "updatesBody": "Kullanım koşulları yeni özellikler eklendikçe güncellenir ve önemli değişiklikler uygulama içinden bildirilir."
+    }
+  },
+  "subscription": {
+    "title": "Premium Üyelik",
+    "heroTitle": "Rüyalarını Daha Derin Keşfet",
+    "heroSubtitle": "Kişisel rüya günlüğün her zaman ücretsiz. Premium ile genişletilmiş analiz ve gelişmiş içgörüleri planlıyoruz.",
+    "monthlyLabel": "Aylık",
+    "yearlyLabel": "Yıllık",
+    "yearlyBadge": "Avantajlı",
+    "monthlyPlanTitle": "Aylık Premium Planı",
+    "yearlyPlanTitle": "Yıllık Premium Planı",
+    "pricePending": "Fiyatlar mağaza entegrasyonunda belirlenecek",
+    "featureColumn": "Özellik",
+    "freeColumn": "Ücretsiz",
+    "features": {
+      "journal": "Kişisel rüya günlüğü",
+      "localPrivacy": "Yerel cihaz gizliliği",
+      "moodBalance": "Haftalık / aylık duygu dengesi",
+      "unlimitedAnalysis": "Genişletilmiş sembolik analiz",
+      "voiceRecording": "Sesle rüya anlatımı & yazıya döküm",
+      "deepTrends": "Detaylı duygu ve tema trendleri",
+      "cloudBackup": "Bulut yedekleme & çoklu cihaz"
+    },
+    "ctaPreview": "Plan Durumunu Gör (Ödeme Alınmaz)",
+    "restorePurchases": "Satın Alımları Geri Yükle",
+    "billingDisclaimer": "Bu ekran bir arayüz şablonudur. Ödeme sistemi henüz aktif değildir.",
+    "placeholderTitle": "Abonelik Altyapısı Hazır",
+    "placeholderMessage": "Ürün kimlikleri, fiyatlar ve sunucu tarafı doğrulama sonraki aşamada tanımlanacaktır. Bu aşamada ödeme başlatılmaz.",
+    "plannedTiersTitle": "Planlanan Kullanıcı Katmanları",
+    "plannedTiersBody": "• Free: Temel rüya günlüğü ve sınırlı analiz erişimi\n• Premium: Genişletilmiş analiz ve gelişmiş geçmiş özellikleri"
+  },
+  "orb": {
+    "screenTitle": "Rüya Dinleme & Orb",
+    "previewBadge": "Gerçek mikrofon kaydı aktif — metne çevirme için backend bekleniyor",
+    "recordingActiveBadge": "Kaydediliyor • {{duration}}",
+    "liveListeningLabel": "Seni dinliyorum...",
+    "liveListeningSublabel": "Mikrofon sesine gerçek zamanlı tepki veriyor. Bitirince durdurabilirsin.",
+    "micLevelLabel": "Mikrofon Seviyesi",
+    "startRecording": "Türkçe Anlatmaya Başla",
+    "stopRecording": "Kaydı Durdur",
+    "recordedClipTitle": "Kayıtlı Rüya Sesi",
+    "checkTranscriptionButton": "Metne Çevir (tr-TR)",
+    "recordingSavedNotice": "Ses kaydın cihazında hazır. Oynatıp ses kalitesini kontrol edebilirsin. Türkçe yazıya dökme için Supabase Edge Function (Whisper/Gemini) veya Development Build gerekiyor.",
+    "recordingErrorMessage": "Mikrofon kaydı başlatılamadı veya durdurulamadı. İzinleri kontrol edip tekrar dene.",
+    "micPermissionTitle": "Mikrofon İzni Gerekli",
+    "micPermissionMessage": "Rüyanı sesli kaydedebilmek için cihaz ayarlarından mikrofon izni vermelisin.",
+    "sttBackendRequired": "Türkçe ses-metin servisi henüz bağlı değil. Backend eklendiğinde bu kayıt otomatik metne çevrilecektir.",
+    "openListeningPreview": "Dinleme Animasyonunu Gör",
+    "openAnalyzingPreview": "Analiz Orb Önizlemesini Aç",
+    "states": {
+      "idle": {
+        "tab": "Sakin",
+        "label": "Hazırım",
+        "sublabel": "Rüyanı dinlemeye veya analiz etmeye hazır."
+      },
+      "listening": {
+        "tab": "Dinliyor",
+        "label": "Seni dinliyorum...",
+        "sublabel": "Sesli anlatımın için canlı dalga ve halka animasyonu."
+      },
+      "analyzing": {
+        "tab": "Analiz",
+        "label": "Rüyan inceleniyor...",
+        "sublabel": "Semboller ve duygusal temalar bir araya getiriliyor."
+      },
+      "complete": {
+        "tab": "Hazır",
+        "label": "Analiz tamamlandı",
+        "sublabel": "Sembolik yorumun görüntülenmeye hazır."
+      }
+    }
+  }
+}

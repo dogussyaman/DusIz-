@@ -1,0 +1,200 @@
+[
+  {
+    "id": "art-how-to-interpret-dreams",
+    "slug": "ruya-nasil-yorumlanir",
+    "categoryId": "cat-interpretation",
+    "title": "Rüya nasıl yorumlanır?",
+    "summary": "Sağlıklı bir rüya yorumu, hazır sözlük kalıplarından çok kendi duygularını, güncel yaşamını ve çağrışımlarını gözlemlemeye dayanır.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Bir rüyayı anlamaya çalışırken tek ve kesin bir “doğru cevap” aramak yerine açık uçlu bir merak geliştirmek çok daha faydalıdır. Aynı nesne ya da mekân iki farklı insanda tamamen farklı anıları ve duyguları tetikleyebilir.",
+          "Pratik bir başlangıç olarak şu üç soruyu kendine sorabilirsin: Rüyada en baskın duygu neydi? Bu sahne yakın zamandaki hangi deneyimlerime benziyor? Benzer bir hissiyat uyanık hayatımda nerede karşıma çıkıyor?"
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Tek bir evrensel sözlük anlamı aramak yerine kendi bağlamına odaklan.",
+      "Rüyadaki olay örgüsü kadar uyandığındaki duygu da önemlidir.",
+      "Rüya yorumu öznel bir düşünme pratiğidir; kesin teşhis ya da kehanet değildir."
+    ],
+    "tags": ["yorumlama", "öznel", "farkındalık", "rehber"],
+    "contentKind": "interpretive",
+    "readingTimeMinutes": 2,
+    "disclaimer": "Bu rehberdeki yaklaşımlar kişisel farkındalık ve düşünme pratiği içindir; bilimsel teşhis, tıbbi öneri veya kehanet niteliği taşımaz.",
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "relatedArticleIds": ["art-role-of-emotions-in-interpretation", "art-symbols-vary-by-person"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-nir-tononi-2010"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-role-of-emotions-in-interpretation",
+    "slug": "ruyadaki-duygularin-onemi",
+    "categoryId": "cat-interpretation",
+    "title": "Rüyadaki duyguların önemi",
+    "summary": "Görsel detaylar zamanla silinse de rüyadaki duygu tonu güncel ihtiyaçlarını ve zihinsel yükünü fark etmekte güçlü bir ipucu sunar.",
+    "sections": [
+      {
+        "paragraphs": [
+          "İki kişi tamamen aynı sahneyi —örneğin bir denizi— görebilir; biri sakinlik ve özgürlük hissederken diğeri endişe duyabilir. Bu nedenle sembolün tek başına isminden çok o an uyandırdığı his belirleyicidir.",
+          "Uyku bilimi de REM uykusu sırasında duygusal beyin devrelerinin yüksek etkinlik gösterdiğini ortaya koyar. Rüya günlüğüne yalnızca “ne gördüğünü” değil, “ne hissettiğini” de eklemek zamanla duygusal örüntülerini görmeni kolaylaştırır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Aynı sembol farklı duygularla tamamen farklı çağrışımlar taşır.",
+      "Uyandığın ilk dakikadaki his tonunu not almak kıymetlidir.",
+      "Duygu gözlemi kişisel farkındalık sağlar; tek başına klinik tanı yerine geçmez."
+    ],
+    "tags": ["duygular", "his", "yorumlama", "farkındalık"],
+    "contentKind": "interpretive",
+    "readingTimeMinutes": 2,
+    "disclaimer": "Bu bölüm kişisel gözlem ve sembolik değerlendirme içindir; psikolojik veya tıbbi teşhis niteliği taşımaz.",
+    "scienceFactIds": ["fact-sleep-emotional-regulation"],
+    "relatedArticleIds": ["art-emotions-dreams", "art-how-to-interpret-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-goldstein-walker-2014"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-symbols-vary-by-person",
+    "slug": "ruya-sembolleri-neden-kisiden-kisiye-degisir",
+    "categoryId": "cat-interpretation",
+    "title": "Rüya sembolleri neden kişiden kişiye değişir?",
+    "summary": "Kişisel anılar, kültür, dil ve günlük yaşam deneyimleri aynı sembolün her insanda farklı bir çağrışım uyandırmasına yol açar.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Örneğin “köpek” imgesi çocukluğunu sevgi dolu bir evcil hayvanla geçirmiş biri için güven ve neşe anlamına gelirken, daha önce korku verici bir deneyim yaşamış biri için tedirginlik uyandırabilir.",
+          "Benzer şekilde kültürel anlatılar, aile içi hikâyeler ve toplumun ortak metaforları da rüya imgelerine yüklenen anlamları şekillendirir. Bu yüzden sabit kalıplar sunan sözlükler yalnızca genel bir başlangıç fikri verebilir; asıl bağlam kişinin kendi yaşamıdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Kişisel anılar ve duygusal geçmiş sembolün anlamını doğrudan etkiler.",
+      "Kültürel farklılıklar aynı imgeye zıt çağrışımlar yükleyebilir.",
+      "Sembol sözlükleri kesin hüküm değil, düşünmeyi başlatan öneriler sunar."
+    ],
+    "tags": ["semboller", "kültür", "kişisel bağlam", "farklılık"],
+    "contentKind": "interpretive",
+    "readingTimeMinutes": 2,
+    "disclaimer": "Rüya sembolleri özneldir ve bilimsel kesinlik taşımaz. Bu içerik kültürel ve düşünsel bir çerçeve sunar.",
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "relatedArticleIds": ["art-science-vs-tradition", "art-how-to-interpret-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-nir-tononi-2010"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-dream-journal-guide",
+    "slug": "ruya-gunlugu-nasil-tutulur",
+    "categoryId": "cat-interpretation",
+    "title": "Rüya günlüğü nasıl tutulur?",
+    "summary": "Uyandıktan sonraki ilk dakikalarda kısa anahtar kelimeler, duygu tonu ve tarih kaydetmek rüya hatırlama alışkanlığını güçlendirir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Rüya günlüğü tutmak için kusursuz edebî cümleler kurmak gerekmez. Uyandığın ilk dakikalarda henüz yataktan kalkmadan ya da günün karmaşasına girmeden 3–4 anahtar kelime, belirgin bir mekân ve uyandığındaki duygu durumunu yazmak çoğu zaman yeterlidir.",
+          "Zamanla biriken kayıtlar; yoğun stres dönemlerinde hangi temaların sıklaştığını, uyku düzenindeki değişikliklerin rüya canlılığını nasıl etkilediğini sakin bir gözle fark etmene yardımcı olur."
+        ]
+      },
+      {
+        "heading": "Pratik ipuçları",
+        "paragraphs": [
+          "Her rüyaya kısa bir başlık ver, tarihi ve uyandığındaki hissi ekle, önemli detayları parça parça da olsa not al ve kendini her gece hatırlamak için zorlama. Tutarlı ve baskısız bir rutin en sürdürülebilir yaklaşımdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "İlk dakikalarda anahtar kelimeler yazmak unutmayı yavaşlatır.",
+      "Duygu tonu ve tarih eklemek zaman içindeki örüntüleri görünür kılar.",
+      "Mükemmel yazmak değil, sakin ve düzenli not tutmak önemlidir."
+    ],
+    "tags": ["rüya günlüğü", "hatırlama", "alışkanlık", "rehber"],
+    "contentKind": "guide",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-dream-recall-brain", "fact-non-dreamers-do-dream"],
+    "relatedArticleIds": ["art-dream-recall", "art-does-everyone-dream"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-eichenlaub-2014", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-science-vs-tradition",
+    "slug": "bilimsel-bilgi-ile-geleneksel-tabir-farki",
+    "categoryId": "cat-interpretation",
+    "title": "Bilimsel bilgi ile geleneksel rüya tabiri arasındaki fark",
+    "summary": "Uyku bilimi ölçülebilir beyin süreçlerini incelerken geleneksel rüya tabiri kültürel, tarihî ve öznel anlatılara dayanır.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Bilimsel yaklaşım rüyaları polisomnografi, EEG, beyin görüntüleme ve sistematik gözlemlerle araştırır. Test edilebilir hipotezler kurar, kanıt düzeylerini belirtir ve henüz bilinmeyen noktaları açıkça kabul eder.",
+          "Geleneksel rüya tabirleri ise farklı toplumların tarih, edebiyat, inanç ve sözlü kültür birikimlerinden doğmuştur. Semboller üzerinden anlam aramak kültürel olarak zengin ve düşündürücü olabilir; ancak bu yorumlar bilimsel bir doğrulama ya da geleceğe dair kesin bir bilgi sunmaz."
+        ]
+      },
+      {
+        "heading": "DreamGuide'ın yaklaşımı",
+        "paragraphs": [
+          "Bu uygulamada bilimsel bilgi kartları ile sembolik/kültürel yorumlar her zaman ayrı bölümler ve net uyarılarla sunulur. Amaç, kullanıcıya hem güvenilir bilgi hem de yargılamayan bir öz-keşif alanı vermektir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Uyku bilimi ölçülebilir verilere ve tekrarlanabilir araştırmalara dayanır.",
+      "Geleneksel rüya tabiri kültürel ve öznel bir anlatı geleneğidir.",
+      "İki alanı birbirine karıştırmadan ayrı ayrı değerlendirmek en sağlıklı yaklaşımdır."
+    ],
+    "tags": ["bilim", "geleneksel tabir", "kültür", "fark"],
+    "contentKind": "interpretive",
+    "readingTimeMinutes": 3,
+    "disclaimer": "Geleneksel ve sembolik rüya tabirleri bilimsel veri veya kesin öngörü değildir; yalnızca kültürel ve öznel perspektif olarak ele alınmalıdır.",
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "relatedArticleIds": ["art-dreams-predict-future", "art-symbols-vary-by-person"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-nir-tononi-2010", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-dreams-predict-future",
+    "slug": "ruyalar-gelecegi-gosterir-mi",
+    "categoryId": "cat-interpretation",
+    "title": "Rüyalar geleceği gösterir mi?",
+    "summary": "Rüyaların geleceği öngördüğüne dair bilimsel kanıt yoktur; benzerlik hissi çoğunlukla doğrulama yanlılığı ve seçici hatırlamayla açıklanır.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Bazen görülen bir rüyanın günler sonra yaşanan bir olaya benzediğini hissetmek çok şaşırtıcı gelebilir. Ancak günümüze kadar yapılan bilimsel araştırmalar, rüyaların geleceği önceden bilme veya kehanet niteliği taşıdığına dair güvenilir bir kanıt ortaya koymamıştır.",
+          "Bu güçlü tesadüf hissinin birkaç doğal bilişsel açıklaması vardır: İnsanlar her yıl yüzlerce rüya görür; bunların çoğunu unutur ancak gerçek hayatla tesadüfen örtüşen tek bir ayrıntıyı çarpıcı biçimde hatırlar (seçici hatırlama ve doğrulama yanlılığı). Ayrıca beyin, gün içindeki belirsiz ipuçlarını farkında olmadan değerlendirip olası senaryoları hayal edebilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Rüyaların geleceği gösterdiğini destekleyen bilimsel bir kanıt yoktur.",
+      "Doğrulama yanlılığı ve seçici hatırlama tesadüfleri olduğundan daha anlamlı gösterir.",
+      "Rüyaları kehanet olarak görmek yerine güncel duygu ve düşünceleri fark etmek için kullanmak daha sağlıklıdır."
+    ],
+    "tags": ["gelecek", "kehanet", "doğrulama yanlılığı", "bilim"],
+    "contentKind": "interpretive",
+    "readingTimeMinutes": 2,
+    "disclaimer": "Rüyalar kehanet veya gelecek tahmini olarak değerlendirilmemelidir; kararlarınızı yalnızca rüyalara dayandırmamanız önerilir.",
+    "evidenceSummary": "Kehanet veya geleceği görme iddiasını destekleyen tekrarlanabilir bilimsel kanıt bulunmamaktadır.",
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "relatedArticleIds": ["art-science-vs-tradition", "art-how-to-interpret-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-nir-tononi-2010"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  }
+]

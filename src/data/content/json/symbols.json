@@ -1,0 +1,615 @@
+[
+  {
+    "id": "sym-su-deniz",
+    "slug": "su-ve-deniz",
+    "term": "Su / Deniz",
+    "shortSummary": "Duygu hâli, akış ve belirsizlik hisleriyle sıkça ilişkilendirilen sembol.",
+    "generalDescription": "Su ve deniz imgeleri, rüya anlatılarında en sık karşılaşılan doğa temaları arasındadır. Kişinin o anki duygusal tonuyla güçlü biçimde değiştiği için tek bir sabit anlam yerine rüyanın atmosferi üzerinden okunması daha sağlıklıdır.",
+    "symbolicAssociations": ["Duygusal akış", "Sakinlik veya fırtına", "Bilinmeyen", "Yenilenme"],
+    "contextVariations": [
+      {
+        "context": "Durgun ve berrak su",
+        "possibleMeaning": "İçsel sakinlik, dinlenme ihtiyacı veya zihinsel netlik çağrışımı yaratabilir."
+      },
+      {
+        "context": "Dalgalı ya da bulanık deniz",
+        "possibleMeaning": "Yoğun duygusal yük, belirsizlik veya kontrol dışı gelişmeler hissini yansıtabilir."
+      },
+      {
+        "context": "Suyun içinde rahatça yüzmek",
+        "possibleMeaning": "Zorlu bir duyguyla uyum sağlama ya da akışta kalabilme güveniyle bağdaştırılabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu ve Akdeniz kültürü",
+        "note": "Geleneksel anlatılarda su sıklıkla arınma, bereket, yolculuk ve hayatın akışıyla ilişkilendirilmiştir."
+      },
+      {
+        "regionOrTradition": "Doğu felsefesi ve sembolizmi",
+        "note": "Akışkanlık, esneklik ve koşullara uyum sağlama metaforu olarak da anılır."
+      }
+    ],
+    "reflectionQuestions": [
+      "Rüyadaki su sakin miydi yoksa hareketli mi?",
+      "Suya baktığında ya da içine girdiğinde hangi duygu öne çıktı?",
+      "Yakın zamanda hayatında akışına bırakmakta zorlandığın bir durum var mı?"
+    ],
+    "scientificNote": "Su ve deniz imgelerinin evrensel tek bir nörobiyolojik anlamı yoktur; görsel sahneler kişisel anılar, deneyimler ve duygusal tonla birlikte şekillenir.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-orman", "sym-ucmak"],
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "sourceIds": ["src-nir-tononi-2010", "src-ninds-sleep"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-yilan",
+    "slug": "yilan",
+    "term": "Yılan",
+    "shortSummary": "Kültürel anlatılarda dönüşüm, dikkat veya tetikte olma hissini çağrıştırabilir.",
+    "generalDescription": "Yılan, tarihsel olarak birbirine zıt anlamların yüklendiği güçlü bir imgedir. Bir kişi için korku ve tehdit çağrıştırırken başka bir gelenekte yenilenme, şifa veya bilgelik metaforu olarak görülebilir.",
+    "symbolicAssociations": ["Dönüşüm", "Dikkat", "Belirsiz tehdit", "Tetikte olma"],
+    "contextVariations": [
+      {
+        "context": "Yılandan kaçmak veya korkmak",
+        "possibleMeaning": "Gündelik yaşamda huzursuzluk veren ya da yüzleşmekten çekinilen bir konuya eşlik edebilir."
+      },
+      {
+        "context": "Yılanı uzaktan sakin biçimde izlemek",
+        "possibleMeaning": "Değişime mesafeli ama gözlemci bir tutumu çağrıştırabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu geleneksel tabirleri",
+        "note": "Halk anlatılarında sıklıkla temkinli olunması gereken bir durum veya rekabet motifiyle anılır; ancak rüyanın genel hissine göre farklı yorumlanır."
+      },
+      {
+        "regionOrTradition": "Antik Akdeniz ve tıp sembolizmi",
+        "note": "Deri değiştirmesi nedeniyle yenilenme, iyileşme ve dönüşüm simgesi olarak da kullanılmıştır."
+      }
+    ],
+    "reflectionQuestions": [
+      "Rüyada yılandan uzaklaşmaya mı çalıştın, yoksa onu sakince mi izledin?",
+      "Yakın zamanda dikkatini çeken veya seni tetikte tutan bir durum var mı?"
+    ],
+    "scientificNote": "Evrimsel ve kültürel öğrenmeler nedeniyle tehdit çağrıştıran canlı imgeleri rüyalarda daha canlı hatırlanabilir; ancak tek bir kesin anlamı yoktur.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-hayvanlar", "sym-kovalanmak"],
+    "scienceFactIds": ["fact-sleep-emotional-regulation"],
+    "sourceIds": ["src-goldstein-walker-2014", "src-nir-tononi-2010"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-ucmak",
+    "slug": "ucmak",
+    "term": "Uçmak",
+    "shortSummary": "Özgürlük, hafifleme ve yeni bir bakış açısı arayışıyla sıkça ilişkilendirilir.",
+    "generalDescription": "Uçma rüyaları pek çok kültürde canlı ve akılda kalıcı deneyimler olarak bildirilir. Rüyada yukarıdan bakmak, hafiflemek veya yer çekiminden kurtulmak genellikle o anki duygu durumuna göre ferahlama ya da tedirginlik çağrıştırır.",
+    "symbolicAssociations": ["Özgürlük", "Kontrol", "Hafifleme", "Geniş bakış açısı"],
+    "contextVariations": [
+      {
+        "context": "Rahatça süzülmek",
+        "possibleMeaning": "Özgüven, ferahlama veya yüklerden arınma isteğiyle bağdaştırılabilir."
+      },
+      {
+        "context": "Yükselmekte zorlanmak veya yere yakın kalmak",
+        "possibleMeaning": "Engellenmişlik, yorgunluk ya da bir hedefe ulaşırken hissedilen çaba duygusunu yansıtabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Modern Batı sembolizmi",
+        "note": "Çoğunlukla kişisel özgürlük, yaratıcılık ve sınırlardan taşma arzusu olarak yorumlanır."
+      },
+      {
+        "regionOrTradition": "Anadolu halk anlatıları",
+        "note": "Yükseklerde süzülmek sıklıkla uzak yolculuk, beklenti veya ruhsal hafifleme temalarıyla anılmıştır."
+      }
+    ],
+    "reflectionQuestions": [
+      "Uçarken kendini özgür mü yoksa tedirgin mi hissettin?",
+      "Şu sıralar hangi yüklerden hafiflemek istiyorsun?"
+    ],
+    "scientificNote": "Uçma hissi, REM uykusundaki kas gevşemesi ve denge algısındaki değişimlerin beyin içinde öznel bir hareket deneyimine dönüşmesiyle ortaya çıkabilir.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-dusmek", "sym-merdiven"],
+    "scienceFactIds": ["fact-lucid-dream-verification", "fact-sleep-cycles-overview"],
+    "sourceIds": ["src-laberge-1981", "src-ninds-sleep"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-dusmek",
+    "slug": "dusmek",
+    "term": "Düşmek",
+    "shortSummary": "Kontrol kaybı, belirsizlik veya uykuya dalış anındaki fiziksel sıçramalarla eşleşebilir.",
+    "generalDescription": "Boşluğa düşme hissi hem uykuya dalma anında hem de uzun bir rüyanın ortasında sıkça yaşanır. Bir yandan duygusal belirsizlik temalarını çağrıştırırken diğer yandan tamamen fizyolojik bir uyku geçiş tepkisi de olabilir.",
+    "symbolicAssociations": ["Kontrol kaybı", "Belirsizlik", "Ani uyanma", "Destek arayışı"],
+    "contextVariations": [
+      {
+        "context": "Uykuya yeni dalarken düşüp sıçramak",
+        "possibleMeaning": "Çoğunlukla sembolik bir anlamdan çok zararsız bir hipnik sıçrama tepkisidir."
+      },
+      {
+        "context": "Uzun bir rüya sırasında yüksekten düşmek",
+        "possibleMeaning": "Kararsızlık, zemin kaybı hissi veya artan sorumluluk baskısıyla ilişkilendirilebilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Yaygın modern yorumlar",
+        "note": "Kontrolü kaybetme korkusu veya bir değişim eşiğinde güvensiz hissetme metaforu olarak okunur."
+      },
+      {
+        "regionOrTradition": "Kültürler arası gözlem",
+        "note": "Biyolojik uyku başlangıcı sıçraması evrensel olduğundan düşme teması neredeyse her toplumda benzer sıklıkla anlatılır."
+      }
+    ],
+    "reflectionQuestions": [
+      "Düşme hissi uykuya dalarken mi yoksa uzun bir rüyanın ortasında mı oldu?",
+      "Yaşamında şu an zeminini kaygan hissettiğin bir alan var mı?"
+    ],
+    "scientificNote": "Uykuya geçiş evrelerinde (N1/N2) yaşanan istemsiz kas seğirmeleri (hipnik sıçrama) beyin tarafından düşme benzeri bir his olarak algılanabilir ve toplumda oldukça yaygındır.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-ucmak", "sym-kovalanmak"],
+    "scienceFactIds": ["fact-hypnic-jerks"],
+    "sourceIds": ["src-cuellar-2015", "src-ninds-sleep"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-kovalanmak",
+    "slug": "kovalanmak",
+    "term": "Kovalanmak",
+    "shortSummary": "Kaçınma, baskı altında hissetme veya yüzleşmekten çekinilen durumları çağrıştırabilir.",
+    "generalDescription": "Kovalanma rüyaları dünyanın farklı yerlerinde en sık bildirilen gergin rüya senaryolarından biridir. Çoğu zaman kovalayan figürden çok rüyanın yarattığı aciliyet, baskı ve kaçış duygusu belirleyicidir.",
+    "symbolicAssociations": ["Kaçınma", "Baskı", "Kaygı", "Harekete geçme"],
+    "contextVariations": [
+      {
+        "context": "Kaçarken ağırlaşmak veya koşamamak",
+        "possibleMeaning": "Yoğun stres hissinin REM kas gevşemesi algısıyla birleşmesine eşlik edebilir."
+      },
+      {
+        "context": "Kovalayan figürün belirsiz olması",
+        "possibleMeaning": "Somut bir kişiden çok genel bir endişe veya ertelenmiş bir konuyu çağrıştırabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Modern psikoloji esinli yorumlar",
+        "note": "Gündelik yaşamda ertelenen sorunlar veya kaçınılan duyguların rüya dilindeki bir yansıması olarak ele alınır."
+      },
+      {
+        "regionOrTradition": "Geleneksel halk anlatıları",
+        "note": "Kovalanan kişinin kurtulup kurtulmadığı üzerinden farklı öznel çıkarımlar yapılmıştır."
+      }
+    ],
+    "reflectionQuestions": [
+      "Rüyada seni kovalayan şey somut muydu yoksa belirsiz miydi?",
+      "Son zamanlarda ertelediğin veya yüzleşmekten kaçındığın bir konu var mı?"
+    ],
+    "scientificNote": "REM uykusunda tehdit algısıyla ilişkili duygusal devreler aktif olduğundan kovalanma benzeri senaryolar sıkça ortaya çıkabilir; bu bir kehanet değildir.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-dusmek", "sym-yilan"],
+    "scienceFactIds": ["fact-sleep-emotional-regulation", "fact-nightmare-irt-guideline"],
+    "sourceIds": ["src-goldstein-walker-2014", "src-aasm-nightmares"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-dis-dokulmesi",
+    "slug": "dis-dokulmesi",
+    "term": "Diş Dökülmesi",
+    "shortSummary": "Öz imaj, değişim kaygısı veya kırılganlık hisleriyle sıkça ilişkilendirilen yaygın tema.",
+    "generalDescription": "Diş dökülmesi pek çok insanın hayatında en az bir kez gördüğünü belirttiği klasik temalardandır. Öznel çağrışımları kadar uyku sırasındaki ağız/çene kaynaklı fiziksel uyarılarla da çakışabilir.",
+    "symbolicAssociations": ["Kırılganlık", "Öz imaj", "Değişim", "İletişim"],
+    "contextVariations": [
+      {
+        "context": "Dişlerin tek tek düşmesi ve utanma hissi",
+        "possibleMeaning": "Dış görünüş kaygısı, özgüven dalgalanması veya kendini ifade etme çekincesi çağrıştırabilir."
+      },
+      {
+        "context": "Ağrısız ve rahatlatıcı şekilde düşmesi",
+        "possibleMeaning": "Bir gerilimden kurtulma veya yeni bir döneme hazırlanma hissini anımsatabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu ve Orta Doğu geleneksel tabirleri",
+        "note": "Tarihsel olarak aile bağları veya yaşam süresiyle ilgili pek çok farklı halk yorumu üretilmiştir; bu yorumların bilimsel bir dayanağı yoktur."
+      },
+      {
+        "regionOrTradition": "Modern sembolik yaklaşımlar",
+        "note": "Daha çok kişisel değişim, yaş alma kaygısı veya kontrol kaybı hissi üzerinden ele alınır."
+      }
+    ],
+    "reflectionQuestions": [
+      "Rüyada dişlerinin dökülmesi sende utanç mı, korku mu yoksa şaşkınlık mı yarattı?",
+      "Kendini ifade etmekte veya kontrolü korumakta zorlandığın bir durum var mı?"
+    ],
+    "scientificNote": "Diş dökülmesi rüyasının kesin bir psikolojik ya da kehanet anlamı kanıtlanmamıştır; bazı durumlarda uyku sırasında çene/diş gerginliği gibi bedensel hislerle çakışabilir.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-olum", "sym-dusmek"],
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "sourceIds": ["src-nir-tononi-2010", "src-sf-dreams"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-olum",
+    "slug": "olum",
+    "term": "Ölüm",
+    "shortSummary": "Çoğu sembolik okumada gerçek bir kayıptan çok bir dönemin kapanışı ve yeni başlangıç olarak yorumlanır.",
+    "generalDescription": "Ölüm temalı rüyalar uyanıldığında sarsıcı ya da endişe verici gelebilir. Oysa hem modern sembolik yaklaşımlar hem pek çok kültürdeki yorumlar bu imgenin gerçek bir olayı haber vermediğini vurgular.",
+    "symbolicAssociations": ["Bitiş", "Yenilenme", "Ayrılık kaygısı", "Geçiş"],
+    "contextVariations": [
+      {
+        "context": "Kabullenici ve sakin bir veda hissi",
+        "possibleMeaning": "Bir alışkanlığın, iş döneminin veya yaşam evresinin kapanışını simgeleyebilir."
+      },
+      {
+        "context": "Yoğun korku veya kayıp kaygısı",
+        "possibleMeaning": "Sevilen birini kaybetme endişesi, yas süreci veya ani değişim stresine eşlik edebilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu geleneksel yorumları",
+        "note": "Halk anlatılarında sıklıkla tersine çevrilmiş anlamlarla (ömür uzunluğu veya yeni bir sayfa) anılmıştır; ancak bunlar kültürel anlatıdır, bilimsel kanıt değildir."
+      },
+      {
+        "regionOrTradition": "Çağdaş sembolik perspektif",
+        "note": "Dönüşüm, bırakabilme ve yeni başlangıç metaforu olarak okunur."
+      }
+    ],
+    "reflectionQuestions": [
+      "Rüyanın tonu korkutucu muydu yoksa kabullenici miydi?",
+      "Hayatında kapanmakta olan veya değişen bir sayfa var mı?"
+    ],
+    "scientificNote": "Ölüm temalı rüyalar geleceği gösteren bir işaret değildir; kayıp korkusu, yas veya büyük değişimlere eşlik eden duyguların uyku sırasında işlenmesinden doğabilir.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-bebek", "sym-kapi"],
+    "scienceFactIds": ["fact-sleep-emotional-regulation"],
+    "sourceIds": ["src-goldstein-walker-2014", "src-nir-tononi-2010"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-bebek",
+    "slug": "bebek",
+    "term": "Bebek",
+    "shortSummary": "Yeni başlangıçlar, sorumluluk, şefkat ve özen gösterme ihtiyacını çağrıştırabilir.",
+    "generalDescription": "Rüyada bebek görmek bazen aile gündemi veya yakın çevreyle doğrudan ilgili olabilirken, bazen de yeni bir fikir, proje veya kırılgan bir başlangıcın metaforu olarak deneyimlenir.",
+    "symbolicAssociations": ["Yeni başlangıç", "Sorumluluk", "Şefkat", "Savunmasızlık"],
+    "contextVariations": [
+      {
+        "context": "Bebeği huzurla kucaklamak",
+        "possibleMeaning": "Yeni bir hedefe, ilişkiye veya alışkanlığa gösterilen özeni çağrıştırabilir."
+      },
+      {
+        "context": "Bebeği korumakta zorlanmak veya kaybetmek",
+        "possibleMeaning": "Sorumluluk altında bunalma ya da değerli bir şeyi koruyamama kaygısını yansıtabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu ve Akdeniz kültürü",
+        "note": "Geleneksel olarak yeni haber, umut, masumiyet ve aile bereketiyle ilişkilendirilir."
+      },
+      {
+        "regionOrTradition": "Modern sembolik yaklaşımlar",
+        "note": "Kişinin kendi içindeki yeni potansiyeli, yaratıcılığı veya şefkat ihtiyacını temsil edebilir."
+      }
+    ],
+    "reflectionQuestions": [
+      "Rüyadaki bebekle ilişkin nasıldı — koruyucu mu, şaşkın mı, huzurlu mu?",
+      "Yaşamında özenle büyütmek istediğin yeni bir fikir veya dönem var mı?"
+    ],
+    "scientificNote": "Bebek imgeleri günlük yaşam beklentileri, yakın çevredeki olaylar ve empati duygularının anı ağlarıyla birleşmesinden ortaya çıkabilir.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-ev", "sym-olum"],
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "sourceIds": ["src-nir-tononi-2010", "src-ninds-sleep"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-ev",
+    "slug": "ev",
+    "term": "Ev",
+    "shortSummary": "Güvenlik duygusu, aidiyet ve kişinin kendi iç dünyasıyla sıkça özdeşleştirilir.",
+    "generalDescription": "Ev, uzun süreli hafızanın en güçlü mekânsal referansları arasında yer alır. Rüyalarda hem çocukluk anıları hem de güncel güven ve aidiyet duyguları çoğu zaman bir ev sahnesi üzerinden kurulur.",
+    "symbolicAssociations": ["Güvenlik", "Aidiyet", "İç dünya", "Anılar"],
+    "contextVariations": [
+      {
+        "context": "Çocukluk veya eski aile evi",
+        "possibleMeaning": "Geçmiş anıları, alışılmış güven hissini veya çözülmemiş bir aile konusunu anımsatabilir."
+      },
+      {
+        "context": "Evde daha önce bilinmeyen odalar keşfetmek",
+        "possibleMeaning": "Kişinin kendi içinde henüz fark etmediği yeni yönlere veya olasılıklara duyduğu merakı simgeleyebilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu geleneksel anlatıları",
+        "note": "Evin aydınlık, sağlam veya dağınık olması üzerinden aile huzuru ve düzen temalarıyla ilişkilendirilmiştir."
+      },
+      {
+        "regionOrTradition": "Modern sembolik yaklaşımlar",
+        "note": "Sıklıkla benlik algısı, kişisel sınırlar ve psikolojik güvenlik alanı metaforu olarak okunur."
+      }
+    ],
+    "reflectionQuestions": [
+      "Ev tanıdık mıydı yoksa daha önce hiç görmediğin odaları mı vardı?",
+      "Günlük hayatında kendini en güvende ve 'evinde' hissettiren unsurlar neler?"
+    ],
+    "scientificNote": "Tanıdık mekânlar uzun süreli belleğin en köklü yapılarındandır; rüya anlatısı kurulurken sıkça hazır sahne olarak kullanılırlar.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-kapi", "sym-merdiven"],
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "sourceIds": ["src-ninds-sleep", "src-nir-tononi-2010"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-kapi",
+    "slug": "kapi",
+    "term": "Kapı",
+    "shortSummary": "Eşik, fırsat, sınır koyma veya karar aşamalarıyla ilişkilendirilen sembol.",
+    "generalDescription": "Kapı imgeleri bir alandan diğerine geçişi temsil eder. Rüyadaki kapının açık, kapalı, kilitli ya da bilinmeyen bir yere açılıyor olması öznel çağrışımı belirgin şekilde değiştirir.",
+    "symbolicAssociations": ["Yeni fırsat", "Sınırlar", "Karar", "Eşik"],
+    "contextVariations": [
+      {
+        "context": "Açık bir kapıdan geçmek",
+        "possibleMeaning": "Yeni olasılıklara açıklık, merak veya bir kararı kabul etme hissini çağrıştırabilir."
+      },
+      {
+        "context": "Kilitli veya açılmayan kapı",
+        "possibleMeaning": "Engellenmişlik, bekleyiş ya da konulan sağlıklı/zorlayıcı sınırlarla ilişkilendirilebilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu kültürü",
+        "note": "“Yeni bir kapı açılması” deyiminde olduğu gibi fırsat, davet ve yeni dönem anlamlarıyla sıkça örtüşür."
+      },
+      {
+        "regionOrTradition": "Evrensel mimari metafor",
+        "note": "Farklı kültürlerde özel alan ile dış dünya arasındaki sınır ve geçiş ritüelini simgeler."
+      }
+    ],
+    "reflectionQuestions": [
+      "Kapı açık mıydı, kilitli miydi yoksa sen mi açmaya çalıştın?",
+      "Şu an eşiğinde durduğun bir karar var mı?"
+    ],
+    "scientificNote": "Kapılar ve eşikler anlatısal rüyalarda bir sahneden diğerine geçişi sağlayan yaygın görsel bağlayıcılar olarak ortaya çıkar.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-ev", "sym-merdiven"],
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "sourceIds": ["src-nir-tononi-2010"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-orman",
+    "slug": "orman",
+    "term": "Orman",
+    "shortSummary": "Doğal keşif, bilinmeyen yollar, yalnız kalma veya dinginlik temaları taşır.",
+    "generalDescription": "Orman rüyaları kişinin doğayla ve bilinmeyenle kurduğu ilişkiyi yansıtan güçlü bir atmosfer yaratır. Işık miktarı, yolların belirginliği ve rüyadaki duygu tonu çağrışımı tamamen değiştirebilir.",
+    "symbolicAssociations": ["Keşif", "Belirsizlik", "Dinginlik", "Yol arayışı"],
+    "contextVariations": [
+      {
+        "context": "Aydınlık ve ferah bir orman",
+        "possibleMeaning": "Zihinsel sakinleşme, doğayla bağ kurma ve nefes alma ihtiyacını çağrıştırabilir."
+      },
+      {
+        "context": "Karanlık ve patikaların kaybolduğu orman",
+        "possibleMeaning": "Yönünü bulmaya çalışırken hissedilen kararsızlık veya belirsizlik duygusunu yansıtabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Avrupa ve Kuzey masal geleneği",
+        "note": "Orman hem sınav ve bilinmeyen tehlikelerin hem de dönüşüm ve keşfin mekânı olarak anlatılmıştır."
+      },
+      {
+        "regionOrTradition": "Doğa merkezli gelenekler",
+        "note": "Canlılık, dinginlik ve insanın doğanın bir parçası oluşuyla ilişkilendirilir."
+      }
+    ],
+    "reflectionQuestions": [
+      "Ormanda kaybolmuş mu hissettin yoksa merakla keşifte miydin?",
+      "Zihnini sadeleştirmek için nasıl bir ortama ihtiyaç duyuyorsun?"
+    ],
+    "scientificNote": "Doğa sahneleri rüyalarda duygusal kontrast (huzur ve belirsizlik) oluşturmak için sıkça belirir; kesin tek bir anlamı yoktur.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-su-deniz", "sym-hayvanlar"],
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "sourceIds": ["src-nir-tononi-2010", "src-ninds-sleep"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-hayvanlar",
+    "slug": "hayvanlar",
+    "term": "Hayvanlar",
+    "shortSummary": "İçgüdüler, yakınlık, koruyuculuk veya doğallık hisleriyle ilişkilendirilebilir.",
+    "generalDescription": "Rüyada görülen hayvanların çağrışımı türüne göre olduğu kadar kişinin o hayvanla geçmiş deneyimlerine göre de büyük ölçüde değişir. Kedi, köpek, kuş ya da yırtıcı bir hayvan herkes için aynı duyguyu üretmez.",
+    "symbolicAssociations": ["İçgüdü", "Sadakat", "Özgürlük", "Tetikte olma"],
+    "contextVariations": [
+      {
+        "context": "Evcil ve sakin hayvanlar",
+        "possibleMeaning": "Güven, yakınlık, şefkat ve arkadaşlık çağrışımı yaratabilir."
+      },
+      {
+        "context": "Yabani veya hızlı hareket eden hayvanlar",
+        "possibleMeaning": "Güçlü enerji, özgürlük isteği veya tetikte olma hâlini yansıtabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu ve Orta Asya gelenekleri",
+        "note": "Kurt, kartal, at ve geyik gibi hayvanlar farklı dönemlerde rehberlik, güç veya özgürlük metaforu olarak anılmıştır."
+      },
+      {
+        "regionOrTradition": "Modern bireysel yorum",
+        "note": "Kişinin o hayvanla çocukluk ve günlük yaşamdaki kişisel ilişkisi belirleyici kabul edilir."
+      }
+    ],
+    "reflectionQuestions": [
+      "Rüyadaki hayvanın davranışı nasıldı ve sana ne hissettirdi?",
+      "O hayvan senin gözünde en çok hangi özelliği temsil ediyor?"
+    ],
+    "scientificNote": "Hayvan sembollerinin anlamı kişiden kişiye ve kültürden kültüre büyük ölçüde değişir; öznel anılar belirleyicidir.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-yilan", "sym-orman"],
+    "scienceFactIds": ["fact-animal-rem-replay"],
+    "sourceIds": ["src-louie-wilson-2001", "src-nir-tononi-2010"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-ates",
+    "slug": "ates",
+    "term": "Ateş",
+    "shortSummary": "Güçlü enerji, dönüşüm, tutku veya yoğun öfke/kaygı gibi karşıt temaları barındırır.",
+    "generalDescription": "Ateş hem ısıtan ve aydınlatan güvenli bir kaynak hem de kontrolden çıktığında tehdit oluşturan bir güçtür. Bu ikili doğası rüyadaki duygusal bağlamı özellikle önemli kılar.",
+    "symbolicAssociations": ["Enerji", "Dönüşüm", "Öfke veya tutku", "Sıcaklık"],
+    "contextVariations": [
+      {
+        "context": "Kontrollü ateş (kamp ateşi, ocak, mum)",
+        "possibleMeaning": "Odaklanma, sıcaklık, huzur veya yaratıcı motivasyon çağrıştırabilir."
+      },
+      {
+        "context": "Kontrolden çıkan yangın",
+        "possibleMeaning": "Bunalmışlık, birikmiş gerginlik veya hızlı değişim kaygısına eşlik edebilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu ve kadim kültürler",
+        "note": "Ocak ateşi birlik ve yaşam sıcaklığının, büyük alevler ise dönüşümün ve uyarının simgesi olmuştur."
+      },
+      {
+        "regionOrTradition": "Modern sembolik yaklaşımlar",
+        "note": "Yoğun duygusal enerji, sınır aşımı veya öfke/tutku dengesi üzerinden okunur."
+      }
+    ],
+    "reflectionQuestions": [
+      "Ateş ısıtan sakin bir ışık mıydı yoksa tehdit edici miydi?",
+      "Son günlerde seni hem heyecanlandıran hem yoran bir durum var mı?"
+    ],
+    "scientificNote": "Parlak ve yüksek kontrastlı görsel imgeler duygusal yoğunluk dönemlerinde bellekte daha güçlü yer edinebilir; kehanet anlamı taşımaz.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-su-deniz", "sym-olum"],
+    "scienceFactIds": ["fact-sleep-emotional-regulation"],
+    "sourceIds": ["src-goldstein-walker-2014"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-araba",
+    "slug": "araba",
+    "term": "Araba",
+    "shortSummary": "Yön belirleme, yaşam temposu ve kontrol duygusuyla sıkça bağdaştırılır.",
+    "generalDescription": "Otomobil, modern günlük yaşamın en tanıdık araçlarından biridir. Rüyada direksiyonda olmak, yolcu koltuğunda oturmak ya da frenlerin çalışmaması gibi detaylar çoğu zaman kontrol ve tempo duygusuyla ilişkilendirilir.",
+    "symbolicAssociations": ["Yön", "Kontrol", "Hız ve tempo", "Sorumluluk"],
+    "contextVariations": [
+      {
+        "context": "Direksiyonda rahatça sürmek",
+        "possibleMeaning": "Karar alma güveni ve kendi yolunu belirleme hissini çağrıştırabilir."
+      },
+      {
+        "context": "Frenlerin tutmaması veya kontrolün kaybolması",
+        "possibleMeaning": "Gündelik tempoda aşırı yüklenme ya da yavaşlayamama kaygısını yansıtabilir."
+      },
+      {
+        "context": "Yolcu koltuğunda oturmak",
+        "possibleMeaning": "Akışı başkasına bırakma, dinlenme veya pasif hissetme duygusunu uyandırabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Modern kent kültürü",
+        "note": "Eski dönemlerdeki yolculuk ve at arabası metaforlarının güncel karşılığı olarak kişisel ilerleme ve özerklikle anılır."
+      },
+      {
+        "regionOrTradition": "Bireysel bağlam",
+        "note": "Aracı günlük sık kullanan kişilerde rüya sahnesi çoğu zaman doğrudan motor ve mekânsal hafızanın bir tekrarıdır."
+      }
+    ],
+    "reflectionQuestions": [
+      "Rüyada aracı sen mi sürüyordun yoksa yolcu muydun?",
+      "Günlük hayatının hızı şu an sana uygun geliyor mu?"
+    ],
+    "scientificNote": "Araç kullanma gibi sık tekrar edilen gündelik eylemler, motor ve mekânsal belleğin etkisiyle rüyalarda kolayca belirebilir.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-merdiven", "sym-kapi"],
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "sourceIds": ["src-ninds-sleep", "src-nir-tononi-2010"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "sym-merdiven",
+    "slug": "merdiven",
+    "term": "Merdiven",
+    "shortSummary": "Aşamalar hâlinde ilerleme, çaba, yükselme veya geri dönüş hissini çağrıştırabilir.",
+    "generalDescription": "Merdiven rüyaları iki farklı düzey arasında adım adım geçişi ifade eder. Yukarı çıkmak, aşağı inmek ya da eksik basamaklarla karşılaşmak farklı öznel duygu tonları üretir.",
+    "symbolicAssociations": ["İlerleme", "Çaba", "Geçiş", "Denge"],
+    "contextVariations": [
+      {
+        "context": "Yukarı doğru rahatça çıkmak",
+        "possibleMeaning": "Hedeflere doğru adım adım ilerleme ve gelişim isteğiyle ilişkilendirilebilir."
+      },
+      {
+        "context": "Aşağı inmek",
+        "possibleMeaning": "İçe dönüş, geçmişe bakış veya daha temelli bir konuya odaklanma çağrışımı yaratabilir."
+      },
+      {
+        "context": "Sonsuz veya eksik basamaklı merdiven",
+        "possibleMeaning": "Sabırsızlık, belirsizlik ya da çabanın karşılığını görememe endişesini yansıtabilir."
+      }
+    ],
+    "culturalPerspectives": [
+      {
+        "regionOrTradition": "Anadolu ve klasik edebiyat",
+        "note": "Merdiven yükseliş, kademe ve emekle erişilen yeni bakış açılarının güçlü bir metaforudur."
+      },
+      {
+        "regionOrTradition": "Modern sembolik okuma",
+        "note": "Kişisel gelişim basamakları, sabır ve denge duygusuyla birlikte değerlendirilir."
+      }
+    ],
+    "reflectionQuestions": [
+      "Merdivenlerden yukarı mı çıkıyordun, aşağı mı iniyordun?",
+      "Şu an hangi konuda adım adım ilerlemeye çalışıyorsun?"
+    ],
+    "scientificNote": "Yükselme ve inme imgeleri uyku içindeki denge ve hareket algısının soyut bir yansıması olabilir; kesin teşhis anlamı taşımaz.",
+    "disclaimer": "Bu bölümdeki açıklamalar kültürel ve öznel sembolik bakış açılarıdır; bilimsel gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz.",
+    "relatedSymbolIds": ["sym-ev", "sym-ucmak"],
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "sourceIds": ["src-nir-tononi-2010", "src-ninds-sleep"],
+    "readingTimeMinutes": 2,
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27"
+  }
+]

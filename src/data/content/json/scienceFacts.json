@@ -1,0 +1,207 @@
+[
+  {
+    "id": "fact-sleep-cycles-overview",
+    "slug": "uyku-donguleri-ve-rem-orani",
+    "title": "Uyku döngüleri ve REM süresi",
+    "description": "Sağlıklı yetişkinlerde uyku, gecede birden çok kez tekrarlanan NREM (N1, N2, N3) ve REM evrelerinden oluşur. Gecenin ilk bölümünde derin NREM uykusu baskınken sabaha doğru REM dönemleri belirgin şekilde uzar.",
+    "evidenceLevel": "institutional_summary",
+    "sourceId": "src-ninds-sleep",
+    "limitationsNote": "Bireysel uyku süresi ve evre oranları yaşa, sağlık durumuna ve uyku borcuna göre değişebilir.",
+    "tags": ["uyku evreleri", "rem", "nrem", "döngü"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-rem-dream-activity",
+    "slug": "rem-ve-ruya-etkinligi",
+    "title": "REM evresi ve canlı rüya bildirimleri",
+    "description": "Laboratuvar uyanma çalışmalarında hızlı göz hareketlerinin (REM) sürdüğü evrelerde uyandırılan kişiler, diğer evrelere kıyasla çok daha sık ve canlı rüya deneyimleri bildirmiştir. Bu bulgu, rüyaların yalnızca birkaç saniyede oluştuğu yönündeki yaygın inancı desteklemez.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-dement-kleitman-1957",
+    "limitationsNote": "Klasik laboratuvar çalışması küçük örnekleme dayanır; günümüzde NREM uykusunda da rüya görülebildiği bilinmektedir.",
+    "tags": ["rem", "rüya süresi", "laboratuvar"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-nrem-dreaming",
+    "slug": "nrem-uykusunda-ruya-gorme",
+    "title": "Rüyalar yalnızca REM uykusuna özgü değildir",
+    "description": "Yüksek yoğunluklu EEG kayıtlarıyla yapılan araştırmalar, beynin arka bölgelerindeki belirli düşük frekanslı aktivite azalmasının hem REM hem de NREM uykusunda rüya bildirimleriyle ilişkili olduğunu göstermiştir.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-siclari-2017",
+    "limitationsNote": "NREM rüyaları çoğunlukla daha kısa ve düşünce benzeri olarak tarif edilir.",
+    "tags": ["nrem", "rem", "beyin", "eeg"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-dreaming-neurophysiology",
+    "slug": "ruya-sirasi-beyin-aglar",
+    "title": "Rüya sırasında duyusal ve mantık ağları arasındaki denge",
+    "description": "Kapsamlı nörobilim derlemeleri, rüya deneyiminin duyusal ve duygusal beyin bölgelerindeki görece yüksek aktivite ile mantıksal değerlendirme merkezlerindeki görece düşük kontrolün birleşimiyle şekillendiğini ortaya koyar.",
+    "evidenceLevel": "systematic_review",
+    "sourceId": "src-nir-tononi-2010",
+    "tags": ["beyin", "nörobilim", "korteks", "oluşum"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-non-dreamers-do-dream",
+    "slug": "ruya-hatirlamayanlar-da-ruya-gorur",
+    "title": "Rüya hatırlamadığını söyleyen kişilerde rüya kanıtı",
+    "description": "Hayatı boyunca rüya görmediğini ya da hatırlamadığını belirten ancak REM uyku davranış bozukluğu bulunan bireylerin uyku sırasında rüya içeriğini yansıtan hareketler sergilediği gözlemlenmiştir. Bu durum, rüya hatırlamamanın hiç rüya görmemek anlamına gelmediğini düşündürür.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-herlin-2015",
+    "limitationsNote": "Çalışma özel bir klinik grup (RBD) üzerinde yürütülmüştür; genel topluma doğrudan birebir oranlanamaz.",
+    "tags": ["hatırlama", "unutma", "her insan rüya görür mü"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-dream-recall-brain",
+    "slug": "ruya-hatirlama-sikligi-beyin-farki",
+    "title": "Rüya hatırlama sıklığı ve beyin aktivitesi",
+    "description": "Rüyalarını sık hatırlayan ve nadiren hatırlayan bireyler karşılaştırıldığında, özellikle bilgi bütünleştirme ve dış uyaranlara yönelmeyle ilişkili bazı beyin bölgelerinde (ör. temporoparietal kavşak ve medial prefrontal korteks) dinlenme hâlinde dahi aktivite farkları saptanmıştır.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-eichenlaub-2014",
+    "limitationsNote": "İlişkisel bir bulgudur; doğrudan nedensellik için daha fazla çalışma gerekir.",
+    "tags": ["hatırlama", "bellek", "beyin"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-sleep-emotional-regulation",
+    "slug": "uyku-ve-duygusal-duzenleme",
+    "title": "Uyku ve duygusal beyin işlevi",
+    "description": "Derleme çalışmaları, sağlıklı uykunun ve özellikle REM dönemlerinin duygusal deneyimlerin işlenmesine ve stres tepkilerinin dengelenmesine katkı sağladığını göstermektedir. Kronik uyku yoksunluğu ise olumsuz duygulara duyarlılığı artırabilir.",
+    "evidenceLevel": "systematic_review",
+    "sourceId": "src-goldstein-walker-2014",
+    "tags": ["duygu", "stres", "rem", "uyku düzeni"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-animal-rem-replay",
+    "slug": "kemirgenlerde-rem-sirasi-hafiza-tekrari",
+    "title": "Hayvanlarda REM uykusunda hafıza izlerinin tekrarı",
+    "description": "Kemirgenler üzerinde yapılan elektrofizyoloji kayıtları, uyanıklıkta öğrenilen mekânsal etkinlik örüntülerinin REM uykusu sırasında hipokampusta zamansal olarak yeniden oynatıldığını göstermiştir.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-louie-wilson-2001",
+    "limitationsNote": "Hayvanlardan öznel rüya bildirimi alınamadığı için bu bulgu, insanlardaki gibi hikâyeli rüya deneyiminin doğrudan kanıtı olarak yorumlanmamalıdır.",
+    "tags": ["hayvanlar", "hafıza", "hipokampus", "rem"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-lucid-dream-verification",
+    "slug": "bilincli-ruya-laboratuvar-dogrulamasi",
+    "title": "Bilinçli rüyanın (Lucid Dream) göz hareketleriyle doğrulanması",
+    "description": "Eğitimli katılımcıların rüya gördüklerinin farkına vardıklarında önceden belirlenen istemli göz hareketi sinyallerini REM uykusu sürerken verebildiği polisomnografi kayıtlarıyla ilk kez 1981 yılında doğrulanmıştır.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-laberge-1981",
+    "limitationsNote": "Yöntem laboratuvarda eğitimli ve deneyimli katılımcılarla uygulanmıştır.",
+    "tags": ["bilinçli rüya", "lucid dream", "rem"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-lucid-dream-time",
+    "slug": "bilincli-ruyada-zaman-algisi",
+    "title": "Rüyada eylem süresi ve gerçek zaman ilişkisi",
+    "description": "Bilinçli rüyalarda yapılan deneyler, sayma gibi basit eylemlerin gerçek zamana yakın sürebildiğini; ancak karmaşık motor hareketlerin (ör. yürüme veya jimnastik) rüyada uyanıklığa göre daha uzun sürdüğünü göstermiştir.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-erlacher-2014",
+    "limitationsNote": "Bulgular bilinçli rüya görevleriyle elde edilmiştir; sıradan rüyalardaki öznel zaman atlamalarını bütünüyle açıklamayabilir.",
+    "tags": ["zaman algısı", "bilinçli rüya", "süre"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-two-way-rem-communication",
+    "slug": "rem-uykusunda-iki-yonlu-iletisim",
+    "title": "REM uykusunda deneycilerle gerçek zamanlı iletişim",
+    "description": "Dört farklı uyku laboratuvarının ortak çalışmasında, bazı bilinçli rüyacılar REM uykusu sırasında dışarıdan sorulan basit soruları algılayıp istemli göz hareketi veya yüz kası sinyalleriyle doğru yanıtlayabilmiştir.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-konkoly-2021",
+    "limitationsNote": "İletişim yalnızca sınırlı sayıda denemede ve özel olarak hazırlanmış katılımcılarla gerçekleşmiştir.",
+    "tags": ["bilinçli rüya", "iletişim", "rem"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-blind-sensory-dreams",
+    "slug": "gorme-engelli-bireylerde-duyusal-ruyalar",
+    "title": "Görme engelli bireylerde rüyaların duyusal yapısı",
+    "description": "Doğuştan görme engelli bireylerin rüyalarında işitme, dokunma, tat ve koku gibi görsel olmayan duyular belirgin biçimde öne çıkar; sonradan görme kaybı yaşayanlarda ise görsel imgeler görme kaybının süresiyle ilişkili olarak zamanla azalabilir.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-meaidi-2014",
+    "tags": ["kör insanlar", "duyular", "görme"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-dream-color-media",
+    "slug": "ruyalarda-renk-ve-medya-deneyimi",
+    "title": "Siyah-beyaz ve renkli rüya bildirimleriyle medya ilişkisi",
+    "description": "Farklı yaş gruplarının karşılaştırıldığı araştırma, çocukluk ve gençlik döneminde siyah-beyaz sinema/televizyona daha fazla maruz kalan kişilerin siyah-beyaz rüya bildirme oranının renkli medya kuşağına göre daha yüksek olduğunu göstermiştir.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-murzyn-2008",
+    "limitationsNote": "Bulgular öznel beyanlara dayanır; bireyin gerçekte rüyayı renkli görüp hatırlarken farklı aktarma olasılığı göz önünde bulundurulur.",
+    "tags": ["siyah beyaz", "renk", "medya"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-sensory-sound-smell-taste",
+    "slug": "ruyalarda-ses-koku-tat-sikligi",
+    "title": "Ev rüya kayıtlarında ses, koku ve tat deneyimleri",
+    "description": "Evde tutulan rüya günlüklerinin incelendiği çalışmada işitsel deneyimler yaklaşık %53 oranında sık görülürken, koku ve tat bildirimleri yalnızca yaklaşık %1 düzeyinde nadir kalmıştır.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-zadra-sensory-1998",
+    "limitationsNote": "Geriye dönük anketlerde yaşam boyu en az bir kez koku/tat bildirme oranları daha yüksek çıkmıştır.",
+    "tags": ["ses", "koku", "tat", "duyu"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-dream-pain-rare",
+    "slug": "ruyalarda-aci-deneyimi",
+    "title": "Rüyada acı hissedilmesi mümkün müdür?",
+    "description": "Araştırmalar rüyada acının nadir de olsa deneyimlenebildiğini göstermektedir; anlık ev günlüklerinde açık acı referansı çok seyrek (%1'in altında) bildirilse de geriye dönük sorulduğunda katılımcıların önemli bir bölümü hayatında en az bir kez rüyada acı hissettiğini belirtmiştir.",
+    "evidenceLevel": "peer_reviewed_study",
+    "sourceId": "src-zadra-pain-1998",
+    "limitationsNote": "Öznel geriye dönük bildirimler hatırlama yanlılığından etkilenebilir; bu kaydın yayıncı DOI bilgisi ayrıca doğrulanmaktadır.",
+    "tags": ["acı", "ağrı", "duyu"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-nightmare-irt-guideline",
+    "slug": "kabus-bozuklugu-ve-irt-yaklasimi",
+    "title": "Kâbus bozukluğunda kanıta dayalı yaklaşım: IRT",
+    "description": "Amerikan Uyku Tıbbı Akademisi (AASM) pozisyon makalesi, yetişkinlerde sık ve sıkıntı veren kâbus bozukluğunun tedavisinde İmgelem Prova Terapisi (IRT) gibi kanıta dayalı yöntemleri temel seçenekler arasında önermektedir.",
+    "evidenceLevel": "clinical_guideline",
+    "sourceId": "src-morgenthaler-2018",
+    "limitationsNote": "Sık tekrarlayan veya günlük yaşamı etkileyen kâbuslarda kendi kendine yöntemler yerine uzman değerlendirmesi önemlidir.",
+    "tags": ["kâbus", "irt", "tekrarlayan kâbus", "klinik"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-sleep-paralysis-prevalence",
+    "slug": "uyku-felci-yayginligi",
+    "title": "Uyku felcinin toplumda yaygınlığı",
+    "description": "Sistematik derleme verileri, uyanıklıkla uyku arasındaki geçici kas gevşemesi kaynaklı uyku felci deneyiminin toplumun önemli bir kesiminde hayat boyu en az bir kez görülebildiğini ortaya koymaktadır.",
+    "evidenceLevel": "systematic_review",
+    "sourceId": "src-sharpless-barber-2011",
+    "tags": ["uyku felci", "hareket edememek", "rem"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-hypnic-jerks",
+    "slug": "hipnik-sicrama-ve-dusme-hissi",
+    "title": "Düşme hissi ve uykuya geçişte hipnik sıçramalar",
+    "description": "Hipnik sıçrama (uyku başlangıcı sıçraması), uyanıklıktan N1/N2 hafif uyku evresine geçerken ortaya çıkan ani, istemsiz ve genellikle zararsız kas kasılmasıdır. Sıklıkla kısa bir düşme veya tökezleme hissi eşlik eder.",
+    "evidenceLevel": "systematic_review",
+    "sourceId": "src-cuellar-2015",
+    "limitationsNote": "Stres, uykusuzluk veya geç saatte kafein alımı sıklığı artırabilir; kronikleşirse uzman görüşü alınabilir.",
+    "tags": ["düşme hissi", "hipnik sıçrama", "n1"],
+    "lastReviewedAt": "2026-12-27"
+  },
+  {
+    "id": "fact-longest-rem-record-caveat",
+    "slug": "en-uzun-rem-kaydi-bilimsel-uyari",
+    "title": "'En uzun rüya' kaydı: REM süresi ile rüya hikâyesi ayrımı",
+    "description": "Guinness Dünya Rekorları'nda 1994 yılında bir uyku laboratuvarında ölçülen 3 saat 8 dakikalık kesintisiz REM evresi 'en uzun kaydedilen rüya' olarak anılır. Ancak bilimsel olarak tek bir kesintisiz REM evresi ölçümü, kişinin tek bir öznel rüya hikâyesini o süre boyunca gördüğünü kanıtlamaz.",
+    "evidenceLevel": "exploratory_hypothesis",
+    "sourceId": "src-guinness-rem-1994",
+    "limitationsNote": "Hakemli bir popülasyon çalışması değil, nadir bir uç laboratuvar kaydıdır. Normal yetişkin REM dönemleri gecenin sonuna doğru tipik olarak 20–45 dakika civarına uzar.",
+    "tags": ["en uzun rüya", "rekor", "rem", "mit"],
+    "lastReviewedAt": "2026-12-27"
+  }
+]

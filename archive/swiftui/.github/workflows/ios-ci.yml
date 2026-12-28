@@ -1,0 +1,161 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: SwiftLint
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure SwiftLint is installed
+        run: |
+          if ! command -v swiftlint &> /dev/null; then
+            brew install swiftlint
+          fi
+          swiftlint version
+
+      - name: Run SwiftLint
+        run: swiftlint lint --config .swiftlint.yml --strict
+
+  build-and-test:
+    name: Build & Unit Tests (iOS Simulator)
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode & Swift versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Generate Secrets.xcconfig placeholder for CI
+        run: |
+          cp DreamGuide/SupportingFiles/Configuration/Secrets.xcconfig.example \
+             DreamGuide/SupportingFiles/Configuration/Secrets.xcconfig
+
+      - name: Select available iPhone Simulator
+        id: simulator
+        run: |
+          SIMULATOR_ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          for runtime, devices in sorted(data['devices'].items(), reverse=True):
+              if 'iOS' not in runtime:
+                  continue
+              for device in devices:
+                  if device.get('isAvailable') and 'iPhone' in device.get('name', ''):
+                      print(device['udid'])
+                      sys.exit(0)
+          sys.exit(1)
+          ")
+          echo "id=${SIMULATOR_ID}" >> "$GITHUB_OUTPUT"
+          echo "Selected Simulator UDID: ${SIMULATOR_ID}"
+
+      - name: Resolve Swift Package dependencies
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project DreamGuide.xcodeproj \
+            -scheme DreamGuide \
+            -skipPackagePluginValidation \
+            -skipMacroValidation
+
+      - name: Build and run unit tests
+        run: |
+          xcodebuild test \
+            -project DreamGuide.xcodeproj \
+            -scheme DreamGuide \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.id }}" \
+            -configuration Debug \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            -only-testing:DreamGuideTests
+
+  ui-tests:
+    name: UI Smoke Tests (iOS Simulator)
+    runs-on: macos-15
+    timeout-minutes: 25
+    needs: build-and-test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Secrets.xcconfig placeholder for CI
+        run: |
+          cp DreamGuide/SupportingFiles/Configuration/Secrets.xcconfig.example \
+             DreamGuide/SupportingFiles/Configuration/Secrets.xcconfig
+
+      - name: Select available iPhone Simulator
+        id: simulator
+        run: |
+          SIMULATOR_ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          for runtime, devices in sorted(data['devices'].items(), reverse=True):
+              if 'iOS' not in runtime:
+                  continue
+              for device in devices:
+                  if device.get('isAvailable') and 'iPhone' in device.get('name', ''):
+                      print(device['udid'])
+                      sys.exit(0)
+          sys.exit(1)
+          ")
+          echo "id=${SIMULATOR_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve Swift Package dependencies
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project DreamGuide.xcodeproj \
+            -scheme DreamGuide \
+            -skipPackagePluginValidation \
+            -skipMacroValidation
+
+      - name: Run UI smoke tests
+        run: |
+          xcodebuild test \
+            -project DreamGuide.xcodeproj \
+            -scheme DreamGuide \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.id }}" \
+            -configuration Debug \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            -only-testing:DreamGuideUITests
+
+  verify-xcodegen:
+    name: Verify XcodeGen Specification
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen &> /dev/null; then
+            brew install xcodegen
+          fi
+
+      - name: Generate and verify project.yml matches checked-in project
+        run: |
+          # Note: Initial Windows-generated UUIDs differ from XcodeGen UUIDs.
+          # After the first macOS run, commit the xcodegen-generated project.pbxproj.
+          xcodegen generate --spec project.yml
+          git diff --exit-code DreamGuide.xcodeproj/project.pbxproj

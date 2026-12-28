@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cat-basics",
+    "slug": "ruyalari-taniyalim",
+    "title": "Rüyaları Tanıyalım",
+    "description": "Rüyanın ne olduğu, nasıl oluştuğu, neden unutulduğu ve ne kadar sürdüğüne dair temel bilgiler.",
+    "icon": "book-outline",
+    "sortOrder": 1,
+    "tone": "lavender"
+  },
+  {
+    "id": "cat-science",
+    "slug": "ruyalarin-bilimi",
+    "title": "Rüyaların Bilimi",
+    "description": "REM ve NREM döngüleri, uyku evreleri, beyin etkinliği, hafıza, duygular ve stresin etkileri.",
+    "icon": "moon-outline",
+    "sortOrder": 2,
+    "tone": "mist"
+  },
+  {
+    "id": "cat-facts",
+    "slug": "ilginc-ruya-gercekleri",
+    "title": "İlginç Rüya Gerçekleri",
+    "description": "Görme engelli bireylerde rüyalar, hayvanlar, bilinçli rüya, zaman algısı ve duyusal deneyimler.",
+    "icon": "sparkles-outline",
+    "sortOrder": 3,
+    "tone": "peach"
+  },
+  {
+    "id": "cat-nightmares",
+    "slug": "kabuslar-ve-tekrarlayan-ruyalar",
+    "title": "Kâbuslar ve Tekrarlayan Rüyalar",
+    "description": "Kâbusların nedenleri, düşme ve kovalanma hissi, uyku felci ve tekrarlayan rüyalar.",
+    "icon": "thunderstorm-outline",
+    "sortOrder": 4,
+    "tone": "lavender"
+  },
+  {
+    "id": "cat-interpretation",
+    "slug": "ruya-yorumlama-rehberi",
+    "title": "Rüya Yorumlama Rehberi",
+    "description": "Duyguların rolü, rüya günlüğü tutma ve bilimsel bilgiyle geleneksel tabir arasındaki farklar.",
+    "icon": "compass-outline",
+    "sortOrder": 5,
+    "tone": "peach"
+  }
+]

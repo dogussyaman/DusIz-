@@ -1,0 +1,270 @@
+[
+  {
+    "id": "art-blind-people-dream",
+    "slug": "kor-insanlar-ruya-gorur-mu",
+    "categoryId": "cat-facts",
+    "title": "Kör insanlar rüya görür mü?",
+    "summary": "Evet; görme engelli bireyler de rüya görür ancak rüyaların duyusal içeriği görme kaybının zamanına göre farklılaşır.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Bilimsel çalışmalar doğuştan ve sonradan görme kaybı yaşayan bireylerin rüya yapıları arasında belirgin farklar olduğunu göstermiştir. Doğuştan görme engelli bireylerin rüyalarında işitme, dokunma, tat, koku ve mekânsal algı çok daha zengin biçimde yer alır; görsel imgeler bulunmaz.",
+          "Sonradan görme kaybı yaşayan bireylerde ise görsel imgeler yaşamlarının ilk görme yıllarına bağlı olarak devam edebilir; ancak görme kaybının üzerinden geçen süre uzadıkça görsel içerik kademeli olarak azalabilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Görme engelli bireyler rüya görür; rüya yalnızca görme duyusuna bağlı değildir.",
+      "Doğuştan görme engellilerde ses, dokunma, tat ve koku duyuları baskındır.",
+      "Sonradan görme kaybında görsel rüya içeriği zamanla azalabilir."
+    ],
+    "tags": ["kör insanlar", "duyular", "işitme", "dokunma", "araştırma"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-blind-sensory-dreams"],
+    "relatedArticleIds": ["art-sound-pain-in-dreams", "art-what-is-dream"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-meaidi-2014"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-animals-dream",
+    "slug": "hayvanlar-ruya-gorur-mu",
+    "categoryId": "cat-facts",
+    "title": "Hayvanlar rüya görür mü?",
+    "summary": "Hayvanlardan öznel rüya beyanı alamadığımız için kesin hüküm verilemez; ancak beyin dalgaları ve hafıza tekrarı güçlü benzerlikler gösterir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Bir köpeğin uyurken patilerini oynatması veya ses çıkarması pek çok kişiye onun rüya gördüğünü düşündürür. Bilimsel açıdan bakıldığında, memeliler ve kuşlar dahil pek çok canlıda REM benzeri uyku evreleri ve uyanıklıkta öğrenilen örüntülerin uykuda yeniden oynatıldığına dair nörofizyolojik bulgular vardır.",
+          "Örneğin kemirgenlerde yapılan elektrofizyoloji kayıtları, gündüz bir labirentte gezinirken oluşan hipokampal aktivite dizilerinin REM uykusu sırasında benzer zaman sırasıyla tekrarlandığını göstermiştir."
+        ]
+      },
+      {
+        "heading": "Bilimsel dürüstlük sınırı",
+        "paragraphs": [
+          "Bununla birlikte hayvanlar bize ne deneyimlediklerini sözlü olarak anlatamadığı için, insanlardaki gibi hikâyeli ve bilinçli bir rüya deneyimi yaşadıklarını mutlak olarak kanıtlamak mümkün değildir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Pek çok memeli ve kuşta REM benzeri uyku evreleri gözlemlenir.",
+      "Kemirgenlerde REM sırasında hafıza izlerinin tekrarı ölçülmüştür.",
+      "Öznel beyan alınamadığı için insan benzeri hikâyeli rüya kesin olarak kanıtlanamaz."
+    ],
+    "tags": ["hayvanlar", "rem", "hipokampus", "bilimsel sınır"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "evidenceSummary": "Nörofizyolojik benzerlikler güçlüdür; ancak öznel deneyim doğrudan doğrulanamaz.",
+    "scienceFactIds": ["fact-animal-rem-replay"],
+    "relatedArticleIds": ["art-memory-dreams", "art-rem-nrem"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-louie-wilson-2001", "src-ninds-sleep"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-faces-in-dreams",
+    "slug": "ruyada-gorulen-yuzler-nereden-gelir",
+    "categoryId": "cat-facts",
+    "title": "Rüyada görülen yüzler nereden gelir?",
+    "summary": "“Beyin yeni yüz uyduramaz, herkesi mutlaka gerçekte görmüşsünüzdür” iddiasını doğrulayan bilimsel bir çalışma yoktur.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Sosyal medyada çok sık paylaşılan “rüyandaki her yüz gerçekte bir kez gördüğün biridir, beyin sıfırdan yüz icat edemez” sözü popüler bir şehir efsanesidir. Bir insanın ömrü boyunca karşılaştığı tüm yüzleri (sokak, ekran, afiş) eksiksiz kaydetmek ve rüya yüzleriyle birebir eşleştirmek teknik olarak mümkün olmadığından bu iddia bilimsel olarak sınanamamıştır."
+        ]
+      },
+      {
+        "heading": "Bilimin desteklediği çerçeve",
+        "paragraphs": [
+          "Rüya sırasında yüz algılama ve görsel imgelerle ilişkili beyin ağları aktiftir. Zihin elbette günlük yaşamda gördüğü yüz şekillerinden, ifadelerden ve hatıralardan ham madde alır; ancak bu parçaları birleştirerek daha önce hiç karşılaşmadığınız yeni, karışık veya gerçek dışı yüzler de oluşturabilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "“Rüyadaki her yüz mutlaka gerçekte görülmüştür” iddiası kanıtlanmış bir gerçek değildir.",
+      "Beyin hafızadaki görsel yapı taşlarını yeniden birleştirip özgün yüzler üretebilir.",
+      "Gerçek dışı ve fantastik yüz imgeleri de yaratıcı sentez yeteneğini gösterir."
+    ],
+    "tags": ["yüzler", "mit", "şehir efsanesi", "görsel bellek"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "evidenceSummary": "Bu popüler iddiayı doğrulayan hakemli bir deney bulunmamaktadır.",
+    "scienceFactIds": ["fact-dreaming-neurophysiology"],
+    "relatedArticleIds": ["art-dream-formation", "art-bw-vs-color-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-nir-tononi-2010"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-time-perception-in-dreams",
+    "slug": "ruyada-zaman-algisi",
+    "categoryId": "cat-facts",
+    "title": "Rüyada zaman algısı",
+    "summary": "Basit eylemler rüyada gerçek zamana yakın sürer; karmaşık hareketler daha uzun hissedilebilir ve sahne atlamaları uzunluk yanılsaması yaratabilir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Rüyalardan uyandığımızda bazen yalnızca birkaç dakikalık bir uykuda “günler geçmiş gibi” hissedebiliriz. Bunun önemli bir nedeni filmlerdeki kurgu geçişlerine benzeyen sahne atlamalarıdır; beyin aradaki boşlukları doldurmadan bir sahneden diğerine geçer.",
+          "Bilinçli rüya laboratuvarında yapılan ölçümlerde ise katılımcılardan rüya içinde sayma, yürüme veya jimnastik hareketleri yapıp göz sinyalleriyle süre bildirmeleri istenmiştir. Sayma gibi basit görevler gerçek zamana oldukça yakın sürerken, karmaşık motor hareketler rüyada uyanıklığa kıyasla daha uzun sürmüştür."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Basit eylemlerin rüya süresi gerçek zamana oldukça yakındır.",
+      "Karmaşık hareketler rüyada daha uzun sürebilir.",
+      "“Yıllar süren rüya” hissi çoğunlukla kurgusal sahne atlamalarından doğar."
+    ],
+    "tags": ["zaman algısı", "bilinçli rüya", "süre", "deney"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-lucid-dream-time", "fact-rem-dream-activity"],
+    "relatedArticleIds": ["art-how-long-dreams-last", "art-lucid-dreaming"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-erlacher-2014", "src-dement-kleitman-1957"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-lucid-dreaming",
+    "slug": "bilincli-ruya-lucid-dream-nedir",
+    "categoryId": "cat-facts",
+    "title": "Bilinçli rüya (Lucid Dream) nedir?",
+    "summary": "Bilinçli rüya, kişinin uyurken rüya gördüğünün farkına vardığı ve bazı deneylerde dış dünyaya göz sinyalleri verebildiği bir rüya durumudur.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Bilinçli rüya (Lucid Dream), rüya sürerken “şu an rüyadayım” farkındalığının oluşmasıdır. Bu durum uzun yıllar yalnızca kişisel anlatı olarak görülmüş, ancak 1981'de laboratuvarda eğitimli katılımcıların REM uykusu sırasında önceden anlaşılmış istemli göz hareketleriyle sinyal vermesi sayesinde nesnel olarak doğrulanmıştır."
+        ]
+      },
+      {
+        "heading": "Modern uyku araştırmaları",
+        "paragraphs": [
+          "2021 yılında dört farklı uyku laboratuvarının ortak çalışmasında, bazı bilinçli rüyacılar REM uykusu sürerken dışarıdan sorulan basit soruları anlayıp göz hareketleri veya yüz kası sinyalleriyle doğru yanıtlayabilmiştir. Bununla birlikte bilinçli rüya herkeste aynı sıklıkta yaşanmaz ve rüya içeriğini tamamen kontrol etmek çoğu zaman sınırlıdır."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Bilinçli rüya, rüya içinde farkındalık hâlidir ve 1981'de laboratuvarda doğrulanmıştır.",
+      "2021 araştırması sınırlı koşullarda REM sırasında iki yönlü iletişimi göstermiştir.",
+      "Her bilinçli rüya tam kontrol anlamına gelmez; zorlayıcı teknikler uykuyu bölebilir."
+    ],
+    "tags": ["bilinçli rüya", "lucid dream", "farkındalık", "rem"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-lucid-dream-verification", "fact-two-way-rem-communication"],
+    "relatedArticleIds": ["art-time-perception-in-dreams", "art-rem-nrem"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-laberge-1981", "src-konkoly-2021"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-bw-vs-color-dreams",
+    "slug": "ruyalar-siyah-beyaz-mi-gorulur",
+    "categoryId": "cat-facts",
+    "title": "Rüyalar siyah beyaz mı görülür?",
+    "summary": "Çoğu kişi renkli rüya bildirir; ancak siyah-beyaz medya maruziyeti bildirilen rüya rengiyle ilişkili bulunmuştur.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Günümüzde çoğu insan rüyalarını renkli olarak tarif etse de bazı kişiler zaman zaman ya da düzenli olarak siyah-beyaz rüyalar bildirebilir. 2008 yılında yayımlanan bir araştırma, çocukluk ve gençlik yıllarında siyah-beyaz film ve televizyona daha fazla maruz kalan yaş gruplarının siyah-beyaz rüya bildirme oranının renkli medya kuşağına kıyasla daha yüksek olduğunu ortaya koymuştur."
+        ]
+      },
+      {
+        "heading": "Ölçüm sınırı",
+        "paragraphs": [
+          "Bu sonuçlar kişilerin uyanıkken verdikleri öznel beyanlara dayanır. Bir rüyayı gerçekte renkli mi yoksa siyah-beyaz mı gördüğümüz kadar, hatırlarken renge dikkat edip etmediğimiz de bildirimi etkileyebilir."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Tek tip bir kural yoktur; hem renkli hem siyah-beyaz rüya bildirimleri vardır.",
+      "Geçmiş medya deneyimi bildirilen rüya rengiyle ilişkili olabilir.",
+      "Rüya rengini hatırlama dikkati de bildirilen sonucu etkiler."
+    ],
+    "tags": ["siyah beyaz", "renkli rüya", "medya", "algı"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-dream-color-media"],
+    "relatedArticleIds": ["art-sound-pain-in-dreams", "art-faces-in-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-murzyn-2008"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-sound-pain-in-dreams",
+    "slug": "ruyada-ses-veya-aci-hissedilir-mi",
+    "categoryId": "cat-facts",
+    "title": "Rüyada ses veya acı hissedilir mi?",
+    "summary": "Ses deneyimleri rüyalarda oldukça yaygındır; koku, tat ve acı hissi ise çok daha nadir ama mümkündür.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Evde tutulan rüya günlüklerinin incelendiği araştırmalarda, işitsel deneyimler (konuşmalar, müzik, ortam sesleri) rüyaların yarıdan fazlasında yer almıştır. Buna karşın koku ve tat bildirimleri anlık kayıtlarda yaklaşık %1 düzeyinde kalmıştır."
+        ]
+      },
+      {
+        "heading": "Rüyada acı hissi",
+        "paragraphs": [
+          "“Rüyada acı hissedilemez” inanışı kesin değildir. Günlük kayıtlarda açık acı tarifleri çok seyrek (%1'in altında) ortaya çıksa da, geriye dönük sorulduğunda katılımcıların önemli bir bölümü yaşamında en az bir kez rüyada acı hissettiğini bildirmiştir. Bazı durumlarda yataktaki gerçek bir ağrı ya da rahatsızlık hissinin rüya senaryosuna sızması da mümkündür."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "İşitsel deneyimler ev rüya kayıtlarının yaklaşık yarısında görülür.",
+      "Koku ve tat deneyimleri anlık günlüklerde oldukça nadirdir (~%1).",
+      "Rüyada acı hissetmek nadirdir ancak tamamen imkânsız değildir."
+    ],
+    "tags": ["ses", "acı", "koku", "tat", "duyular"],
+    "contentKind": "science",
+    "readingTimeMinutes": 3,
+    "scienceFactIds": ["fact-sensory-sound-smell-taste", "fact-dream-pain-rare"],
+    "relatedArticleIds": ["art-blind-people-dream", "art-bw-vs-color-dreams"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-zadra-sensory-1998", "src-zadra-pain-1998"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "art-recurring-dreams",
+    "slug": "tekrarlayan-ruyalar",
+    "categoryId": "cat-facts",
+    "title": "Aynı rüyayı tekrar görmek",
+    "summary": "Benzer sahne, mekân veya duyguların farklı gecelerde tekrarlanması alışılmış zihinsel kalıplar ve gündelik stresle bağlantılı olabilir.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Tekrarlayan rüyalar aynı olay örgüsünün birebir ya da küçük farklarla yeniden görülmesidir. Sınava yetişememek, kaybolmak, tanıdık bir evin farklı odalarını keşfetmek gibi temalar pek çok insanda farklı dönemlerde tekrar edebilir.",
+          "Bu tür rüyalar her zaman olumsuz değildir; bazen güçlü bir anı, tamamlanmamış bir plan veya dönem dönem artan stresin ortak bir anlatı şablonuna dönüşmesinden kaynaklanır. Tekrar eden her rüyanın evrensel tek bir anlamı yoktur."
+        ]
+      }
+    ],
+    "keyTakeaways": [
+      "Tekrarlayan rüyalar mutlaka korkutucu ya da kâbus niteliğinde değildir.",
+      "Alışılmış anı ağları ve stres dönemleri aynı şablonu sıklaştırabilir.",
+      "Tekrarın sıklığını görmek için rüya günlüğünde tarih ve his notu tutmak faydalıdır."
+    ],
+    "tags": ["tekrarlayan", "aynı rüya", "tema", "hafıza"],
+    "contentKind": "science",
+    "readingTimeMinutes": 2,
+    "scienceFactIds": ["fact-dreaming-neurophysiology", "fact-sleep-emotional-regulation"],
+    "relatedArticleIds": ["art-recurring-nightmares", "art-dream-journal-guide"],
+    "relatedSymbolIds": [],
+    "sourceIds": ["src-nir-tononi-2010", "src-aasm-nightmares"],
+    "updatedAt": "2026-12-27",
+    "lastReviewedAt": "2026-12-27",
+    "status": "published"
+  }
+]
