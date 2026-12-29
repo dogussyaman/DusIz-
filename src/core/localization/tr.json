@@ -402,7 +402,14 @@
     "testAnalyzingOrb": "Analiz Orb Önizlemesi",
     "testAnalysisTemplate": "Analiz Şablonu Önizlemesi",
     "openAuth": "Giriş yap / Hesap oluştur",
-    "openOnboarding": "Karşılama Ekranını Gör"
+    "openOnboarding": "Karşılama Ekranını Gör",
+    "personalDreamProfile": "Kişisel Rüya Profilin",
+    "personalDreamProfileSubtitle": "İsteğe bağlı astroloji tercihi",
+    "changeZodiac": "Değiştir",
+    "zodiacSelectedHint": "Profiline eklendi · Cihazında saklanır",
+    "zodiacNotSelected": "Burcunu seçerek kişisel profilini tamamlayabilirsin.",
+    "zodiacDisclaimer": "Astrolojik içerikler eğlence ve kişisel düşünme amaçlıdır; rüya analizinin bilimsel girdisi değildir.",
+    "zodiacSigns": { "aries": "Koç", "taurus": "Boğa", "gemini": "İkizler", "cancer": "Yengeç", "leo": "Aslan", "virgo": "Başak", "libra": "Terazi", "scorpio": "Akrep", "sagittarius": "Yay", "capricorn": "Oğlak", "aquarius": "Kova", "pisces": "Balık" }
   },
   "settings": {
     "title": "Ayarlar",
