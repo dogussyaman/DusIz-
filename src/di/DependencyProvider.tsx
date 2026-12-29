@@ -19,6 +19,7 @@ import {
 import { LocalJsonContentRepository } from '../data/content/localJsonContentRepository';
 import { getLocalDatabase } from '../data/persistence/sqliteDatabase';
 import { SupabaseContentRepository } from '../data/repositories/supabaseContentRepository';
+import { SupabaseDreamInterpretationRepository } from '../data/repositories/supabaseDreamInterpretationRepository';
 import { SQLiteDreamRepository } from '../data/repositories/sqliteDreamRepository';
 import {
   SupabaseDreamAnalysisRepository,
@@ -26,6 +27,7 @@ import {
   SupabaseUserRepository,
 } from '../data/repositories/supabaseRepositories';
 import type { ContentRepositoryProtocol } from '../domain/protocols/contentRepository';
+import type { DreamInterpretationRepositoryProtocol } from '../domain/protocols/dreamInterpretationRepository';
 import type {
   DreamAnalysisRepositoryProtocol,
   DreamRepositoryProtocol,
@@ -35,9 +37,15 @@ import type {
 import {
   DefaultDreamPromptBuilder,
   DreamAnalysisService,
+  SupabaseDreamAnalysisProvider,
   UnconfiguredDreamAnalysisProvider,
   type DreamAnalysisServiceProtocol,
 } from '../services/ai/dreamAnalysisService';
+import {
+  SpeechToTextService,
+  SupabaseSpeechToTextProvider,
+  UnconfiguredSpeechToTextProvider,
+} from '../services/ai/speechToTextService';
 import {
   NoOpAnalyticsService,
   type AnalyticsServiceProtocol,
@@ -71,11 +79,15 @@ export interface AppDependencies {
   supabaseProvider: SupabaseClientProviding;
   authService: AuthenticationServiceProtocol;
   dreamRepository: DreamRepositoryProtocol;
+  localDreamRepository: DreamRepositoryProtocol;
+  remoteDreamRepository: DreamRepositoryProtocol | null;
   dreamAnalysisRepository: DreamAnalysisRepositoryProtocol;
   userRepository: UserRepositoryProtocol;
   contentRepository: ContentRepositoryProtocol;
+  dreamInterpretationRepository: DreamInterpretationRepositoryProtocol;
   storageService: StorageServiceProtocol;
   dreamAnalysisService: DreamAnalysisServiceProtocol;
+  speechToTextService: SpeechToTextService;
   subscriptionService: SubscriptionServiceProtocol;
   entitlementService: EntitlementServiceProtocol;
   analyticsService: AnalyticsServiceProtocol;
@@ -91,6 +103,11 @@ export function createDependencies(
 
   let authService: AuthenticationServiceProtocol;
   let dreamRepository: DreamRepositoryProtocol;
+  const localDreamRepository: DreamRepositoryProtocol =
+    Platform.OS === 'web'
+      ? new MockDreamRepository()
+      : new SQLiteDreamRepository(() => getLocalDatabase(logger));
+  let remoteDreamRepository: DreamRepositoryProtocol | null = null;
   let dreamAnalysisRepository: DreamAnalysisRepositoryProtocol;
   let userRepository: UserRepositoryProtocol;
   let contentRepository: ContentRepositoryProtocol;
@@ -99,17 +116,15 @@ export function createDependencies(
   if (mockMode) {
     logger.info('Supabase not configured; starting in safe mock/local mode.', 'App');
     authService = new MockAuthenticationService();
-    dreamRepository =
-      Platform.OS === 'web'
-        ? new MockDreamRepository()
-        : new SQLiteDreamRepository(() => getLocalDatabase(logger));
+    dreamRepository = localDreamRepository;
     dreamAnalysisRepository = new MockDreamAnalysisRepository();
     userRepository = new MockUserRepository();
     contentRepository = new LocalJsonContentRepository();
     storageService = new MockStorageService();
   } else {
     authService = new SupabaseAuthenticationService(supabaseProvider, logger);
-    dreamRepository = new SupabaseDreamRepository(supabaseProvider);
+    remoteDreamRepository = new SupabaseDreamRepository(supabaseProvider);
+    dreamRepository = remoteDreamRepository;
     dreamAnalysisRepository = new SupabaseDreamAnalysisRepository(supabaseProvider);
     userRepository = new SupabaseUserRepository(supabaseProvider);
     contentRepository = new SupabaseContentRepository(supabaseProvider);
@@ -117,9 +132,16 @@ export function createDependencies(
   }
 
   const dreamAnalysisService = new DreamAnalysisService(
-    new UnconfiguredDreamAnalysisProvider(),
+    mockMode
+      ? new UnconfiguredDreamAnalysisProvider()
+      : new SupabaseDreamAnalysisProvider(environment, supabaseProvider),
     new DefaultDreamPromptBuilder(),
     dreamAnalysisRepository,
+  );
+  const speechToTextService = new SpeechToTextService(
+    mockMode
+      ? new UnconfiguredSpeechToTextProvider()
+      : new SupabaseSpeechToTextProvider(environment, supabaseProvider),
   );
   const subscriptionService = new PlaceholderSubscriptionService();
   const entitlementService = new EntitlementService(subscriptionService);
@@ -132,11 +154,18 @@ export function createDependencies(
     supabaseProvider,
     authService,
     dreamRepository,
+    localDreamRepository,
+    remoteDreamRepository,
     dreamAnalysisRepository,
     userRepository,
     contentRepository,
+    dreamInterpretationRepository: new SupabaseDreamInterpretationRepository(
+      supabaseProvider,
+      logger,
+    ),
     storageService,
     dreamAnalysisService,
+    speechToTextService,
     subscriptionService,
     entitlementService,
     analyticsService: new NoOpAnalyticsService(),

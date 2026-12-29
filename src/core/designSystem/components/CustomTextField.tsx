@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import {
   ComponentMetrics,
   RadiusTokens,
@@ -15,7 +15,15 @@ export interface CustomTextFieldProps {
   onChangeText: (text: string) => void;
   secureTextEntry?: boolean;
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
-  keyboardType?: 'default' | 'email-address';
+  keyboardType?: 'default' | 'email-address' | 'number-pad';
+  inputRef?: React.Ref<React.ComponentRef<typeof TextInput>>;
+  textContentType?: TextInputProps['textContentType'];
+  autoComplete?: TextInputProps['autoComplete'];
+  returnKeyType?: TextInputProps['returnKeyType'];
+  onSubmitEditing?: TextInputProps['onSubmitEditing'];
+  maxLength?: number;
+  autoFocus?: boolean;
+  textAlign?: TextInputProps['textAlign'];
 }
 
 export function CustomTextField({
@@ -26,6 +34,14 @@ export function CustomTextField({
   secureTextEntry = false,
   autoCapitalize = 'sentences',
   keyboardType = 'default',
+  inputRef,
+  textContentType,
+  autoComplete,
+  returnKeyType,
+  onSubmitEditing,
+  maxLength,
+  autoFocus,
+  textAlign,
 }: CustomTextFieldProps): React.JSX.Element {
   const theme = useAppTheme();
   return (
@@ -34,6 +50,7 @@ export function CustomTextField({
         {label}
       </Text>
       <TextInput
+        ref={inputRef}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
@@ -41,6 +58,13 @@ export function CustomTextField({
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
         keyboardType={keyboardType}
+        textContentType={textContentType}
+        autoComplete={autoComplete}
+        returnKeyType={returnKeyType}
+        onSubmitEditing={onSubmitEditing}
+        maxLength={maxLength}
+        autoFocus={autoFocus}
+        textAlign={textAlign}
         keyboardAppearance={theme.isDark ? 'dark' : 'light'}
         style={[
           TypographyTokens.body,

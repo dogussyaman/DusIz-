@@ -43,7 +43,7 @@ const TAB_META: Record<string, TabMeta> = {
     inactiveIcon: 'moon-outline',
   },
   history: {
-    titleKey: 'tab.dreamHistory',
+    titleKey: 'tab.dreams',
     activeIcon: 'stats-chart',
     inactiveIcon: 'stats-chart-outline',
   },

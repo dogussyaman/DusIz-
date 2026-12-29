@@ -3,6 +3,7 @@ import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Image,
   Platform,
@@ -57,6 +58,7 @@ export function DreamDictionaryScreen({
   const theme = useAppTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ExploreCategoryFilter>('all');
@@ -135,6 +137,52 @@ export function DreamDictionaryScreen({
   const catalogBody = (
     <View style={styles.bodySection}>
       {searchBar}
+
+      <Pressable
+        onPress={() => router.push('/explore/interpretations/search')}
+        accessibilityRole="button"
+        style={({ pressed }) => ({ opacity: pressed ? 0.84 : 1 })}
+      >
+        <GlassCard padding={SpacingTokens.md}>
+          <View style={styles.interpretationsFeature}>
+            <View
+              style={[
+                styles.interpretationsIcon,
+                { backgroundColor: theme.colors.primaryAccent + '20' },
+              ]}
+            >
+              <Ionicons
+                name="book-outline"
+                size={ComponentMetrics.iconSizeMedium}
+                color={theme.colors.primaryAccent}
+              />
+            </View>
+            <View style={styles.interpretationsText}>
+              <Text
+                style={[
+                  TypographyTokens.headline,
+                  { color: theme.colors.primaryText },
+                ]}
+              >
+                {t('explore.interpretationsTitle')}
+              </Text>
+              <Text
+                style={[
+                  TypographyTokens.footnote,
+                  { color: theme.colors.secondaryText },
+                ]}
+              >
+                {t('explore.interpretationsSummary')}
+              </Text>
+            </View>
+            <Ionicons
+              name="chevron-forward"
+              size={ComponentMetrics.iconSizeSmall}
+              color={theme.colors.mutedText}
+            />
+          </View>
+        </GlassCard>
+      </Pressable>
 
       <GlassSegmentedTabs
         items={CATEGORIES}
@@ -438,5 +486,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
+  },
+  interpretationsFeature: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.sm,
+  },
+  interpretationsIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: RadiusTokens.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  interpretationsText: {
+    flex: 1,
+    gap: 3,
   },
 });

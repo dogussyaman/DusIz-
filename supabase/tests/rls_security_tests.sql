@@ -2,7 +2,7 @@
 -- Run locally with: supabase test db
 
 BEGIN;
-SELECT plan(12);
+SELECT plan(13);
 
 -- Verify RLS is enabled on key sensitive tables
 SELECT ok(
@@ -36,6 +36,19 @@ VALUES
   ('00000000-0000-0000-0000-000000000001', 'alice@dreamguide.test'),
   ('00000000-0000-0000-0000-000000000002', 'bob@dreamguide.test')
 ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO auth.users (id, email, raw_user_meta_data)
+VALUES (
+  '00000000-0000-0000-0000-000000000003',
+  'google@dreamguide.test',
+  '{"full_name":"Google Test User"}'
+) ON CONFLICT (id) DO NOTHING;
+
+SELECT is(
+  (SELECT display_name FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000003'),
+  'Google Test User',
+  'Google OAuth metadata initializes the profile display name'
+);
 
 INSERT INTO public.dreams (id, user_id, title, content, primary_mood)
 VALUES (

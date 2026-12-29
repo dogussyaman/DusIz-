@@ -1,19 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppConstants } from '@/core/constants/appConstants';
-import { CustomCard, DividerView, ScreenBackground } from '@/core/designSystem/components';
+import { CustomCard, ScreenBackground } from '@/core/designSystem/components';
 import {
   ComponentMetrics,
   OpacityTokens,
@@ -85,6 +84,41 @@ function ActionRow({
   );
 }
 
+function StatusRow({
+  icon,
+  title,
+  subtitle,
+  value,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+  subtitle: string;
+  value: string;
+}): React.JSX.Element {
+  const theme = useAppTheme();
+  return (
+    <View style={styles.statusRow}>
+      <Ionicons
+        name={icon}
+        size={ComponentMetrics.iconSizeMedium}
+        color={theme.colors.secondaryText}
+        style={styles.statusIcon}
+      />
+      <View style={styles.statusText}>
+        <Text style={[TypographyTokens.callout, { color: theme.colors.primaryText }]}>
+          {title}
+        </Text>
+        <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
+          {subtitle}
+        </Text>
+      </View>
+      <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
+        {value}
+      </Text>
+    </View>
+  );
+}
+
 function InsetDivider(): React.JSX.Element {
   const theme = useAppTheme();
   return (
@@ -105,23 +139,19 @@ export function SettingsScreen(): React.JSX.Element {
   const router = useRouter();
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { environment, isSupabaseReady } = useDependencies();
-  const { dreams, deleteDream } = useDreams();
+  const { isSupabaseReady } = useDependencies();
+  const { dreams, deleteDream, refreshDreams } = useDreams();
 
-  const [reminderEnabled, setReminderEnabled] = useState(false);
-
-  const handleToggleReminder = (nextValue: boolean) => {
-    setReminderEnabled(nextValue);
-    if (nextValue) {
-      Alert.alert(
-        t('settings.reminderTitle'),
-        t('settings.reminderPlaceholderMessage'),
-      );
+  const deleteAllDreams = async () => {
+    const results = await Promise.allSettled(
+      dreams.map((dream) => deleteDream(dream.id)),
+    );
+    if (results.some((result) => result.status === 'rejected')) {
+      await refreshDreams();
+      Alert.alert(t('settings.deleteAllErrorTitle'), t('settings.deleteAllErrorMessage'));
+      return;
     }
-  };
-
-  const handleExportPress = () => {
-    Alert.alert(t('settings.exportData'), t('settings.exportDataMessage'));
+    Alert.alert(t('settings.deleteAllSuccessTitle'), t('settings.deleteAllSuccessMessage'));
   };
 
   const handleDeleteAllDreams = () => {
@@ -139,7 +169,7 @@ export function SettingsScreen(): React.JSX.Element {
           text: t('analysis.deleteButton'),
           style: 'destructive',
           onPress: () => {
-            void Promise.all(dreams.map((dream) => deleteDream(dream.id)));
+            void deleteAllDreams();
           },
         },
       ],
@@ -157,6 +187,26 @@ export function SettingsScreen(): React.JSX.Element {
           { paddingBottom: insets.bottom + SpacingTokens.xxl },
         ]}
       >
+        <View style={styles.screenHeader}>
+          <View style={styles.settingsIntro}>
+            <View
+              style={[
+                styles.headerIcon,
+                { backgroundColor: theme.colors.softLavenderSurface },
+              ]}
+            >
+              <Ionicons
+                name="options-outline"
+                size={ComponentMetrics.iconSizeLarge}
+                color={theme.colors.primaryAccent}
+              />
+            </View>
+            <Text style={[TypographyTokens.subheadline, { color: theme.colors.secondaryText }]}>
+              {t('settings.subtitle')}
+            </Text>
+          </View>
+        </View>
+
         <View style={styles.groupBlock}>
           <Text
             style={[
@@ -169,48 +219,26 @@ export function SettingsScreen(): React.JSX.Element {
           </Text>
           <CustomCard padding={0}>
             <View style={styles.cardList}>
-              <View style={styles.switchRow}>
-                <Ionicons
-                  name="notifications-outline"
-                  size={ComponentMetrics.iconSizeMedium}
-                  color={theme.colors.secondaryText}
-                  style={styles.actionIcon}
-                />
-                <View style={styles.switchText}>
-                  <Text style={[TypographyTokens.callout, { color: theme.colors.primaryText }]}>
-                    {t('settings.reminderTitle')}
-                  </Text>
-                  <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
-                    {t('settings.reminderSubtitle')}
-                  </Text>
-                </View>
-                <Switch
-                  value={reminderEnabled}
-                  onValueChange={handleToggleReminder}
-                  trackColor={{
-                    false: theme.colors.subtleBorder,
-                    true: theme.colors.primaryAccent,
-                  }}
-                />
-              </View>
-              <InsetDivider />
-              <ActionRow
-                icon="language-outline"
-                title={t('settings.languageLabel')}
-                value={activeLanguageLabel}
-                onPress={() =>
-                  Alert.alert(t('settings.languageLabel'), t('settings.languageNotice'))
-                }
+              <StatusRow
+                icon="notifications-outline"
+                title={t('settings.reminderTitle')}
+                subtitle={t('settings.reminderSubtitle')}
+                value={t('settings.comingSoon')}
               />
               <InsetDivider />
-              <View style={styles.switchRow}>
+              <InfoRow
+                title={t('settings.languageLabel')}
+                value={`${activeLanguageLabel} · ${t('settings.deviceLanguage')}`}
+              />
+              <InsetDivider />
+              <View style={styles.statusRow}>
                 <Ionicons
                   name="phone-portrait-outline"
                   size={ComponentMetrics.iconSizeMedium}
                   color={theme.colors.secondaryText}
-                  style={styles.actionIcon}
+                  style={styles.statusIcon}
                 />
-                <View style={styles.switchText}>
+                <View style={styles.statusText}>
                   <Text style={[TypographyTokens.callout, { color: theme.colors.primaryText }]}>
                     {t('settings.storageLabel')}
                   </Text>
@@ -260,11 +288,27 @@ export function SettingsScreen(): React.JSX.Element {
                   router.push({ pathname: '/privacy', params: { tab: 'terms' } })
                 }
               />
-              <InsetDivider />
-              <ActionRow
+            </View>
+          </CustomCard>
+        </View>
+
+        <View style={styles.groupBlock}>
+          <Text
+            style={[
+              TypographyTokens.caption,
+              styles.groupLabel,
+              { color: theme.colors.mutedText },
+            ]}
+          >
+            {t('settings.dataSection')}
+          </Text>
+          <CustomCard padding={0}>
+            <View style={styles.cardList}>
+              <StatusRow
                 icon="download-outline"
                 title={t('settings.exportData')}
-                onPress={handleExportPress}
+                subtitle={t('settings.exportSubtitle')}
+                value={t('settings.comingSoon')}
               />
               <InsetDivider />
               <ActionRow
@@ -277,32 +321,6 @@ export function SettingsScreen(): React.JSX.Element {
             </View>
           </CustomCard>
         </View>
-
-        <CustomCard>
-          <View style={styles.section}>
-            <Text style={[TypographyTokens.headline, { color: theme.colors.primaryText }]}>
-              {t('settings.appInfoTitle')}
-            </Text>
-            <DividerView />
-            <InfoRow
-              title={t('settings.brandNameLabel')}
-              value={environment.brandDisplayName}
-            />
-            <InfoRow
-              title={t('settings.codeNameLabel')}
-              value={AppConstants.brand.codeName}
-            />
-            <InfoRow title={t('settings.environmentLabel')} value={environment.kind} />
-            <InfoRow
-              title={t('settings.backendStatusLabel')}
-              value={
-                isSupabaseReady
-                  ? t('settings.backendConfigured')
-                  : t('settings.backendMock')
-              }
-            />
-          </View>
-        </CustomCard>
 
         <CustomCard padding={SpacingTokens.sm}>
           <Text style={[TypographyTokens.footnote, { color: theme.colors.mutedText }]}>
@@ -322,6 +340,21 @@ const styles = StyleSheet.create({
   groupBlock: {
     gap: SpacingTokens.xs,
   },
+  screenHeader: {
+    marginBottom: SpacingTokens.xs,
+  },
+  settingsIntro: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.sm,
+  },
+  headerIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: ComponentMetrics.iconButtonSize,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   groupLabel: {
     paddingHorizontal: SpacingTokens.xs,
     letterSpacing: 0.6,
@@ -336,16 +369,20 @@ const styles = StyleSheet.create({
     minHeight: 50,
     paddingVertical: SpacingTokens.xs,
   },
-  switchRow: {
+  statusRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: SpacingTokens.sm,
     minHeight: 56,
     paddingVertical: SpacingTokens.xs,
   },
-  switchText: {
+  statusText: {
     flex: 1,
-    gap: 1,
+    gap: 2,
+  },
+  statusIcon: {
+    width: 24,
+    textAlign: 'center',
   },
   actionIcon: {
     width: 24,
@@ -357,9 +394,6 @@ const styles = StyleSheet.create({
   insetDivider: {
     height: ComponentMetrics.borderWidth,
     marginLeft: 24 + SpacingTokens.sm,
-  },
-  section: {
-    gap: SpacingTokens.sm,
   },
   row: {
     flexDirection: 'row',

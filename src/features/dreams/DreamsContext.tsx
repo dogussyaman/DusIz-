@@ -8,8 +8,10 @@ import React, {
 } from 'react';
 import { AppConstants } from '@/core/constants/appConstants';
 import { AppError } from '@/core/errorHandling/appError';
+import { generateUuid } from '@/core/utilities/uuid';
 import { useDependencies } from '@/di/DependencyProvider';
 import type { Dream, DreamMood } from '@/domain/models';
+import { useAuth } from '@/features/authentication/AuthContext';
 
 export interface CreateDreamInput {
   title: string;
@@ -84,8 +86,11 @@ export function DreamsProvider({
 }: {
   children: React.ReactNode;
 }): React.JSX.Element {
-  const { dreamRepository, logger } = useDependencies();
-  const userId = AppConstants.defaults.localUserId;
+  const { localDreamRepository, remoteDreamRepository, logger } = useDependencies();
+  const { user } = useAuth();
+  const isCloudSession = Boolean(user && remoteDreamRepository);
+  const dreamRepository = isCloudSession && remoteDreamRepository ? remoteDreamRepository : localDreamRepository;
+  const userId = isCloudSession && user ? user.id : AppConstants.defaults.localUserId;
 
   const [dreams, setDreams] = useState<Dream[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -140,13 +145,14 @@ export function DreamsProvider({
 
   const createDream = useCallback(
     async (input: CreateDreamInput): Promise<Dream> => {
-      const newDream = buildNewDream(input, userId);
+      const nextId = isCloudSession ? generateUuid() : generateDreamId();
+      const newDream = buildNewDream(input, userId, new Date().toISOString(), nextId);
       const saved = await dreamRepository.saveDream(newDream);
       setDreams((prev) => [saved, ...prev]);
       setErrorMessage(null);
       return saved;
     },
-    [dreamRepository, userId],
+    [dreamRepository, isCloudSession, userId],
   );
 
   const updateDream = useCallback(

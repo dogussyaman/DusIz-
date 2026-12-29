@@ -5,6 +5,7 @@ import {
   calculateMoodBalance,
   classifyMoodPolarity,
   filterDreamsByRange,
+  groupDreamsByDay,
 } from '@/features/dreamHistory/dreamStats';
 
 function makeDream(overrides: Partial<Dream>): Dream {
@@ -111,5 +112,20 @@ describe('dreamStats', () => {
       'thisMonth',
     ]);
     expect(filterDreamsByRange(list, 'allTime', now)).toHaveLength(3);
+  });
+
+  it('groups dreams by local calendar day, newest first', () => {
+    const morning = new Date(2026, 11, 27, 8).toISOString();
+    const evening = new Date(2026, 11, 27, 20).toISOString();
+    const previousDay = new Date(2026, 11, 26, 20).toISOString();
+    const groups = groupDreamsByDay([
+      makeDream({ id: 'previous', createdAt: previousDay }),
+      makeDream({ id: 'morning', createdAt: morning }),
+      makeDream({ id: 'evening', createdAt: evening }),
+    ]);
+
+    expect(groups).toHaveLength(2);
+    expect(groups[0].dreams.map((dream) => dream.id)).toEqual(['evening', 'morning']);
+    expect(groups[1].dreams.map((dream) => dream.id)).toEqual(['previous']);
   });
 });

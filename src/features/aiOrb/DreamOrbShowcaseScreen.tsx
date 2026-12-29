@@ -31,11 +31,11 @@ import {
 import { useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
 import { TypographyTokens } from '@/core/designSystem/typography/typographyTokens';
 import { AppError } from '@/core/errorHandling/appError';
+import { useDependencies } from '@/di/DependencyProvider';
+import { useDreamDraft } from '@/features/dreamEntry/DreamDraftContext';
 import {
   formatDurationMillis,
   normalizeMeteringDb,
-  SpeechToTextService,
-  UnconfiguredSpeechToTextProvider,
 } from '@/services/ai/speechToTextService';
 
 const ORB_STATES: DreamOrbState[] = ['idle', 'listening', 'analyzing', 'complete'];
@@ -44,8 +44,6 @@ const RECORDING_OPTIONS: RecordingOptions = {
   ...RecordingPresets.HIGH_QUALITY,
   isMeteringEnabled: true,
 };
-
-const sttService = new SpeechToTextService(new UnconfiguredSpeechToTextProvider());
 
 function parseInitialState(raw?: string): DreamOrbState {
   if (raw === 'listening' || raw === 'analyzing' || raw === 'complete' || raw === 'idle') {
@@ -60,12 +58,15 @@ export function DreamOrbShowcaseScreen(): React.JSX.Element {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ mode?: string }>();
+  const { speechToTextService } = useDependencies();
+  const { setDraft } = useDreamDraft();
 
   const [orbState, setOrbState] = useState<DreamOrbState>(() =>
     parseInitialState(typeof params.mode === 'string' ? params.mode : undefined),
   );
   const [lastRecordingUri, setLastRecordingUri] = useState<string | null>(null);
   const [lastDurationMs, setLastDurationMs] = useState(0);
+  const [transcriptText, setTranscriptText] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isCheckingStt, setIsCheckingStt] = useState(false);
 
@@ -91,6 +92,7 @@ export function DreamOrbShowcaseScreen(): React.JSX.Element {
 
   const handleStartRecording = useCallback(async () => {
     setStatusMessage(null);
+    setTranscriptText(null);
     try {
       if (playerStatus.playing) {
         player.pause();
@@ -165,16 +167,38 @@ export function DreamOrbShowcaseScreen(): React.JSX.Element {
       return;
     }
     setIsCheckingStt(true);
+    setStatusMessage(null);
+    setOrbState('analyzing');
     try {
-      await sttService.transcribeDreamAudio(lastRecordingUri, 'tr-TR');
+      const result = await speechToTextService.transcribeDreamAudio(
+        lastRecordingUri,
+        'tr-TR',
+      );
+      setTranscriptText(result.text);
+      setOrbState('complete');
+      setStatusMessage('Ses kaydın Türkçe metne çevrildi. Aşağıdan kontrol edip rüya günlüğüne aktarabilirsin.');
     } catch (error) {
+      setOrbState('complete');
       setStatusMessage(
         error instanceof AppError ? error.userMessage : t('orb.sttBackendRequired'),
       );
     } finally {
       setIsCheckingStt(false);
     }
-  }, [lastRecordingUri, t]);
+  }, [lastRecordingUri, speechToTextService, t]);
+
+  const handleUseTranscript = useCallback(() => {
+    if (!transcriptText) {
+      return;
+    }
+    setDraft((prev) => ({
+      ...prev,
+      content: prev.content.trim()
+        ? `${prev.content.trim()}\n\n${transcriptText}`
+        : transcriptText,
+    }));
+    router.push('/entry');
+  }, [router, setDraft, transcriptText]);
 
   const levelPercent = Math.round((liveAudioLevel ?? 0) * 100);
 
@@ -303,6 +327,7 @@ export function DreamOrbShowcaseScreen(): React.JSX.Element {
                     }
                     setLastRecordingUri(null);
                     setLastDurationMs(0);
+                    setTranscriptText(null);
                     setStatusMessage(null);
                     setOrbState('idle');
                   }}
@@ -318,10 +343,28 @@ export function DreamOrbShowcaseScreen(): React.JSX.Element {
               </View>
 
               <SecondaryButton
-                title={t('orb.checkTranscriptionButton')}
+                title={isCheckingStt ? 'Metne çevriliyor...' : t('orb.checkTranscriptionButton')}
                 icon="text-outline"
                 disabled={isCheckingStt}
                 onPress={() => void handleTranscribeCheck()}
+              />
+            </View>
+          </GlassCard>
+        ) : null}
+
+        {transcriptText ? (
+          <GlassCard padding={SpacingTokens.sm}>
+            <View style={styles.clipCard}>
+              <Text style={[TypographyTokens.caption, { color: theme.colors.primaryAccent }]}>
+                Metne Çevrilen Rüya
+              </Text>
+              <Text style={[TypographyTokens.body, { color: theme.colors.primaryText }]}>
+                {transcriptText}
+              </Text>
+              <PrimaryButton
+                title="Rüya Günlüğüne Aktar"
+                icon="create-outline"
+                onPress={handleUseTranscript}
               />
             </View>
           </GlassCard>

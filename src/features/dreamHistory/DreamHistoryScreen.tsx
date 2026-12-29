@@ -3,7 +3,16 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Image,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DreamAssets } from '@/core/designSystem/assets';
 import {
@@ -13,7 +22,7 @@ import {
   GlassSegmentedTabs,
   IconButton,
   LoadingView,
-  SectionHeader,
+  PrimaryButton,
 } from '@/core/designSystem/components';
 import {
   ComponentMetrics,
@@ -23,21 +32,25 @@ import {
 import { useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
 import { TypographyTokens } from '@/core/designSystem/typography/typographyTokens';
 import { formatMediumDate } from '@/core/utilities/dateFormatting';
+import type { Dream } from '@/domain/models';
 import { useDreams } from '@/features/dreams/DreamsContext';
 import { VoiceRecordButton } from '@/features/dreamEntry/VoiceRecordButton';
 import {
   calculateMoodBalance,
+  classifyMoodPolarity,
   filterDreamsByRange,
+  groupDreamsByDay,
   type DreamStatsRange,
 } from './dreamStats';
 
 export function DreamHistoryScreen(): React.JSX.Element {
   const theme = useAppTheme();
   const router = useRouter();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const { dreams, isLoading, errorMessage, refreshDreams, toggleFavorite } = useDreams();
   const [selectedRange, setSelectedRange] = useState<DreamStatsRange>('week');
+  const [searchText, setSearchText] = useState('');
 
   const ranges: { key: DreamStatsRange; label: string }[] = [
     { key: 'week', label: t('history.rangeWeek') },
@@ -53,15 +66,17 @@ export function DreamHistoryScreen(): React.JSX.Element {
     () => calculateMoodBalance(filteredDreams),
     [filteredDreams],
   );
-
-  const barRatios = [
-    balance.negativePercent / 100,
-    (balance.negativePercent + balance.neutralPercent) / 200,
-    balance.neutralPercent / 100,
-    Math.max(balance.positivePercent, balance.neutralPercent, balance.negativePercent) / 100,
-    (balance.positivePercent + balance.neutralPercent) / 200,
-    balance.positivePercent / 100,
-  ];
+  const visibleDreams = useMemo(() => {
+    const query = searchText.trim().toLocaleLowerCase(i18n.language);
+    return filteredDreams.filter((dream) => {
+        if (!query) return true;
+        const moodLabel = dream.mood ? t(`mood.${dream.mood}`) : '';
+        return [dream.title, dream.content, moodLabel].some((value) =>
+          value.toLocaleLowerCase(i18n.language).includes(query),
+        );
+      });
+  }, [filteredDreams, i18n.language, searchText, t]);
+  const dateGroups = useMemo(() => groupDreamsByDay(visibleDreams), [visibleDreams]);
 
   return (
     <View style={[styles.root, { backgroundColor: theme.colors.primaryBackground }]}>
@@ -97,13 +112,23 @@ export function DreamHistoryScreen(): React.JSX.Element {
       >
         <View style={styles.headerRow}>
           <View>
+            <View style={styles.eyebrow}>
+              <Ionicons
+                name="sparkles-outline"
+                size={ComponentMetrics.iconSizeSmall}
+                color={theme.colors.primaryAccent}
+              />
+              <Text style={[TypographyTokens.caption, { color: theme.colors.secondaryText }]}>
+                {t('history.journalSubtitle')}
+              </Text>
+            </View>
             <Text style={[TypographyTokens.title1, { color: theme.colors.primaryText }]}>
               {t('tab.dreams')}
             </Text>
             <Text
               style={[TypographyTokens.caption, { color: theme.colors.secondaryText }]}
             >
-              {t('history.dreamCount', { count: filteredDreams.length })}
+              {t('history.dreamCount', { count: dreams.length })}
             </Text>
           </View>
           <IconButton
@@ -113,11 +138,57 @@ export function DreamHistoryScreen(): React.JSX.Element {
           />
         </View>
 
+        <PrimaryButton
+          title={t('history.newDream')}
+          icon="add-outline"
+          onPress={() => router.push('/entry')}
+        />
+
         <GlassSegmentedTabs
           items={ranges}
           value={selectedRange}
           onChange={setSelectedRange}
         />
+
+        {dreams.length > 0 ? (
+          <View
+            style={[
+              styles.searchBox,
+              {
+                backgroundColor: theme.colors.cardBackground,
+                borderColor: theme.colors.subtleBorder,
+              },
+            ]}
+          >
+            <Ionicons
+              name="search-outline"
+              size={ComponentMetrics.iconSizeMedium}
+              color={theme.colors.mutedText}
+            />
+            <TextInput
+              value={searchText}
+              onChangeText={setSearchText}
+              placeholder={t('history.searchPlaceholder')}
+              placeholderTextColor={theme.colors.mutedText}
+              returnKeyType="search"
+              style={[styles.searchInput, { color: theme.colors.primaryText }]}
+            />
+            {searchText.length > 0 ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('common.clearSearch')}
+                onPress={() => setSearchText('')}
+                hitSlop={8}
+              >
+                <Ionicons
+                  name="close-circle"
+                  size={ComponentMetrics.iconSizeMedium}
+                  color={theme.colors.mutedText}
+                />
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
 
         {isLoading ? (
           <LoadingView />
@@ -129,7 +200,7 @@ export function DreamHistoryScreen(): React.JSX.Element {
               onRetry={() => void refreshDreams()}
             />
           </GlassCard>
-        ) : filteredDreams.length === 0 ? (
+        ) : dreams.length === 0 ? (
           <GlassCard>
             <EmptyStateView
               icon="moon-outline"
@@ -140,6 +211,26 @@ export function DreamHistoryScreen(): React.JSX.Element {
               trailingAction={
                 <VoiceRecordButton onFallbackWrite={() => router.push('/entry')} />
               }
+            />
+          </GlassCard>
+        ) : filteredDreams.length === 0 ? (
+          <GlassCard>
+            <EmptyStateView
+              icon="calendar-outline"
+              title={t('history.emptyRangeTitle')}
+              message={t('history.emptyRangeSubtitle')}
+              actionTitle={t('history.rangeAll')}
+              onActionPress={() => setSelectedRange('allTime')}
+            />
+          </GlassCard>
+        ) : visibleDreams.length === 0 ? (
+          <GlassCard>
+            <EmptyStateView
+              icon="search-outline"
+              title={t('history.emptySearchTitle')}
+              message={t('history.emptySearchSubtitle')}
+              actionTitle={t('common.clearSearch')}
+              onActionPress={() => setSearchText('')}
             />
           </GlassCard>
         ) : (
@@ -159,154 +250,208 @@ export function DreamHistoryScreen(): React.JSX.Element {
                   </Text>
                 </View>
 
-                <View style={styles.barsRow}>
-                  {barRatios.map((ratio, idx) => (
+                <View style={styles.moodTrack}>
+                  {balance.positiveCount > 0 ? (
                     <View
-                      key={idx}
                       style={[
-                        styles.barPill,
-                        {
-                          height: 20 + Math.max(0.08, ratio) * 52,
-                          backgroundColor: theme.colors.elevatedSurface,
-                        },
+                        styles.moodSegment,
+                        { flex: balance.positiveCount, backgroundColor: theme.colors.success },
                       ]}
                     />
-                  ))}
+                  ) : null}
+                  {balance.neutralCount > 0 ? (
+                    <View
+                      style={[
+                        styles.moodSegment,
+                        { flex: balance.neutralCount, backgroundColor: theme.colors.goldAccent },
+                      ]}
+                    />
+                  ) : null}
+                  {balance.negativeCount > 0 ? (
+                    <View
+                      style={[
+                        styles.moodSegment,
+                        { flex: balance.negativeCount, backgroundColor: theme.colors.error },
+                      ]}
+                    />
+                  ) : null}
                 </View>
 
                 <View style={styles.metricsFooter}>
                   <View>
                     <Text
-                      style={[TypographyTokens.title3, { color: theme.colors.primaryAccent }]}
+                      style={[TypographyTokens.title3, { color: theme.colors.success }]}
                     >
-                      {balance.positivePercent}%
+                      {balance.positiveCount}
                     </Text>
                     <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
-                      {t('history.positive')}
+                      {t('history.positive')} · {balance.positivePercent}%
                     </Text>
                   </View>
                   <View style={styles.metricCenter}>
                     <Text style={[TypographyTokens.title3, { color: theme.colors.goldAccent }]}>
-                      {balance.neutralPercent}%
+                      {balance.neutralCount}
                     </Text>
                     <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
-                      {t('history.neutral')}
+                      {t('history.neutral')} · {balance.neutralPercent}%
                     </Text>
                   </View>
                   <View style={styles.metricRight}>
                     <Text
-                      style={[TypographyTokens.title3, { color: theme.colors.coralAccent }]}
+                      style={[TypographyTokens.title3, { color: theme.colors.error }]}
                     >
-                      {balance.negativePercent}%
+                      {balance.negativeCount}
                     </Text>
                     <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
-                      {t('history.negative')}
+                      {t('history.negative')} · {balance.negativePercent}%
                     </Text>
                   </View>
                 </View>
               </View>
             </GlassCard>
 
-            <SectionHeader
-              title={t('history.listTitle')}
-              actionTitle={t('home.goToDreamEntry')}
-              onActionPress={() => router.push('/entry')}
-              actionAccessory={
-                <VoiceRecordButton
-                  variant="inline"
-                  onFallbackWrite={() => router.push('/entry')}
-                />
-              }
-            />
+            <View style={styles.listHeader}>
+              <View>
+                <Text style={[TypographyTokens.headline, { color: theme.colors.primaryText }]}>
+                  {t('history.listTitle')}
+                </Text>
+                <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
+                  {t('history.dreamCount', { count: visibleDreams.length })}
+                </Text>
+              </View>
+              <VoiceRecordButton
+                variant="inline"
+                onFallbackWrite={() => router.push('/entry')}
+              />
+            </View>
 
-            <View style={styles.list}>
-              {filteredDreams.map((dream) => (
-                <Pressable
-                  key={dream.id}
-                  onPress={() =>
-                    router.push({
-                      pathname: '/analysis/[dreamId]',
-                      params: { dreamId: dream.id },
-                    })
-                  }
-                >
-                  <GlassCard padding={SpacingTokens.md}>
-                    <View style={styles.dreamCardRow}>
-                      <View style={styles.dreamMeta}>
-                        <Text
-                          numberOfLines={1}
-                          style={[
-                            TypographyTokens.headline,
-                            { color: theme.colors.primaryText },
-                          ]}
-                        >
-                          {dream.title}
-                        </Text>
-                        <Text
-                          numberOfLines={2}
-                          style={[
-                            TypographyTokens.subheadline,
-                            { color: theme.colors.secondaryText },
-                          ]}
-                        >
-                          {dream.content}
-                        </Text>
-                        <View style={styles.metaFooter}>
-                          <Text
-                            style={[
-                              TypographyTokens.caption,
-                              { color: theme.colors.mutedText },
-                            ]}
-                          >
-                            {formatMediumDate(new Date(dream.createdAt))}
-                          </Text>
-                          {dream.mood ? (
-                            <View
-                              style={[
-                                styles.moodBadge,
-                                {
-                                  backgroundColor: theme.colors.elevatedSurface,
-                                  borderColor: theme.colors.subtleBorder,
-                                },
-                              ]}
-                            >
-                              <Text
-                                style={[
-                                  TypographyTokens.badge,
-                                  { color: theme.colors.primaryText },
-                                ]}
-                              >
-                                {t(`mood.${dream.mood}`)}
-                              </Text>
-                            </View>
-                          ) : null}
-                        </View>
-                      </View>
+            <View style={styles.timeline}>
+              {dateGroups.map((group) => (
+                <View key={group.key} style={styles.timelineGroup}>
+                  <View style={styles.timelineHeading}>
+                    <View
+                      style={[
+                        styles.timelineDot,
+                        { backgroundColor: theme.colors.primaryAccent },
+                      ]}
+                    />
+                    <Text
+                      style={[TypographyTokens.caption, { color: theme.colors.secondaryText }]}
+                    >
+                      {group.date ? formatMediumDate(group.date) : t('history.dateUnknown')}
+                    </Text>
+                    <View
+                      style={[
+                        styles.timelineRule,
+                        { backgroundColor: theme.colors.subtleBorder },
+                      ]}
+                    />
+                    <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
+                      {t('history.groupCount', { count: group.dreams.length })}
+                    </Text>
+                  </View>
 
-                      <Pressable
-                        accessibilityRole="button"
-                        accessibilityLabel={
-                          dream.isFavorite
-                            ? t('history.removeFavorite')
-                            : t('history.addFavorite')
-                        }
-                        onPress={() => void toggleFavorite(dream.id)}
-                        hitSlop={8}
-                        style={styles.favoriteButton}
-                      >
-                        <Ionicons
-                          name={dream.isFavorite ? 'bookmark' : 'bookmark-outline'}
-                          size={ComponentMetrics.iconSizeMedium}
-                          color={
-                            dream.isFavorite
-                              ? theme.colors.primaryAccent
-                              : theme.colors.mutedText
+                  <View style={styles.list}>
+                    {group.dreams.map((dream: Dream) => {
+                      const moodPolarity = classifyMoodPolarity(dream.mood);
+                      const moodColor =
+                        moodPolarity === 'positive'
+                          ? theme.colors.success
+                          : moodPolarity === 'negative'
+                            ? theme.colors.error
+                            : theme.colors.goldAccent;
+
+                      return (
+                        <Pressable
+                          key={dream.id}
+                          onPress={() =>
+                            router.push({
+                              pathname: '/analysis/[dreamId]',
+                              params: { dreamId: dream.id },
+                            })
                           }
-                        />
-                      </Pressable>
-                    </View>
-                  </GlassCard>
-                </Pressable>
+                          accessibilityRole="button"
+                          style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}
+                        >
+                          <GlassCard padding={SpacingTokens.md}>
+                            <View style={styles.dreamCardRow}>
+                              <View
+                                style={[styles.dreamAccent, { backgroundColor: moodColor }]}
+                              />
+                              <View style={styles.dreamMeta}>
+                                <View style={styles.dreamTitleRow}>
+                                  <Text
+                                    numberOfLines={1}
+                                    style={[
+                                      TypographyTokens.headline,
+                                      styles.dreamTitle,
+                                      { color: theme.colors.primaryText },
+                                    ]}
+                                  >
+                                    {dream.title}
+                                  </Text>
+                                  <Pressable
+                                    accessibilityRole="button"
+                                    accessibilityLabel={
+                                      dream.isFavorite
+                                        ? t('history.removeFavorite')
+                                        : t('history.addFavorite')
+                                    }
+                                    onPress={() => void toggleFavorite(dream.id)}
+                                    hitSlop={8}
+                                    style={styles.favoriteButton}
+                                  >
+                                    <Ionicons
+                                      name={dream.isFavorite ? 'bookmark' : 'bookmark-outline'}
+                                      size={ComponentMetrics.iconSizeMedium}
+                                      color={
+                                        dream.isFavorite
+                                          ? theme.colors.primaryAccent
+                                          : theme.colors.mutedText
+                                      }
+                                    />
+                                  </Pressable>
+                                </View>
+                                <Text
+                                  numberOfLines={2}
+                                  style={[
+                                    TypographyTokens.subheadline,
+                                    { color: theme.colors.secondaryText },
+                                  ]}
+                                >
+                                  {dream.content}
+                                </Text>
+                                {dream.mood ? (
+                                  <View
+                                    style={[
+                                      styles.moodBadge,
+                                      {
+                                        backgroundColor: theme.colors.elevatedSurface,
+                                        borderColor: theme.colors.subtleBorder,
+                                      },
+                                    ]}
+                                  >
+                                    <View
+                                      style={[styles.moodBadgeDot, { backgroundColor: moodColor }]}
+                                    />
+                                    <Text
+                                      style={[
+                                        TypographyTokens.badge,
+                                        { color: theme.colors.primaryText },
+                                      ]}
+                                    >
+                                      {t(`mood.${dream.mood}`)}
+                                    </Text>
+                                  </View>
+                                ) : null}
+                              </View>
+                            </View>
+                          </GlassCard>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </View>
               ))}
             </View>
           </>
@@ -324,10 +469,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: SpacingTokens.md,
     gap: SpacingTokens.lg,
   },
+  eyebrow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.xs,
+    marginBottom: SpacingTokens.xxs,
+  },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  searchBox: {
+    minHeight: 48,
+    borderRadius: RadiusTokens.pill,
+    borderWidth: ComponentMetrics.borderWidth,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.sm,
+    paddingHorizontal: SpacingTokens.md,
+  },
+  searchInput: {
+    flex: 1,
+    minHeight: 46,
+    ...TypographyTokens.subheadline,
   },
   balanceCard: {
     gap: SpacingTokens.md,
@@ -338,15 +503,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: SpacingTokens.sm,
   },
-  barsRow: {
+  moodTrack: {
+    height: 10,
     flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    paddingHorizontal: SpacingTokens.md,
-    height: 76,
+    gap: 2,
+    overflow: 'hidden',
+    borderRadius: RadiusTokens.pill,
   },
-  barPill: {
-    width: 14,
+  moodSegment: {
     borderRadius: RadiusTokens.pill,
   },
   metricsFooter: {
@@ -359,29 +523,69 @@ const styles = StyleSheet.create({
   metricRight: {
     alignItems: 'flex-end',
   },
+  listHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  timeline: {
+    gap: SpacingTokens.lg,
+  },
+  timelineGroup: {
+    gap: SpacingTokens.sm,
+  },
+  timelineHeading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.xs,
+  },
+  timelineDot: {
+    width: 8,
+    height: 8,
+    borderRadius: RadiusTokens.pill,
+  },
+  timelineRule: {
+    flex: 1,
+    height: ComponentMetrics.borderWidth,
+  },
   list: {
     gap: SpacingTokens.sm,
   },
   dreamCardRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'stretch',
     gap: SpacingTokens.sm,
+  },
+  dreamAccent: {
+    width: 3,
+    borderRadius: RadiusTokens.pill,
   },
   dreamMeta: {
     flex: 1,
     gap: SpacingTokens.xxs + 2,
   },
-  metaFooter: {
+  dreamTitleRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: SpacingTokens.xs,
-    marginTop: SpacingTokens.xxs,
+  },
+  dreamTitle: {
+    flex: 1,
   },
   moodBadge: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.xxs,
     paddingHorizontal: SpacingTokens.xs,
-    paddingVertical: 2,
+    paddingVertical: SpacingTokens.xxs,
     borderRadius: RadiusTokens.pill,
     borderWidth: ComponentMetrics.borderWidth,
+  },
+  moodBadgeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: RadiusTokens.pill,
   },
   favoriteButton: {
     padding: SpacingTokens.xxs,

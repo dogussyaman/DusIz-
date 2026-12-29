@@ -43,6 +43,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-localization',
     'expo-secure-store',
     'expo-sqlite',
+    'expo-web-browser',
   ],
   experiments: {
     typedRoutes: true,

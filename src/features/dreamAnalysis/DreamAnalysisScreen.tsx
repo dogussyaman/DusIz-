@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  ActivityIndicator,
   Alert,
   Image,
   Pressable,
@@ -13,6 +14,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppError } from '@/core/errorHandling/appError';
 import { AppConstants } from '@/core/constants/appConstants';
 import { DreamAssets } from '@/core/designSystem/assets';
 import { EmptyStateView, GlassCard } from '@/core/designSystem/components';
@@ -24,6 +26,8 @@ import {
 import { useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
 import { TypographyTokens } from '@/core/designSystem/typography/typographyTokens';
 import { formatMediumDate } from '@/core/utilities/dateFormatting';
+import { useDependencies } from '@/di/DependencyProvider';
+import type { DreamAnalysis } from '@/domain/models';
 import { useDreams } from '@/features/dreams/DreamsContext';
 import { VoiceRecordButton } from '@/features/dreamEntry/VoiceRecordButton';
 
@@ -50,8 +54,86 @@ export function DreamAnalysisScreen(): React.JSX.Element {
   const dreamId = typeof params.dreamId === 'string' ? params.dreamId : undefined;
   const isPreviewMode = dreamId === 'preview';
 
+  const { dreamAnalysisRepository, dreamAnalysisService } = useDependencies();
   const { getDreamById, toggleFavorite, deleteDream } = useDreams();
   const dream = !isPreviewMode && dreamId ? getDreamById(dreamId) : undefined;
+  const currentDreamId = dream?.id;
+  const [analysisState, setAnalysisState] = useState<{
+    dreamId: string | null;
+    analysis: DreamAnalysis | null;
+    isLoading: boolean;
+    error: string | null;
+  }>({ dreamId: null, analysis: null, isLoading: true, error: null });
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!currentDreamId) return () => {
+      cancelled = true;
+    };
+    void dreamAnalysisRepository
+      .fetchAnalysis(currentDreamId)
+      .then((savedAnalysis) => {
+        if (!cancelled) {
+          setAnalysisState({
+            dreamId: currentDreamId,
+            analysis: savedAnalysis,
+            isLoading: false,
+            error: null,
+          });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setAnalysisState({
+            dreamId: currentDreamId,
+            analysis: null,
+            isLoading: false,
+            error: AppError.unknown().userMessage,
+          });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentDreamId, dreamAnalysisRepository]);
+
+  const isCurrentDreamAnalysis = analysisState.dreamId === currentDreamId;
+  const analysis = isCurrentDreamAnalysis ? analysisState.analysis : null;
+  const isLoadingAnalysis =
+    Boolean(currentDreamId) &&
+    (!isCurrentDreamAnalysis || analysisState.isLoading);
+  const analysisError = isCurrentDreamAnalysis ? analysisState.error : null;
+
+  const handleAnalyze = async () => {
+    if (!dream || isAnalyzing) return;
+    setIsAnalyzing(true);
+    setAnalysisState((previous) => ({
+      dreamId: dream.id,
+      analysis: previous.dreamId === dream.id ? previous.analysis : null,
+      isLoading: false,
+      error: null,
+    }));
+    try {
+      const savedAnalysis = await dreamAnalysisService.analyze(dream);
+      setAnalysisState({
+        dreamId: dream.id,
+        analysis: savedAnalysis,
+        isLoading: false,
+        error: null,
+      });
+    } catch (error) {
+      setAnalysisState((previous) => ({
+        dreamId: dream.id,
+        analysis: previous.dreamId === dream.id ? previous.analysis : null,
+        isLoading: false,
+        error: error instanceof AppError ? error.userMessage : AppError.unknown().userMessage,
+      }));
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
 
   const handleDelete = () => {
     if (!dream) {
@@ -231,10 +313,244 @@ export function DreamAnalysisScreen(): React.JSX.Element {
                   <Text
                     style={[TypographyTokens.badge, { color: theme.colors.primaryAccent }]}
                   >
-                    {t('analysis.template.badge')}
+                    {t(dream ? 'analysis.generatedBadge' : 'analysis.template.badge')}
                   </Text>
                 </View>
               </View>
+              {dream ? (
+                <View style={styles.group}>
+                  {analysisError ? (
+                    <Text
+                      accessibilityLiveRegion="polite"
+                      style={[TypographyTokens.subheadline, { color: theme.colors.error }]}
+                    >
+                      {analysisError}
+                    </Text>
+                  ) : null}
+                  {isLoadingAnalysis && !analysis ? (
+                    <View style={styles.analysisLoading}>
+                      <ActivityIndicator color={theme.colors.primaryAccent} />
+                      <Text
+                        style={[
+                          TypographyTokens.subheadline,
+                          { color: theme.colors.secondaryText },
+                        ]}
+                      >
+                        {t('analysis.loading')}
+                      </Text>
+                    </View>
+                  ) : null}
+                  {analysis ? (
+                    <>
+                      <View style={styles.templateSection}>
+                        <Text
+                          style={[TypographyTokens.headline, { color: theme.colors.primaryText }]}
+                        >
+                          {t('analysis.template.summaryTitle')}
+                        </Text>
+                        <Text
+                          style={[
+                            TypographyTokens.subheadline,
+                            { color: theme.colors.secondaryText },
+                          ]}
+                        >
+                          {analysis.summary}
+                        </Text>
+                      </View>
+
+                      {analysis.symbols.length ? (
+                        <View style={styles.templateSection}>
+                          <Text
+                            style={[
+                              TypographyTokens.headline,
+                              { color: theme.colors.primaryText },
+                            ]}
+                          >
+                            {t('analysis.template.symbolsTitle')}
+                          </Text>
+                          <View style={styles.symbolInsightList}>
+                            {analysis.symbols.map((symbol) => (
+                              <View
+                                key={symbol.id}
+                                style={[
+                                  styles.symbolInsightCard,
+                                  {
+                                    backgroundColor: theme.colors.elevatedSurface,
+                                    borderColor: theme.colors.subtleBorder,
+                                  },
+                                ]}
+                              >
+                                <Ionicons
+                                  name="sparkles-outline"
+                                  size={ComponentMetrics.iconSizeSmall}
+                                  color={theme.colors.primaryAccent}
+                                />
+                                <View style={styles.symbolInsightText}>
+                                  <Text
+                                    style={[
+                                      TypographyTokens.caption,
+                                      { color: theme.colors.primaryText },
+                                    ]}
+                                  >
+                                    {symbol.name}
+                                  </Text>
+                                  <Text
+                                    style={[
+                                      TypographyTokens.footnote,
+                                      { color: theme.colors.secondaryText },
+                                    ]}
+                                  >
+                                    {symbol.explanation}
+                                  </Text>
+                                </View>
+                              </View>
+                            ))}
+                          </View>
+                        </View>
+                      ) : null}
+
+                      {analysis.emotionalThemes.length ? (
+                        <View style={styles.templateSection}>
+                          <Text
+                            style={[
+                              TypographyTokens.headline,
+                              { color: theme.colors.primaryText },
+                            ]}
+                          >
+                            {t('analysis.template.themesTitle')}
+                          </Text>
+                          <View style={styles.chipRow}>
+                            {analysis.emotionalThemes.map((themeLabel, index) => (
+                              <View
+                                key={`${themeLabel}-${index}`}
+                                style={[
+                                  styles.symbolChip,
+                                  {
+                                    backgroundColor: theme.colors.elevatedSurface,
+                                    borderColor: theme.colors.subtleBorder,
+                                  },
+                                ]}
+                              >
+                                <Text
+                                  style={[
+                                    TypographyTokens.caption,
+                                    { color: theme.colors.primaryText },
+                                  ]}
+                                >
+                                  {themeLabel}
+                                </Text>
+                              </View>
+                            ))}
+                          </View>
+                        </View>
+                      ) : null}
+
+                      <View style={styles.templateSection}>
+                        <Text
+                          style={[TypographyTokens.headline, { color: theme.colors.primaryText }]}
+                        >
+                          {t('analysis.interpretationLabel')}
+                        </Text>
+                        <Text
+                          style={[
+                            TypographyTokens.subheadline,
+                            { color: theme.colors.secondaryText },
+                          ]}
+                        >
+                          {analysis.interpretation}
+                        </Text>
+                      </View>
+
+                      {analysis.reflectionQuestions.length ? (
+                        <View style={styles.templateSection}>
+                          <Text
+                            style={[
+                              TypographyTokens.headline,
+                              { color: theme.colors.primaryText },
+                            ]}
+                          >
+                            {t('analysis.template.promptsTitle')}
+                          </Text>
+                          <View style={styles.promptsList}>
+                            {analysis.reflectionQuestions.map((question, index) => (
+                              <View key={`${index}-${question}`} style={styles.promptItem}>
+                                <Ionicons
+                                  name="help-circle-outline"
+                                  size={16}
+                                  color={theme.colors.primaryAccent}
+                                />
+                                <Text
+                                  style={[
+                                    TypographyTokens.subheadline,
+                                    styles.promptItemText,
+                                    { color: theme.colors.secondaryText },
+                                  ]}
+                                >
+                                  {question}
+                                </Text>
+                              </View>
+                            ))}
+                          </View>
+                        </View>
+                      ) : null}
+                      <Text
+                        style={[TypographyTokens.footnote, { color: theme.colors.mutedText }]}
+                      >
+                        {analysis.disclaimer}
+                      </Text>
+                    </>
+                  ) : null}
+                  {!analysis && !isLoadingAnalysis ? (
+                    <Text
+                      style={[
+                        TypographyTokens.subheadline,
+                        { color: theme.colors.secondaryText },
+                      ]}
+                    >
+                      {t('analysis.aiPrompt')}
+                    </Text>
+                  ) : null}
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={isAnalyzing || isLoadingAnalysis}
+                    onPress={() => void handleAnalyze()}
+                    style={({ pressed }) => [
+                      styles.orbPreviewChip,
+                      {
+                        borderColor: theme.colors.subtleBorder,
+                        backgroundColor: theme.colors.elevatedSurface,
+                        opacity:
+                          isAnalyzing || isLoadingAnalysis ? 0.6 : pressed ? 0.72 : 1,
+                      },
+                    ]}
+                  >
+                    {isAnalyzing ? (
+                      <ActivityIndicator
+                        size="small"
+                        color={theme.colors.primaryAccent}
+                      />
+                    ) : (
+                      <Ionicons
+                        name="sparkles-outline"
+                        size={14}
+                        color={theme.colors.primaryAccent}
+                      />
+                    )}
+                    <Text
+                      style={[TypographyTokens.caption, { color: theme.colors.primaryAccent }]}
+                    >
+                      {t(
+                        isAnalyzing
+                          ? 'analysis.analyzing'
+                          : analysis
+                            ? 'analysis.regenerateButton'
+                            : 'analysis.generateButton',
+                      )}
+                    </Text>
+                  </Pressable>
+                </View>
+              ) : (
+                <>
               <Text style={[TypographyTokens.subheadline, { color: theme.colors.secondaryText }]}>
                 {t('analysis.placeholderMessage')}
               </Text>
@@ -382,6 +698,8 @@ export function DreamAnalysisScreen(): React.JSX.Element {
                   {t('orb.openAnalyzingPreview')}
                 </Text>
               </Pressable>
+                </>
+              )}
             </View>
 
             <Text style={[TypographyTokens.footnote, { color: theme.colors.mutedText }]}>
@@ -543,6 +861,11 @@ const styles = StyleSheet.create({
   },
   group: {
     gap: SpacingTokens.xs,
+  },
+  analysisLoading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.sm,
   },
   chipRow: {
     flexDirection: 'row',

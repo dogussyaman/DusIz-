@@ -13,7 +13,49 @@ export interface MoodBalanceSummary {
   negativePercent: number;
 }
 
+export interface DreamDateGroup {
+  key: string;
+  date: Date | null;
+  dreams: Dream[];
+}
+
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+export function groupDreamsByDay(dreams: Dream[]): DreamDateGroup[] {
+  const sorted = [...dreams].sort((left, right) => {
+    const leftTime = Date.parse(left.createdAt);
+    const rightTime = Date.parse(right.createdAt);
+    const leftIsValid = Number.isFinite(leftTime);
+    const rightIsValid = Number.isFinite(rightTime);
+    if (!leftIsValid) return rightIsValid ? 1 : 0;
+    if (!rightIsValid) return -1;
+    return rightTime - leftTime;
+  });
+  const groups = new Map<string, DreamDateGroup>();
+
+  for (const dream of sorted) {
+    const timestamp = Date.parse(dream.createdAt);
+    const date = Number.isFinite(timestamp) ? new Date(timestamp) : null;
+    const key = date
+      ? `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
+      : 'unknown-date';
+    const group = groups.get(key);
+
+    if (group) {
+      group.dreams.push(dream);
+    } else {
+      groups.set(key, {
+        key,
+        date: date
+          ? new Date(date.getFullYear(), date.getMonth(), date.getDate())
+          : null,
+        dreams: [dream],
+      });
+    }
+  }
+
+  return [...groups.values()];
+}
 
 export function classifyMoodPolarity(mood: DreamMood | null): MoodPolarity {
   switch (mood) {

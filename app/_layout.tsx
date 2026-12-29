@@ -15,6 +15,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider, useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
 import { TypographyTokens } from '@/core/designSystem/typography/typographyTokens';
 import { DependencyProvider } from '@/di/DependencyProvider';
+import { AuthProvider } from '@/features/authentication/AuthContext';
 import { DreamDraftProvider } from '@/features/dreamEntry/DreamDraftContext';
 import { DreamsProvider } from '@/features/dreams/DreamsContext';
 
@@ -84,6 +85,14 @@ function RootNavigator(): React.JSX.Element {
             name="explore/symbol/[slug]"
             options={{ title: 'Rüya Sembolü' }}
           />
+          <Stack.Screen
+            name="explore/interpretations/search"
+            options={{ title: t('interpretations.title') }}
+          />
+          <Stack.Screen
+            name="explore/interpretations/[id]"
+            options={{ title: t('interpretations.title') }}
+          />
           <Stack.Screen name="favorites" options={{ title: t('favorites.title') }} />
           <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
           <Stack.Screen name="privacy" options={{ title: t('legal.screenTitle') }} />
@@ -123,11 +132,13 @@ export default function RootLayout(): React.JSX.Element {
     <SafeAreaProvider>
       <ThemeProvider>
         <DependencyProvider>
-          <DreamsProvider>
-            <DreamDraftProvider>
-              <RootNavigator />
-            </DreamDraftProvider>
-          </DreamsProvider>
+          <AuthProvider>
+            <DreamsProvider>
+              <DreamDraftProvider>
+                <RootNavigator />
+              </DreamDraftProvider>
+            </DreamsProvider>
+          </AuthProvider>
         </DependencyProvider>
       </ThemeProvider>
     </SafeAreaProvider>
