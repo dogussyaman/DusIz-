@@ -7,6 +7,7 @@ import {
   Image,
   Platform,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -52,7 +53,8 @@ export function HomeScreen(): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { environment, isMockMode } = useDependencies();
-  const { dreams } = useDreams();
+  const { dreams, refreshDreams } = useDreams();
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const [spinMode, setSpinMode] = useState<SpinTestMode>('off');
   const isSpinActive = spinMode !== 'off';
@@ -74,6 +76,15 @@ export function HomeScreen(): React.JSX.Element {
         ? theme.colors.error
         : theme.colors.goldAccent;
 
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    try {
+      await refreshDreams();
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
   const cycleSpinMode = () => {
     setSpinMode((prev) => (prev === 'off' ? 'right' : prev === 'right' ? 'left' : 'off'));
   };
@@ -94,12 +105,21 @@ export function HomeScreen(): React.JSX.Element {
       <ScrollView
         contentInsetAdjustmentBehavior="never"
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={() => void handleRefresh()}
+            tintColor={theme.colors.primaryAccent}
+            colors={[theme.colors.primaryAccent]}
+            progressBackgroundColor={theme.colors.elevatedSurface}
+          />
+        }
         contentContainerStyle={[
           styles.scrollContent,
           { paddingBottom: Platform.OS === 'ios' ? insets.bottom + 88 : SpacingTokens.xl },
         ]}
       >
-        <View style={styles.heroStage}>
+        <View style={[styles.heroStage, { height: heroStageHeight }]}>
           <Image
             source={DreamAssets.orbHero}
             resizeMode="cover"

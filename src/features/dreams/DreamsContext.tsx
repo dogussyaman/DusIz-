@@ -11,6 +11,7 @@ import { AppError } from '@/core/errorHandling/appError';
 import { generateUuid } from '@/core/utilities/uuid';
 import { useDependencies } from '@/di/DependencyProvider';
 import type { Dream, DreamMood } from '@/domain/models';
+import { createDemoDreams } from '@/data/demo/demoDreams';
 import { useAuth } from '@/features/authentication/AuthContext';
 
 export interface CreateDreamInput {
@@ -86,7 +87,7 @@ export function DreamsProvider({
 }: {
   children: React.ReactNode;
 }): React.JSX.Element {
-  const { localDreamRepository, remoteDreamRepository, logger } = useDependencies();
+  const { localDreamRepository, remoteDreamRepository, logger, isMockMode } = useDependencies();
   const { user } = useAuth();
   const isCloudSession = Boolean(user && remoteDreamRepository);
   const dreamRepository = isCloudSession && remoteDreamRepository ? remoteDreamRepository : localDreamRepository;
@@ -107,7 +108,7 @@ export function DreamsProvider({
     setIsLoading(true);
     try {
       const loaded = await dreamRepository.fetchDreams(userId);
-      setDreams(loaded);
+      setDreams(loaded.length === 0 && isMockMode ? createDemoDreams() : loaded);
       setErrorMessage(null);
     } catch (error) {
       logger.error('Failed to load dreams from repository.', 'Persistence');
@@ -115,7 +116,7 @@ export function DreamsProvider({
     } finally {
       setIsLoading(false);
     }
-  }, [dreamRepository, logger, userId]);
+  }, [dreamRepository, isMockMode, logger, userId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -123,7 +124,7 @@ export function DreamsProvider({
       try {
         const loaded = await dreamRepository.fetchDreams(userId);
         if (!cancelled) {
-          setDreams(loaded);
+          setDreams(loaded.length === 0 && isMockMode ? createDemoDreams() : loaded);
           setErrorMessage(null);
         }
       } catch (error) {
@@ -141,14 +142,14 @@ export function DreamsProvider({
     return () => {
       cancelled = true;
     };
-  }, [dreamRepository, logger, userId]);
+  }, [dreamRepository, isMockMode, logger, userId]);
 
   const createDream = useCallback(
     async (input: CreateDreamInput): Promise<Dream> => {
       const nextId = isCloudSession ? generateUuid() : generateDreamId();
       const newDream = buildNewDream(input, userId, new Date().toISOString(), nextId);
       const saved = await dreamRepository.saveDream(newDream);
-      setDreams((prev) => [saved, ...prev]);
+      setDreams((prev) => [saved, ...prev.filter((dream) => !dream.id.startsWith('demo-'))]);
       setErrorMessage(null);
       return saved;
     },
@@ -165,6 +166,10 @@ export function DreamsProvider({
         content: input.content,
         mood: input.mood,
       });
+      if (existing.id.startsWith('demo-')) {
+        setDreams((prev) => prev.map((d) => (d.id === existing.id ? updated : d)));
+        return updated;
+      }
       const saved = await dreamRepository.saveDream(updated);
       setDreams((prev) => prev.map((d) => (d.id === saved.id ? saved : d)));
       setErrorMessage(null);
@@ -175,7 +180,9 @@ export function DreamsProvider({
 
   const deleteDream = useCallback(
     async (id: string): Promise<void> => {
-      await dreamRepository.deleteDream(id);
+      if (!id.startsWith('demo-')) {
+        await dreamRepository.deleteDream(id);
+      }
       setDreams((prev) => prev.filter((d) => d.id !== id));
       setErrorMessage(null);
     },
@@ -188,7 +195,9 @@ export function DreamsProvider({
         dreams.find((d) => d.id === dreamId) ??
         (await dreamRepository.fetchDream(dreamId));
       const nextValue = !target.isFavorite;
-      await dreamRepository.setFavorite(dreamId, target.userId, nextValue);
+      if (!dreamId.startsWith('demo-')) {
+        await dreamRepository.setFavorite(dreamId, target.userId, nextValue);
+      }
       setDreams((prev) =>
         prev.map((d) => (d.id === dreamId ? { ...d, isFavorite: nextValue } : d)),
       );

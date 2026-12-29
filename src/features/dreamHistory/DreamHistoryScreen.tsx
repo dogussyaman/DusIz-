@@ -7,6 +7,7 @@ import {
   Image,
   Platform,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -51,6 +52,16 @@ export function DreamHistoryScreen(): React.JSX.Element {
   const { dreams, isLoading, errorMessage, refreshDreams, toggleFavorite } = useDreams();
   const [selectedRange, setSelectedRange] = useState<DreamStatsRange>('week');
   const [searchText, setSearchText] = useState('');
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const isDemoPreview = dreams.some((dream) => dream.id.startsWith('demo-'));
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    try {
+      await refreshDreams();
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   const ranges: { key: DreamStatsRange; label: string }[] = [
     { key: 'week', label: t('history.rangeWeek') },
@@ -102,6 +113,15 @@ export function DreamHistoryScreen(): React.JSX.Element {
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={() => void handleRefresh()}
+            tintColor={theme.colors.primaryAccent}
+            colors={[theme.colors.primaryAccent]}
+            progressBackgroundColor={theme.colors.elevatedSurface}
+          />
+        }
         contentContainerStyle={[
           styles.content,
           {
@@ -138,8 +158,17 @@ export function DreamHistoryScreen(): React.JSX.Element {
           />
         </View>
 
+        {isDemoPreview ? (
+          <View style={[styles.previewNotice, { backgroundColor: theme.colors.softLavenderSurface }]}>
+            <Ionicons name="sparkles-outline" size={14} color={theme.colors.primaryAccent} />
+            <Text style={[TypographyTokens.caption, { color: theme.colors.secondaryText }]}>
+              {t('history.previewTag')} · {t('history.previewNotice')}
+            </Text>
+          </View>
+        ) : null}
+
         <PrimaryButton
-          title={t('history.newDream')}
+          title={t('history.newDream')
           icon="add-outline"
           onPress={() => router.push('/entry')}
         />
@@ -159,7 +188,7 @@ export function DreamHistoryScreen(): React.JSX.Element {
           />
         ) : null}
 
-        {isLoading ? (
+        {isLoading && dreams.length === 0 ? (
           <LoadingView />
         ) : errorMessage ? (
           <GlassCard>
@@ -443,6 +472,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: SpacingTokens.xs,
     marginBottom: SpacingTokens.xxs,
+  },
+  previewNotice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.xs,
+    paddingHorizontal: SpacingTokens.sm,
+    paddingVertical: SpacingTokens.xs,
+    borderRadius: RadiusTokens.pill,
+    alignSelf: 'flex-start',
   },
   headerRow: {
     flexDirection: 'row',

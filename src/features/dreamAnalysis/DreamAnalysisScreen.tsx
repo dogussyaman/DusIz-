@@ -52,11 +52,11 @@ export function DreamAnalysisScreen(): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ dreamId?: string }>();
   const dreamId = typeof params.dreamId === 'string' ? params.dreamId : undefined;
-  const isPreviewMode = dreamId === 'preview';
-
   const { dreamAnalysisRepository, dreamAnalysisService } = useDependencies();
   const { getDreamById, toggleFavorite, deleteDream } = useDreams();
-  const dream = !isPreviewMode && dreamId ? getDreamById(dreamId) : undefined;
+  const foundDream = dreamId ? getDreamById(dreamId) : undefined;
+  const isPreviewMode = dreamId === 'preview' || Boolean(foundDream?.id.startsWith('demo-'));
+  const dream = !isPreviewMode ? foundDream : undefined;
   const currentDreamId = dream?.id;
   const [analysisState, setAnalysisState] = useState<{
     dreamId: string | null;
