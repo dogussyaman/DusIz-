@@ -368,7 +368,12 @@
     "environmentLabel": "Ortam",
     "backendStatusLabel": "Backend Durumu",
     "backendConfigured": "Yapılandırıldı",
-    "backendMock": "Mock / Yapılandırılmadı"
+    "backendMock": "Mock / Yapılandırılmadı",
+    "themeLabel": "Görünüm",
+    "themeSubtitle": "Uygulama temasını seç",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu"
   },
   "legal": {
     "screenTitle": "KVKK & Gizlilik",

@@ -18,7 +18,7 @@ import {
   OpacityTokens,
   SpacingTokens,
 } from '@/core/designSystem/spacing/spacingTokens';
-import { useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
+import { useAppTheme, useThemePreference, type ThemeMode } from '@/core/designSystem/theme/ThemeProvider';
 import { TypographyTokens } from '@/core/designSystem/typography/typographyTokens';
 import { useDependencies } from '@/di/DependencyProvider';
 import { useDreams } from '@/features/dreams/DreamsContext';
@@ -140,6 +140,7 @@ export function SettingsScreen(): React.JSX.Element {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const { isSupabaseReady } = useDependencies();
+  const { themeMode, setThemeMode } = useThemePreference();
   const { dreams, deleteDream, refreshDreams } = useDreams();
 
   const deleteAllDreams = async () => {
@@ -219,6 +220,61 @@ export function SettingsScreen(): React.JSX.Element {
           </Text>
           <CustomCard padding={0}>
             <View style={styles.cardList}>
+              <View style={styles.themePreference}>
+                <View style={styles.themePreferenceHeading}>
+                  <Text style={[TypographyTokens.callout, { color: theme.colors.primaryText }]}>
+                    {t('settings.themeLabel')}
+                  </Text>
+                  <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
+                    {t('settings.themeSubtitle')}
+                  </Text>
+                </View>
+                <View style={styles.themeChoices}>
+                  {([
+                    { mode: 'system', label: t('settings.themeSystem'), icon: 'phone-portrait-outline' },
+                    { mode: 'light', label: t('settings.themeLight'), icon: 'sunny-outline' },
+                    { mode: 'dark', label: t('settings.themeDark'), icon: 'moon-outline' },
+                  ] as const).map((choice) => {
+                    const selected = themeMode === choice.mode;
+                    return (
+                      <Pressable
+                        key={choice.mode}
+                        accessibilityRole="radio"
+                        accessibilityState={{ selected }}
+                        onPress={() => void setThemeMode(choice.mode as ThemeMode)}
+                        style={({ pressed }) => [
+                          styles.themeChoice,
+                          {
+                            backgroundColor: selected
+                              ? theme.colors.softLavenderSurface
+                              : theme.colors.elevatedSurface,
+                            borderColor: selected
+                              ? theme.colors.primaryAccent
+                              : theme.colors.subtleBorder,
+                            opacity: pressed ? 0.72 : 1,
+                          },
+                        ]}
+                      >
+                        <Ionicons
+                          name={choice.icon}
+                          size={18}
+                          color={selected ? theme.colors.primaryText : theme.colors.secondaryText}
+                        />
+                        <Text
+                          numberOfLines={1}
+                          style={[
+                            TypographyTokens.caption,
+                            { color: selected ? theme.colors.primaryText : theme.colors.secondaryText },
+                          ]}
+                        >
+                          {choice.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+              <InsetDivider />
               <StatusRow
                 icon="notifications-outline"
                 title={t('settings.reminderTitle')}
@@ -361,6 +417,28 @@ const styles = StyleSheet.create({
   },
   cardList: {
     paddingHorizontal: SpacingTokens.md,
+  },
+  themePreference: {
+    paddingVertical: SpacingTokens.md,
+    gap: SpacingTokens.sm,
+  },
+  themePreferenceHeading: {
+    gap: 3,
+  },
+  themeChoices: {
+    flexDirection: 'row',
+    gap: SpacingTokens.xs,
+  },
+  themeChoice: {
+    flex: 1,
+    minHeight: 62,
+    borderWidth: 1,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    paddingHorizontal: 4,
+    paddingVertical: SpacingTokens.xs,
   },
   actionRow: {
     flexDirection: 'row',

@@ -3,6 +3,7 @@ import {
   darkTheme,
   lightTheme,
   resolveTheme,
+  resolveThemeMode,
 } from '@/core/designSystem/theme/ThemeProvider';
 
 describe('Automatic system theme resolution (T-1)', () => {
@@ -27,6 +28,7 @@ describe('Automatic system theme resolution (T-1)', () => {
     expect(auraLightColors.primaryBackground).toBe('#F6F4FC');
     expect(auraLightColors.secondaryText).toBe('#645F85');
     expect(auraLightColors.primaryAccent).toBe('#8F7CE8');
+    expect(auraLightColors.onAccent).toBe('#171625');
     expect(auraLightColors.subtleBorder).toBe('#E7E2F2');
 
     expect(darkColors.primaryBackground).toBe('#171625');
@@ -41,5 +43,19 @@ describe('Automatic system theme resolution (T-1)', () => {
     // Contrast safety checks: light text on dark pill, dark text on bright dark-mode accent
     expect(darkColors.onDarkPill).toBe('#F5F2FF');
     expect(darkColors.onAccent).toBe('#171625');
+  });
+});
+
+
+describe('Manual theme preference (T-2)', () => {
+  it('uses the selected Light or Dark theme regardless of system appearance', () => {
+    expect(resolveThemeMode('light', 'dark')).toBe(lightTheme);
+    expect(resolveThemeMode('dark', 'light')).toBe(darkTheme);
+  });
+
+  it('follows the device appearance when System is selected', () => {
+    expect(resolveThemeMode('system', 'dark')).toBe(darkTheme);
+    expect(resolveThemeMode('system', 'light')).toBe(lightTheme);
+    expect(resolveThemeMode('system', null)).toBe(lightTheme);
   });
 });
