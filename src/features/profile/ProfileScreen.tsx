@@ -22,8 +22,8 @@ import { TypographyTokens } from '@/core/designSystem/typography/typographyToken
 import { useDependencies } from '@/di/DependencyProvider';
 import { useAuth } from '@/features/authentication/AuthContext';
 import { useDreams } from '@/features/dreams/DreamsContext';
-import { ProfilePrototypeCard } from '@/features/prototypes/ProfilePrototypeCard';
 import { PersonalDreamProfileCard } from './PersonalDreamProfileCard';
+import { DreamPatternInsightsCard } from './DreamPatternInsightsCard';
 
 interface MenuRowProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -320,7 +320,7 @@ export function ProfileScreen(): React.JSX.Element {
 
         <PersonalDreamProfileCard />
 
-        <ProfilePrototypeCard />
+        <DreamPatternInsightsCard />
 
         {__DEV__ && isMockMode ? (
           <View style={styles.groupBlock}>
