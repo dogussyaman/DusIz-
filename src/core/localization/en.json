@@ -368,7 +368,12 @@
     "environmentLabel": "Environment",
     "backendStatusLabel": "Backend Status",
     "backendConfigured": "Configured",
-    "backendMock": "Mock / Not Configured"
+    "backendMock": "Mock / Not Configured",
+    "themeLabel": "Appearance",
+    "themeSubtitle": "Choose your app theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
   },
   "legal": {
     "screenTitle": "KVKK & Privacy",
