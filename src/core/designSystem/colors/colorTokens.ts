@@ -52,7 +52,7 @@ export const auraLightColors: ThemeColors = {
   primaryText: '#2D2A4A',
   secondaryText: '#645F85',
   mutedText: '#8F8AA8',
-  onAccent: '#FFFFFF',
+  onAccent: '#171625',
   darkPill: '#36335A',
   onDarkPill: '#FFFFFF',
   softLavenderSurface: 'rgba(143, 124, 232, 0.14)',

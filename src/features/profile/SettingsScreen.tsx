@@ -258,13 +258,13 @@ export function SettingsScreen(): React.JSX.Element {
                         <Ionicons
                           name={choice.icon}
                           size={18}
-                          color={selected ? theme.colors.primaryAccent : theme.colors.secondaryText}
+                          color={selected ? theme.colors.primaryText : theme.colors.secondaryText}
                         />
                         <Text
                           numberOfLines={1}
                           style={[
                             TypographyTokens.caption,
-                            { color: selected ? theme.colors.primaryAccent : theme.colors.secondaryText },
+                            { color: selected ? theme.colors.primaryText : theme.colors.secondaryText },
                           ]}
                         >
                           {choice.label}

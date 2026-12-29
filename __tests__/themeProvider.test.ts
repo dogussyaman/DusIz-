@@ -28,6 +28,7 @@ describe('Automatic system theme resolution (T-1)', () => {
     expect(auraLightColors.primaryBackground).toBe('#F6F4FC');
     expect(auraLightColors.secondaryText).toBe('#645F85');
     expect(auraLightColors.primaryAccent).toBe('#8F7CE8');
+    expect(auraLightColors.onAccent).toBe('#171625');
     expect(auraLightColors.subtleBorder).toBe('#E7E2F2');
 
     expect(darkColors.primaryBackground).toBe('#171625');
