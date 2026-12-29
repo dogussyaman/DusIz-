@@ -2,7 +2,8 @@ import { auraLightColors, darkColors } from '@/core/designSystem/colors/colorTok
 import {
   darkTheme,
   lightTheme,
-  resolveTheme,\n  resolveThemeMode,
+  resolveTheme,
+  resolveThemeMode,
 } from '@/core/designSystem/theme/ThemeProvider';
 
 describe('Automatic system theme resolution (T-1)', () => {
