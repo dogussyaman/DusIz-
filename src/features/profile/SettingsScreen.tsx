@@ -137,7 +137,7 @@ function InsetDivider(): React.JSX.Element {
 export function SettingsScreen(): React.JSX.Element {
   const theme = useAppTheme();
   const router = useRouter();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { isSupabaseReady } = useDependencies();
   const { themeMode, setThemeMode } = useThemePreference();
@@ -177,7 +177,7 @@ export function SettingsScreen(): React.JSX.Element {
     );
   };
 
-  const activeLanguageLabel = i18n.language.startsWith('tr') ? 'Türkçe' : 'English';
+  const activeLanguageLabel = 'Türkçe';
 
   return (
     <ScreenBackground>
@@ -284,7 +284,7 @@ export function SettingsScreen(): React.JSX.Element {
               <InsetDivider />
               <InfoRow
                 title={t('settings.languageLabel')}
-                value={`${activeLanguageLabel} · ${t('settings.deviceLanguage')}`}
+                value={activeLanguageLabel}
               />
               <InsetDivider />
               <View style={styles.statusRow}>

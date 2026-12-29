@@ -36,6 +36,7 @@ import { formatMediumDate } from '@/core/utilities/dateFormatting';
 import type { Dream } from '@/domain/models';
 import { useDreams } from '@/features/dreams/DreamsContext';
 import { VoiceRecordButton } from '@/features/dreamEntry/VoiceRecordButton';
+import { HistoryPrototypeInsights } from '@/features/prototypes/HistoryPrototypeInsights';
 import {
   calculateMoodBalance,
   classifyMoodPolarity,
@@ -454,6 +455,8 @@ export function DreamHistoryScreen(): React.JSX.Element {
             </View>
           </>
         )}
+
+        <HistoryPrototypeInsights />
       </ScrollView>
     </View>
   );

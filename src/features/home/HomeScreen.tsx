@@ -37,6 +37,7 @@ import { useDependencies } from '@/di/DependencyProvider';
 import { VoiceRecordButton } from '@/features/dreamEntry/VoiceRecordButton';
 import { useDreams } from '@/features/dreams/DreamsContext';
 import { classifyMoodPolarity } from '@/features/dreamHistory/dreamStats';
+import { HomePrototypeSections } from '@/features/prototypes/HomePrototypeSections';
 import { SpinningHeroGlobe, type GlobeSpinDirection } from './SpinningHeroGlobe';
 
 // Measured exact circle bounds of the orb inside dream-orb-hero.jpg (864x1152, dead-center 509px).
@@ -492,6 +493,8 @@ export function HomeScreen(): React.JSX.Element {
               </View>
             </GlassCard>
           </Pressable>
+
+          <HomePrototypeSections />
 
           <Text
             style={[

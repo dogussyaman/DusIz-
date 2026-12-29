@@ -1,4 +1,4 @@
-import '@/core/localization/i18n';
+import i18n from '@/core/localization/i18n';
 import {
   DarkTheme,
   DefaultTheme,
@@ -9,7 +9,7 @@ import {
 } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { I18nextProvider, useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LaunchSplashOverlay } from '@/core/designSystem/components';
@@ -143,19 +143,21 @@ function RootNavigator(): React.JSX.Element {
 
 export default function RootLayout(): React.JSX.Element {
   return (
-    <SafeAreaProvider>
-      <ThemeProvider>
-        <DependencyProvider>
-          <AuthProvider>
-            <DreamsProvider>
-              <DreamDraftProvider>
-                <RootNavigator />
-              </DreamDraftProvider>
-            </DreamsProvider>
-          </AuthProvider>
-        </DependencyProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <I18nextProvider i18n={i18n}>
+      <SafeAreaProvider>
+        <ThemeProvider>
+          <DependencyProvider>
+            <AuthProvider>
+              <DreamsProvider>
+                <DreamDraftProvider>
+                  <RootNavigator />
+                </DreamDraftProvider>
+              </DreamsProvider>
+            </AuthProvider>
+          </DependencyProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </I18nextProvider>
   );
 }
 

@@ -14,6 +14,7 @@ import {
 import {
   ComponentMetrics,
   OpacityTokens,
+  RadiusTokens,
   SpacingTokens,
 } from '@/core/designSystem/spacing/spacingTokens';
 import { useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
@@ -21,6 +22,7 @@ import { TypographyTokens } from '@/core/designSystem/typography/typographyToken
 import { useDependencies } from '@/di/DependencyProvider';
 import { useAuth } from '@/features/authentication/AuthContext';
 import { useDreams } from '@/features/dreams/DreamsContext';
+import { ProfilePrototypeCard } from '@/features/prototypes/ProfilePrototypeCard';
 
 interface MenuRowProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -314,6 +316,8 @@ export function ProfileScreen(): React.JSX.Element {
             </View>
           </CustomCard>
         </View>
+
+        <ProfilePrototypeCard />
 
         {__DEV__ && isMockMode ? (
           <View style={styles.groupBlock}>

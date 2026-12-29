@@ -1,24 +1,38 @@
-import en from '@/core/localization/en.json';
+import i18n, { APP_LANGUAGE, APP_LOCALE_TAG, getActiveLocaleTag } from '@/core/localization/i18n';
 import tr from '@/core/localization/tr.json';
 
-function flattenKeys(obj: Record<string, unknown>, prefix = ''): string[] {
-  const keys: string[] = [];
+function collectLeafEntries(
+  obj: Record<string, unknown>,
+  prefix = '',
+): Array<[string, unknown]> {
+  const entries: Array<[string, unknown]> = [];
   for (const [key, value] of Object.entries(obj)) {
     const fullKey = prefix ? `${prefix}.${key}` : key;
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-      keys.push(...flattenKeys(value as Record<string, unknown>, fullKey));
+      entries.push(...collectLeafEntries(value as Record<string, unknown>, fullKey));
     } else {
-      keys.push(fullKey);
+      entries.push([fullKey, value]);
     }
   }
-  return keys.sort();
+  return entries;
 }
 
-describe('Localization completeness', () => {
-  it('has identical translation keys in Turkish and English', () => {
-    const trKeys = flattenKeys(tr);
-    const enKeys = flattenKeys(en);
-    expect(enKeys).toEqual(trKeys);
-    expect(trKeys.length).toBeGreaterThanOrEqual(60);
+describe('Turkish-only localization', () => {
+  it('configures i18n strictly for Turkish (tr / tr-TR)', () => {
+    expect(APP_LANGUAGE).toBe('tr');
+    expect(APP_LOCALE_TAG).toBe('tr-TR');
+    expect(i18n.language).toBe('tr');
+    expect(getActiveLocaleTag()).toBe('tr-TR');
+    expect(Object.keys(i18n.options.resources ?? {})).toEqual(['tr']);
+  });
+
+  it('contains non-empty Turkish translation strings', () => {
+    const entries = collectLeafEntries(tr);
+    expect(entries.length).toBeGreaterThanOrEqual(60);
+    for (const [key, value] of entries) {
+      expect(typeof value).toBe('string');
+      expect((value as string).trim().length).toBeGreaterThan(0);
+      expect(key.length).toBeGreaterThan(0);
+    }
   });
 });

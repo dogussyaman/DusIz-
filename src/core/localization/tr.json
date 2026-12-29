@@ -306,6 +306,75 @@
     "partLabel": "Bölüm {{current}} / {{total}}",
     "errorGeneric": "Seslendirme hazırlanamadı. Lütfen tekrar dene."
   },
+  "prototype": {
+    "badge": "Önizleme",
+    "days": {
+      "mon": "Pzt",
+      "tue": "Sal",
+      "wed": "Çar",
+      "thu": "Per",
+      "fri": "Cum",
+      "sat": "Cmt",
+      "sun": "Paz"
+    },
+    "home": {
+      "sectionTitle": "Yakında · Yeni Deneyimler",
+      "streakTitle": "Haftalık Rüya Ritmi",
+      "streakSubtitle": "En sık hissedilen duygu: Huzurlu (örnek veri)",
+      "streakCount": "5 gün seri",
+      "reminderLabel": "Sabah Hatırlatıcısı · 07:30",
+      "reminderOn": "Önizleme açık — uyandığında rüyanı not et",
+      "reminderOff": "Önizleme kapalı",
+      "dailySymbolEyebrow": "Günün Sembolü",
+      "dailySymbolTitle": "Su ve Deniz",
+      "dailySymbolBody": "Duygusal derinlik, değişime açıklık ve zihinsel arınma hissiyle sık ilişkilendirilir.",
+      "audioReadyChip": "Sesli özet · Örnek",
+      "openInExplore": "Keşfet'te incele",
+      "weeklySummaryTitle": "Haftalık Yapay Zekâ Özeti",
+      "weeklySummaryBody": "Son 7 günde kaydettiğin 3 rüyada “uçmak” ve “geniş alan” temaları öne çıktı.",
+      "weeklySummaryAction": "Örnek analiz görünümünü aç →"
+    },
+    "history": {
+      "title": "Örüntüler & Trendler",
+      "subtitle": "Gerçek kayıtların arttıkça otomatik hesaplanacak",
+      "recurringLabel": "Tekrarlayan Semboller (Örnek)",
+      "rhythmLabel": "7 Günlük Duygu Ritmi (Örnek)",
+      "note": "Bu kart yalnızca gelecek arayüzü göstermek için örnek veri içerir.",
+      "symbols": {
+        "water": "Su",
+        "sky": "Gökyüzü",
+        "house": "Eski Ev",
+        "birds": "Kuşlar"
+      }
+    },
+    "explore": {
+      "title": "Öne Çıkan Koleksiyonlar",
+      "itemCount": "{{count}} rehber · Örnek",
+      "collections": {
+        "lucid": {
+          "title": "Berrak Rüya Başlangıç",
+          "preview": "Rüya farkındalığı günlüğü, gerçeklik kontrolleri ve düzenli uyku notları için adım adım rehber."
+        },
+        "nightmares": {
+          "title": "Kâbusları Anlamak",
+          "preview": "Tekrarlayan huzursuz rüyaları sakin bir dille kaydetme ve duygu düzenleme pratikleri."
+        },
+        "sleepHygiene": {
+          "title": "Uyku Hijyeni 101",
+          "preview": "Akşam rutini, ışık maruziyeti ve REM uykusunu destekleyen bilimsel öneriler."
+        }
+      }
+    },
+    "profile": {
+      "title": "Kullanım & Tercihler",
+      "analysisQuota": "Aylık AI Analizi (Örnek)",
+      "ttsQuota": "Seslendirme Karakteri (Örnek)",
+      "morningReminder": "Sabah Hatırlatıcısı · 07:30",
+      "openAnalysisPreview": "Analiz Şablonu",
+      "openOrbPreview": "Dinleme Orb",
+      "openOnboarding": "Karşılama Ekranı"
+    }
+  },
   "dictionary": {
     "title": "Rüya Sözlüğü",
     "placeholderMessage": "Sembol arama ve kategori filtreleme özellikleri sonraki aşamada eklenecektir."
@@ -346,8 +415,8 @@
     "reminderSubtitle": "Bildirim planlaması henüz kullanılamıyor",
     "reminderPlaceholderMessage": "Günlük rüya hatırlatıcısı bildirim servisi bir sonraki aşamada bağlanacaktır.",
     "languageLabel": "Uygulama Dili",
-    "deviceLanguage": "Cihaz dili",
-    "languageNotice": "Dil seçimi şu an cihaz ayarlarını otomatik olarak takip eder (Türkçe / English).",
+    "deviceLanguage": "Türkçe",
+    "languageNotice": "Uygulama yalnızca Türkçe olarak sunulmaktadır.",
     "storageLabel": "Kayıt Konumu",
     "storageLocal": "Yalnızca bu cihazda (Yerel SQLite)",
     "storageCloud": "Güvenli bulut eşitlemesi aktif",

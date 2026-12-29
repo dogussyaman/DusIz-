@@ -1,36 +1,40 @@
-import * as Localization from 'expo-localization';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from './en.json';
 import tr from './tr.json';
 
-function detectInitialLanguage(): 'tr' | 'en' {
-  const locales = Localization.getLocales?.() ?? [];
-  const primaryCode = locales[0]?.languageCode?.toLowerCase();
-  if (primaryCode === 'en') {
-    return 'en';
-  }
-  return 'tr';
-}
+export const APP_LANGUAGE = 'tr' as const;
+export const APP_LOCALE_TAG = 'tr-TR' as const;
+export const DEFAULT_NAMESPACE = 'translation' as const;
 
 export function getActiveLocaleTag(): string {
-  const locales = Localization.getLocales?.() ?? [];
-  return locales[0]?.languageTag ?? i18n.language ?? 'tr-TR';
+  return APP_LOCALE_TAG;
+}
+
+function ensureTurkishBundle(): void {
+  // Always keep the in-memory bundle in sync across Fast Refresh / hot reloads.
+  i18n.addResourceBundle(APP_LANGUAGE, DEFAULT_NAMESPACE, tr, true, true);
+  if (i18n.language !== APP_LANGUAGE) {
+    void i18n.changeLanguage(APP_LANGUAGE);
+  }
 }
 
 if (!i18n.isInitialized) {
   // eslint-disable-next-line import/no-named-as-default-member
   void i18n.use(initReactI18next).init({
     resources: {
-      tr: { translation: tr },
-      en: { translation: en },
+      [APP_LANGUAGE]: { [DEFAULT_NAMESPACE]: tr },
     },
-    lng: detectInitialLanguage(),
-    fallbackLng: 'tr',
+    lng: APP_LANGUAGE,
+    fallbackLng: APP_LANGUAGE,
+    supportedLngs: [APP_LANGUAGE],
+    defaultNS: DEFAULT_NAMESPACE,
+    returnEmptyString: false,
     interpolation: {
       escapeValue: false,
     },
   });
+} else {
+  ensureTurkishBundle();
 }
 
 export default i18n;

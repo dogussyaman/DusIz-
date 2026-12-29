@@ -31,6 +31,7 @@ import { TypographyTokens } from '@/core/designSystem/typography/typographyToken
 import { DREAM_SYMBOLS } from '@/data/content/dreamSymbols';
 import { SLEEP_SCIENCE_ARTICLES } from '@/data/content/sleepScienceArticles';
 import type { ExploreCategoryFilter } from '@/domain/models/contentModels';
+import { ExploreCollectionsPrototype } from '@/features/prototypes/ExploreCollectionsPrototype';
 import {
   buildExploreCatalog,
   filterExploreCatalog,
@@ -233,6 +234,8 @@ export function DreamDictionaryScreen({
           })}
         </View>
       )}
+
+      <ExploreCollectionsPrototype />
 
       {footerSlot ?? null}
     </View>
