@@ -168,7 +168,7 @@ export function DreamHistoryScreen(): React.JSX.Element {
         ) : null}
 
         <PrimaryButton
-          title={t('history.newDream')
+          title={t('history.newDream')}
           icon="add-outline"
           onPress={() => router.push('/entry')}
         />
