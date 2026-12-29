@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppConstants } from '@/core/constants/appConstants';
 import {
@@ -94,7 +94,17 @@ export function ProfileScreen(): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const { isMockMode } = useDependencies();
   const { user, isAuthenticated, signOut } = useAuth();
-  const { dreams } = useDreams();
+  const { dreams, refreshDreams } = useDreams();
+  const [isRefreshing, setIsRefreshing] = React.useState(false);
+  const isDemoPreview = dreams.some((dream) => dream.id.startsWith('demo-'));
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    try {
+      await refreshDreams();
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   const favoriteCount = useMemo(
     () => dreams.filter((dream) => dream.isFavorite).length,
@@ -106,6 +116,15 @@ export function ProfileScreen(): React.JSX.Element {
       <ScrollView
         contentInsetAdjustmentBehavior="never"
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={() => void handleRefresh()}
+            tintColor={theme.colors.primaryAccent}
+            colors={[theme.colors.primaryAccent]}
+            progressBackgroundColor={theme.colors.elevatedSurface}
+          />
+        }
         contentContainerStyle={[
           styles.content,
           {
@@ -215,6 +234,15 @@ export function ProfileScreen(): React.JSX.Element {
             </View>
           </View>
         </View>
+
+        {isDemoPreview ? (
+          <View style={[styles.previewNotice, { backgroundColor: theme.colors.softLavenderSurface }]}>
+            <Ionicons name="sparkles-outline" size={14} color={theme.colors.primaryAccent} />
+            <Text style={[TypographyTokens.caption, { color: theme.colors.secondaryText }]}>
+              {t('history.previewTag')} · {t('history.previewNotice')}
+            </Text>
+          </View>
+        ) : null}
 
         <View style={styles.groupBlock}>
           <Text
@@ -355,6 +383,15 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: SpacingTokens.md,
     gap: SpacingTokens.xl,
+  },
+  previewNotice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.xs,
+    paddingHorizontal: SpacingTokens.sm,
+    paddingVertical: SpacingTokens.xs,
+    borderRadius: RadiusTokens.pill,
+    alignSelf: 'flex-start',
   },
   screenHeader: {
     gap: SpacingTokens.xs,

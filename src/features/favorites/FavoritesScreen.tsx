@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DreamAssets } from '@/core/designSystem/assets';
 import {
@@ -26,7 +26,17 @@ export function FavoritesScreen(): React.JSX.Element {
   const router = useRouter();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { dreams, isLoading, toggleFavorite } = useDreams();
+  const { dreams, isLoading, refreshDreams, toggleFavorite } = useDreams();
+  const [isRefreshing, setIsRefreshing] = React.useState(false);
+  const isDemoPreview = dreams.some((dream) => dream.id.startsWith('demo-'));
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    try {
+      await refreshDreams();
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   const favorites = useMemo(() => dreams.filter((d) => d.isFavorite), [dreams]);
 
@@ -34,6 +44,15 @@ export function FavoritesScreen(): React.JSX.Element {
     <ScreenBackground>
       <ScrollView
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={() => void handleRefresh()}
+            tintColor={theme.colors.primaryAccent}
+            colors={[theme.colors.primaryAccent]}
+            progressBackgroundColor={theme.colors.elevatedSurface}
+          />
+        }
         contentContainerStyle={[
           styles.content,
           { paddingBottom: insets.bottom + SpacingTokens.xl },
@@ -56,7 +75,16 @@ export function FavoritesScreen(): React.JSX.Element {
           ) : null}
         </View>
 
-        {isLoading ? (
+        {isDemoPreview ? (
+          <View style={[styles.previewNotice, { backgroundColor: theme.colors.softLavenderSurface }]}>
+            <Ionicons name="sparkles-outline" size={14} color={theme.colors.primaryAccent} />
+            <Text style={[TypographyTokens.caption, { color: theme.colors.secondaryText }]}>
+              {t('history.previewTag')} · {t('history.previewNotice')}
+            </Text>
+          </View>
+        ) : null}
+
+        {isLoading && dreams.length === 0 ? (
           <LoadingView />
         ) : favorites.length === 0 ? (
           <GlassCard>
@@ -145,6 +173,15 @@ const styles = StyleSheet.create({
   banner: {
     width: '100%',
     height: 190,
+  },
+  previewNotice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.xs,
+    paddingHorizontal: SpacingTokens.sm,
+    paddingVertical: SpacingTokens.xs,
+    borderRadius: RadiusTokens.pill,
+    alignSelf: 'flex-start',
   },
   list: {
     gap: SpacingTokens.sm,
