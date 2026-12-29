@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,13 +27,13 @@ import { useDreams } from '@/features/dreams/DreamsContext';
 import { useDreamDraft } from './DreamDraftContext';
 import { validateDreamDraft, type DreamValidationError } from './dreamValidation';
 
-const MOOD_OPTIONS: DreamMood[] = [
-  'calm',
-  'curious',
-  'joyful',
-  'mysterious',
-  'reflective',
-  'anxious',
+const MOOD_OPTIONS: { key: DreamMood; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { key: 'calm', icon: 'leaf-outline' },
+  { key: 'curious', icon: 'telescope-outline' },
+  { key: 'joyful', icon: 'sunny-outline' },
+  { key: 'mysterious', icon: 'moon-outline' },
+  { key: 'reflective', icon: 'water-outline' },
+  { key: 'anxious', icon: 'thunderstorm-outline' },
 ];
 
 const DREAM_TEMPLATES: { key: string; mood: DreamMood }[] = [
@@ -193,11 +194,12 @@ export function DreamEntryScreen(): React.JSX.Element {
                       applyTemplate();
                     }
                   }}
-                  style={[
+                  style={({ pressed }) => [
                     styles.moodChip,
                     {
                       backgroundColor: theme.colors.softLavenderSurface,
                       borderColor: theme.colors.subtleBorder,
+                      opacity: pressed ? 0.72 : 1,
                     },
                   ]}
                 >
@@ -221,7 +223,7 @@ export function DreamEntryScreen(): React.JSX.Element {
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.moodRow}
           >
-            {MOOD_OPTIONS.map((mood) => {
+            {MOOD_OPTIONS.map(({ key: mood, icon }) => {
               const selected = activeDraft.mood === mood;
               return (
                 <Pressable
@@ -229,8 +231,9 @@ export function DreamEntryScreen(): React.JSX.Element {
                   onPress={() => updateDraft((prev) => ({ ...prev, mood }))}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
-                  style={[
+                  style={({ pressed }) => [
                     styles.moodChip,
+                    styles.moodChipRow,
                     {
                       backgroundColor: selected
                         ? theme.colors.darkPill
@@ -238,9 +241,17 @@ export function DreamEntryScreen(): React.JSX.Element {
                       borderColor: selected
                         ? theme.colors.darkPill
                         : theme.colors.subtleBorder,
+                      opacity: pressed ? 0.76 : 1,
                     },
                   ]}
                 >
+                  <Ionicons
+                    name={icon}
+                    size={14}
+                    color={
+                      selected ? theme.colors.onDarkPill : theme.colors.primaryAccent
+                    }
+                  />
                   <Text
                     style={[
                       TypographyTokens.caption,
@@ -271,6 +282,7 @@ export function DreamEntryScreen(): React.JSX.Element {
               label={t('dreamEntry.draftContentLabel')}
               placeholder={t('dreamEntry.draftContentPlaceholder')}
               value={activeDraft.content}
+              maxLength={5000}
               onChangeText={(content) => updateDraft((prev) => ({ ...prev, content }))}
             />
           </View>
@@ -291,7 +303,7 @@ export function DreamEntryScreen(): React.JSX.Element {
             isLoading={isSaving}
             onPress={() => void handleSave()}
           />
-          {!isEditing ? (
+          {__DEV__ && !isEditing ? (
             <SecondaryButton
               title={t('dreamEntry.openAnalysisSkeleton')}
               icon="document-text-outline"
@@ -326,6 +338,11 @@ const styles = StyleSheet.create({
     paddingVertical: SpacingTokens.xs,
     borderRadius: RadiusTokens.pill,
     borderWidth: ComponentMetrics.borderWidth,
+  },
+  moodChipRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   form: {
     gap: SpacingTokens.md,

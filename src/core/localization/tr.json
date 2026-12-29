@@ -10,6 +10,9 @@
   "disclaimer": {
     "symbolicInterpretation": "Bu yorum sembolik ve öznel bir bakış açısı sunar; kesin gerçek, kehanet, tıbbi veya psikolojik teşhis niteliği taşımaz."
   },
+  "splash": {
+    "tagline": "Zihninin gece izlerine hoş geldin"
+  },
   "common": {
     "developmentPlaceholder": "Rüyalarını sakin bir alanda kaydet, sembolleri keşfet.",
     "mockModeNotice": "Geliştirme Modu — Backend bağlı değil",
@@ -81,7 +84,7 @@
   "auth": {
     "serviceName": "Kimlik Doğrulama (Supabase Auth)",
     "title": "Giriş / Kayıt",
-    "subtitle": "Supabase Auth bağlantısı sonraki aşamada eklenecektir.",
+    "subtitle": "Hesabına giriş yaparak rüyalarını güvenle yedekle ve eşitle.",
     "emailLabel": "E-posta",
     "emailPlaceholder": "ornek@eposta.com",
     "passwordLabel": "Şifre",
@@ -92,10 +95,13 @@
     "subtitle": "Zihninin gece izlerini sakin bir alanda kaydet.",
     "heroTitle": "Bu gece ne gördün?",
     "goToDreamEntry": "Rüyamı Yaz",
-    "quickAccess": "Keşfet",
+    "quickAccess": "Hızlı Erişim",
+    "latestDreamLabel": "Son Rüyan",
+    "exploreCount": "{{count}} içerik",
+    "interpretationsSubtitle": "Klasik tabir arşivi",
     "previewTag": "Tasarım önizlemesi",
     "soonTag": "Yakında",
-    "favoritesSubtitle": "Sakladığın rüyalar ve özel anlar burada görünecek.",
+    "favoritesSubtitle": "Favori rüyaların ve öne çıkan anların.",
     "openSubscription": "Premium Üyelik İskeleti"
   },
   "dreamEntry": {
@@ -142,7 +148,7 @@
         "content": "Uzun bir koridorda hızlıca ilerliyordum; arkamdan gelen sesler beni tedirgin etti ama çıkışa ulaştım."
       }
     },
-    "voiceButtonLabel": "Rüyamı anlat (ses kaydı yakında)",
+    "voiceButtonLabel": "Rüyanı sesli anlat",
     "voiceComingSoonTitle": "Sesle Rüya Anlatma",
     "voiceComingSoonMessage": "Ses kaydedip otomatik yazıya dökme özelliği bir sonraki geliştirme aşamasında eklenecektir. Şimdilik rüyanı yazarak kaydedebilirsin."
   },
@@ -237,7 +243,20 @@
     "viewFavorites": "Favoriler İskeletini Gör"
   },
   "explore": {
+    "title": "Keşfet",
+    "heroSubtitle": "Uyku bilimi rehberi ve Türkçe rüya sembolleri",
     "subtitle": "Rüya sembollerini ve anlamlarını keşfet",
+    "searchPlaceholder": "Konu veya sembol ara (ör. REM, su, yılan)...",
+    "clearSearch": "Aramayı temizle",
+    "filterAll": "Tümü",
+    "filterScience": "Uyku Bilimi",
+    "filterSymbol": "Rüya Sembolleri",
+    "showingCount": "{{count}} içerik gösteriliyor",
+    "emptyTitle": "Sonuç bulunamadı",
+    "emptyMessage": "Farklı bir anahtar kelime veya kategori deneyebilirsin.",
+    "clearFilters": "Filtreleri Temizle",
+    "kindScience": "Uyku Bilimi",
+    "kindSymbol": "Rüya Sembolü",
     "interpretationsTitle": "Klasik Rüya Tabirleri",
     "interpretationsSummary": "Geleneksel yorumlarda bir kelime ara"
   },
@@ -271,6 +290,21 @@
     "notFoundTitle": "Tabir bulunamadı",
     "notFoundMessage": "Bu kayıt artık mevcut olmayabilir.",
     "disclaimer": "Bu içerikler geleneksel ve öznel yorumlardır; bilimsel bilgi, kesin öngörü veya tıbbi/psikolojik tavsiye değildir."
+  },
+  "tts": {
+    "title": "Sesli Dinle",
+    "listen": "Dinle",
+    "preparing": "Ses hazırlanıyor...",
+    "playing": "Oynatılıyor",
+    "paused": "Duraklatıldı",
+    "pause": "Duraklat",
+    "resume": "Devam et",
+    "replay": "Tekrar dinle",
+    "cachedBadge": "Hazır",
+    "prevPart": "Önceki bölüm",
+    "nextPart": "Sonraki bölüm",
+    "partLabel": "Bölüm {{current}} / {{total}}",
+    "errorGeneric": "Seslendirme hazırlanamadı. Lütfen tekrar dene."
   },
   "dictionary": {
     "title": "Rüya Sözlüğü",

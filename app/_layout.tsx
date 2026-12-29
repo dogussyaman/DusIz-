@@ -8,13 +8,14 @@ import {
   type Theme as NavigationTheme,
 } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { LaunchSplashOverlay } from '@/core/designSystem/components';
 import { ThemeProvider, useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
 import { TypographyTokens } from '@/core/designSystem/typography/typographyTokens';
-import { DependencyProvider } from '@/di/DependencyProvider';
+import { DependencyProvider, useDependencies } from '@/di/DependencyProvider';
 import { AuthProvider } from '@/features/authentication/AuthContext';
 import { DreamDraftProvider } from '@/features/dreamEntry/DreamDraftContext';
 import { DreamsProvider } from '@/features/dreams/DreamsContext';
@@ -35,6 +36,12 @@ function CloseHeaderButton(): React.JSX.Element {
 function RootNavigator(): React.JSX.Element {
   const { t } = useTranslation();
   const theme = useAppTheme();
+  const { environment } = useDependencies();
+  const [showSplash, setShowSplash] = useState(true);
+
+  const handleSplashFinish = useCallback(() => {
+    setShowSplash(false);
+  }, []);
 
   const navigationTheme: NavigationTheme = useMemo(() => {
     const base = theme.isDark ? DarkTheme : DefaultTheme;
@@ -122,6 +129,13 @@ function RootNavigator(): React.JSX.Element {
             }}
           />
         </Stack>
+        {showSplash ? (
+          <LaunchSplashOverlay
+            brandName={environment.brandDisplayName}
+            tagline={t('splash.tagline')}
+            onFinish={handleSplashFinish}
+          />
+        ) : null}
       </View>
     </NavigationThemeProvider>
   );

@@ -19,11 +19,12 @@ import {
   GlassCard,
   ScreenBackground,
 } from '@/core/designSystem/components';
-import { ComponentMetrics, SpacingTokens } from '@/core/designSystem/spacing/spacingTokens';
+import { ComponentMetrics, RadiusTokens, SpacingTokens } from '@/core/designSystem/spacing/spacingTokens';
 import { useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
 import { TypographyTokens } from '@/core/designSystem/typography/typographyTokens';
 import { useDependencies } from '@/di/DependencyProvider';
 import type { DreamInterpretation } from '@/domain/models/dreamInterpretation';
+import { NarrationAudioPlayer } from '@/features/tts/NarrationAudioPlayer';
 import { formatInterpretationParagraphs } from './interpretationFormatting';
 
 const BASE_READING_FONT_SIZE = 17;
@@ -124,7 +125,7 @@ export function DreamInterpretationDetailScreen(): React.JSX.Element {
     <ScreenBackground>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator
         contentContainerStyle={[
           styles.content,
           { paddingBottom: insets.bottom + SpacingTokens.xl },
@@ -173,7 +174,12 @@ export function DreamInterpretationDetailScreen(): React.JSX.Element {
                 <Text style={[TypographyTokens.title2, { color: theme.colors.primaryText }]}>
                   {interpretation.question}
                 </Text>
-                <View style={styles.readingToolbar}>
+                <View
+                  style={[
+                    styles.readingToolbar,
+                    { borderColor: theme.colors.subtleBorder },
+                  ]}
+                >
                   <Text
                     style={[
                       TypographyTokens.caption,
@@ -243,26 +249,42 @@ export function DreamInterpretationDetailScreen(): React.JSX.Element {
                     </Pressable>
                   </View>
                 </View>
-                <View style={styles.paragraphs}>
-                  {paragraphs.map((paragraph, index) => (
-                    <Text
-                      key={`${index}-${paragraph.slice(0, 20)}`}
-                      style={[
-                        TypographyTokens.body,
-                        styles.paragraph,
-                        {
-                          color: theme.colors.primaryText,
-                          fontSize: readingFontSize,
-                          lineHeight: Math.round(readingFontSize * 1.7),
-                        },
-                      ]}
-                    >
-                      {paragraph}
-                    </Text>
-                  ))}
-                </View>
               </View>
             </GlassCard>
+
+            <NarrationAudioPlayer
+              sourceType="dream_interpretation"
+              sourceId={interpretation.id}
+            />
+
+            <View
+              style={[
+                styles.readingSurface,
+                {
+                  backgroundColor: theme.colors.cardBackground,
+                  borderColor: theme.colors.glassBorder,
+                },
+              ]}
+            >
+              <View style={styles.paragraphs}>
+                {paragraphs.map((paragraph, index) => (
+                  <Text
+                    key={`${index}-${paragraph.slice(0, 20)}`}
+                    style={[
+                      TypographyTokens.body,
+                      styles.paragraph,
+                      {
+                        color: theme.colors.primaryText,
+                        fontSize: readingFontSize,
+                        lineHeight: Math.round(readingFontSize * 1.7),
+                      },
+                    ]}
+                  >
+                    {paragraph}
+                  </Text>
+                ))}
+              </View>
+            </View>
 
             <GlassCard>
               <View style={styles.sourceCard}>
@@ -335,12 +357,17 @@ const styles = StyleSheet.create({
     paddingVertical: SpacingTokens.xs,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(128, 128, 128, 0.22)',
   },
   fontControls: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: SpacingTokens.sm,
+  },
+  readingSurface: {
+    width: '100%',
+    borderRadius: RadiusTokens.xl,
+    borderWidth: ComponentMetrics.borderWidth,
+    padding: SpacingTokens.lg,
   },
   paragraphs: {
     gap: SpacingTokens.md,

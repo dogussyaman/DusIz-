@@ -10,7 +10,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,6 +18,7 @@ import {
   EmptyStateView,
   ErrorStateView,
   GlassCard,
+  GlassSearchBar,
   GlassSegmentedTabs,
   IconButton,
   LoadingView,
@@ -106,7 +106,7 @@ export function DreamHistoryScreen(): React.JSX.Element {
           styles.content,
           {
             paddingTop: Platform.OS === 'ios' ? SpacingTokens.sm : insets.top + SpacingTokens.sm,
-            paddingBottom: SpacingTokens.xl,
+            paddingBottom: Platform.OS === 'ios' ? insets.bottom + 88 : SpacingTokens.xl,
           },
         ]}
       >
@@ -151,43 +151,12 @@ export function DreamHistoryScreen(): React.JSX.Element {
         />
 
         {dreams.length > 0 ? (
-          <View
-            style={[
-              styles.searchBox,
-              {
-                backgroundColor: theme.colors.cardBackground,
-                borderColor: theme.colors.subtleBorder,
-              },
-            ]}
-          >
-            <Ionicons
-              name="search-outline"
-              size={ComponentMetrics.iconSizeMedium}
-              color={theme.colors.mutedText}
-            />
-            <TextInput
-              value={searchText}
-              onChangeText={setSearchText}
-              placeholder={t('history.searchPlaceholder')}
-              placeholderTextColor={theme.colors.mutedText}
-              returnKeyType="search"
-              style={[styles.searchInput, { color: theme.colors.primaryText }]}
-            />
-            {searchText.length > 0 ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('common.clearSearch')}
-                onPress={() => setSearchText('')}
-                hitSlop={8}
-              >
-                <Ionicons
-                  name="close-circle"
-                  size={ComponentMetrics.iconSizeMedium}
-                  color={theme.colors.mutedText}
-                />
-              </Pressable>
-            ) : null}
-          </View>
+          <GlassSearchBar
+            value={searchText}
+            onChangeText={setSearchText}
+            placeholder={t('history.searchPlaceholder')}
+            clearLabel={t('common.clearSearch')}
+          />
         ) : null}
 
         {isLoading ? (
@@ -479,20 +448,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  searchBox: {
-    minHeight: 48,
-    borderRadius: RadiusTokens.pill,
-    borderWidth: ComponentMetrics.borderWidth,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SpacingTokens.sm,
-    paddingHorizontal: SpacingTokens.md,
-  },
-  searchInput: {
-    flex: 1,
-    minHeight: 46,
-    ...TypographyTokens.subheadline,
   },
   balanceCard: {
     gap: SpacingTokens.md,

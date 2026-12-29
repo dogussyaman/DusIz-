@@ -12,6 +12,7 @@ export interface CustomTextEditorProps {
   label: string;
   placeholder: string;
   value: string;
+  maxLength?: number;
   onChangeText: (text: string) => void;
 }
 
@@ -19,19 +20,38 @@ export function CustomTextEditor({
   label,
   placeholder,
   value,
+  maxLength,
   onChangeText,
 }: CustomTextEditorProps): React.JSX.Element {
   const theme = useAppTheme();
   return (
     <View style={styles.container}>
-      <Text style={[TypographyTokens.caption, { color: theme.colors.secondaryText }]}>
-        {label}
-      </Text>
+      <View style={styles.labelRow}>
+        <Text style={[TypographyTokens.caption, { color: theme.colors.secondaryText }]}>
+          {label}
+        </Text>
+        {typeof maxLength === 'number' ? (
+          <Text
+            style={[
+              TypographyTokens.badge,
+              {
+                color:
+                  value.length >= maxLength
+                    ? theme.colors.error
+                    : theme.colors.mutedText,
+              },
+            ]}
+          >
+            {value.length} / {maxLength}
+          </Text>
+        ) : null}
+      </View>
       <TextInput
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor={theme.colors.mutedText}
+        maxLength={maxLength}
         multiline
         textAlignVertical="top"
         keyboardAppearance={theme.isDark ? 'dark' : 'light'}
@@ -52,6 +72,12 @@ export function CustomTextEditor({
 const styles = StyleSheet.create({
   container: {
     width: '100%',
+    gap: SpacingTokens.xs,
+  },
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     gap: SpacingTokens.xs,
   },
   editor: {

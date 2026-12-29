@@ -10,6 +10,9 @@
   "disclaimer": {
     "symbolicInterpretation": "This interpretation offers a symbolic and subjective perspective; it is not factual truth, prophecy, or medical/psychological diagnosis."
   },
+  "splash": {
+    "tagline": "Welcome to the quiet traces of your night"
+  },
   "common": {
     "developmentPlaceholder": "Capture your dreams in a calm space and explore symbols.",
     "mockModeNotice": "Development Mode — Backend not connected",
@@ -81,7 +84,7 @@
   "auth": {
     "serviceName": "Authentication (Supabase Auth)",
     "title": "Sign In / Sign Up",
-    "subtitle": "Supabase Auth integration will be added in an upcoming phase.",
+    "subtitle": "Sign in to safely back up and sync your dreams.",
     "emailLabel": "Email",
     "emailPlaceholder": "name@example.com",
     "passwordLabel": "Password",
@@ -92,10 +95,13 @@
     "subtitle": "Capture the quiet traces of your mind at night.",
     "heroTitle": "What did you dream tonight?",
     "goToDreamEntry": "Write My Dream",
-    "quickAccess": "Explore",
+    "quickAccess": "Quick Access",
+    "latestDreamLabel": "Latest Dream",
+    "exploreCount": "{{count}} items",
+    "interpretationsSubtitle": "Classic archive",
     "previewTag": "Design preview",
     "soonTag": "Coming soon",
-    "favoritesSubtitle": "Your saved dreams and meaningful moments will appear here.",
+    "favoritesSubtitle": "Your bookmarked dreams and highlights.",
     "openSubscription": "Premium Membership Skeleton"
   },
   "dreamEntry": {
@@ -142,7 +148,7 @@
         "content": "I was hurrying down a long hallway; the sounds behind me felt unsettling, yet I reached the exit."
       }
     },
-    "voiceButtonLabel": "Speak my dream (voice recording coming soon)",
+    "voiceButtonLabel": "Record your dream by voice",
     "voiceComingSoonTitle": "Voice Dream Recording",
     "voiceComingSoonMessage": "Voice recording and transcription will be added in an upcoming phase. For now, you can save your dream by writing it."
   },
@@ -237,7 +243,20 @@
     "viewFavorites": "View Favorites Skeleton"
   },
   "explore": {
+    "title": "Explore",
+    "heroSubtitle": "Sleep science guide and dream symbols",
     "subtitle": "Explore dream symbols and meanings",
+    "searchPlaceholder": "Search topic or symbol (e.g. REM, water, snake)...",
+    "clearSearch": "Clear search",
+    "filterAll": "All",
+    "filterScience": "Sleep Science",
+    "filterSymbol": "Dream Symbols",
+    "showingCount": "Showing {{count}} items",
+    "emptyTitle": "No results found",
+    "emptyMessage": "Try a different keyword or category.",
+    "clearFilters": "Clear Filters",
+    "kindScience": "Sleep Science",
+    "kindSymbol": "Dream Symbol",
     "interpretationsTitle": "Traditional Dream Interpretations",
     "interpretationsSummary": "Search a word in traditional interpretations"
   },
@@ -271,6 +290,21 @@
     "notFoundTitle": "Interpretation not found",
     "notFoundMessage": "This entry may no longer be available.",
     "disclaimer": "These are traditional and subjective interpretations, not scientific information, certain predictions, or medical/psychological advice."
+  },
+  "tts": {
+    "title": "Listen",
+    "listen": "Play",
+    "preparing": "Preparing audio...",
+    "playing": "Playing",
+    "paused": "Paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "replay": "Replay",
+    "cachedBadge": "Cached",
+    "prevPart": "Previous part",
+    "nextPart": "Next part",
+    "partLabel": "Part {{current}} / {{total}}",
+    "errorGeneric": "Could not prepare narration. Please try again."
   },
   "dictionary": {
     "title": "Dream Dictionary",

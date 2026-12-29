@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Image,
@@ -29,8 +29,13 @@ import {
 } from '@/core/designSystem/spacing/spacingTokens';
 import { useAppTheme } from '@/core/designSystem/theme/ThemeProvider';
 import { TypographyTokens } from '@/core/designSystem/typography/typographyTokens';
+import { formatMediumDate } from '@/core/utilities/dateFormatting';
+import { DREAM_SYMBOLS } from '@/data/content/dreamSymbols';
+import { SLEEP_SCIENCE_ARTICLES } from '@/data/content/sleepScienceArticles';
 import { useDependencies } from '@/di/DependencyProvider';
 import { VoiceRecordButton } from '@/features/dreamEntry/VoiceRecordButton';
+import { useDreams } from '@/features/dreams/DreamsContext';
+import { classifyMoodPolarity } from '@/features/dreamHistory/dreamStats';
 import { SpinningHeroGlobe, type GlobeSpinDirection } from './SpinningHeroGlobe';
 
 // Measured exact circle bounds of the orb inside dream-orb-hero.jpg (864x1152, dead-center 509px).
@@ -47,9 +52,27 @@ export function HomeScreen(): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { environment, isMockMode } = useDependencies();
+  const { dreams } = useDreams();
 
   const [spinMode, setSpinMode] = useState<SpinTestMode>('off');
   const isSpinActive = spinMode !== 'off';
+
+  const latestDream = useMemo(() => {
+    if (dreams.length === 0) return null;
+    return [...dreams].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))[0];
+  }, [dreams]);
+  const favoriteCount = useMemo(
+    () => dreams.filter((dream) => dream.isFavorite).length,
+    [dreams],
+  );
+  const exploreTotalCount = SLEEP_SCIENCE_ARTICLES.length + DREAM_SYMBOLS.length;
+  const latestMoodPolarity = latestDream ? classifyMoodPolarity(latestDream.mood) : null;
+  const latestMoodColor =
+    latestMoodPolarity === 'positive'
+      ? theme.colors.success
+      : latestMoodPolarity === 'negative'
+        ? theme.colors.error
+        : theme.colors.goldAccent;
 
   const cycleSpinMode = () => {
     setSpinMode((prev) => (prev === 'off' ? 'right' : prev === 'right' ? 'left' : 'off'));
@@ -138,55 +161,57 @@ export function HomeScreen(): React.JSX.Element {
                 </Text>
               </View>
               <View style={styles.topBarActions}>
-                <Pressable
-                  onPress={cycleSpinMode}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: isSpinActive }}
-                  style={({ pressed }) => [
-                    styles.testButton,
-                    {
-                      backgroundColor: isSpinActive
-                        ? theme.colors.darkPill
-                        : theme.colors.glassOverlay,
-                      borderColor: isSpinActive
-                        ? theme.colors.primaryAccent
-                        : theme.colors.subtleBorder,
-                      opacity: pressed ? 0.72 : 1,
-                    },
-                  ]}
-                >
-                  <Ionicons
-                    name={
-                      spinMode === 'right'
-                        ? 'arrow-forward-circle-outline'
-                        : spinMode === 'left'
-                          ? 'arrow-back-circle-outline'
-                          : 'globe-outline'
-                    }
-                    size={15}
-                    color={
-                      isSpinActive
-                        ? theme.colors.onDarkPill
-                        : theme.colors.primaryAccent
-                    }
-                  />
-                  <Text
-                    style={[
-                      TypographyTokens.caption,
+                {__DEV__ ? (
+                  <Pressable
+                    onPress={cycleSpinMode}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSpinActive }}
+                    style={({ pressed }) => [
+                      styles.testButton,
                       {
-                        color: isSpinActive
-                          ? theme.colors.onDarkPill
-                          : theme.colors.primaryText,
+                        backgroundColor: isSpinActive
+                          ? theme.colors.darkPill
+                          : theme.colors.glassOverlay,
+                        borderColor: isSpinActive
+                          ? theme.colors.primaryAccent
+                          : theme.colors.subtleBorder,
+                        opacity: pressed ? 0.72 : 1,
                       },
                     ]}
                   >
-                    {spinMode === 'right'
-                      ? 'Test • Sağa'
-                      : spinMode === 'left'
-                        ? 'Test • Sola'
-                        : 'Test'}
-                  </Text>
-                </Pressable>
+                    <Ionicons
+                      name={
+                        spinMode === 'right'
+                          ? 'arrow-forward-circle-outline'
+                          : spinMode === 'left'
+                            ? 'arrow-back-circle-outline'
+                            : 'globe-outline'
+                      }
+                      size={15}
+                      color={
+                        isSpinActive
+                          ? theme.colors.onDarkPill
+                          : theme.colors.primaryAccent
+                      }
+                    />
+                    <Text
+                      style={[
+                        TypographyTokens.caption,
+                        {
+                          color: isSpinActive
+                            ? theme.colors.onDarkPill
+                            : theme.colors.primaryText,
+                        },
+                      ]}
+                    >
+                      {spinMode === 'right'
+                        ? 'Test • Sağa'
+                        : spinMode === 'left'
+                          ? 'Test • Sola'
+                          : 'Test'}
+                    </Text>
+                  </Pressable>
+                ) : null}
                 <IconButton
                   icon="settings-outline"
                   accessibilityLabel={t('settings.title')}
@@ -252,14 +277,73 @@ export function HomeScreen(): React.JSX.Element {
         </View>
 
         <View style={styles.lowerSection}>
+          {latestDream ? (
+            <Pressable
+              onPress={() =>
+                router.push({
+                  pathname: '/analysis/[dreamId]',
+                  params: { dreamId: latestDream.id },
+                })
+              }
+              accessibilityRole="button"
+              style={({ pressed }) => ({ opacity: pressed ? 0.84 : 1 })}
+            >
+              <GlassCard padding={SpacingTokens.md}>
+                <View style={styles.latestRow}>
+                  <View
+                    style={[
+                      styles.latestMoodDot,
+                      { backgroundColor: latestMoodColor },
+                    ]}
+                  />
+                  <View style={styles.latestCopy}>
+                    <Text
+                      style={[
+                        TypographyTokens.badge,
+                        { color: theme.colors.primaryAccent },
+                      ]}
+                    >
+                      {t('home.latestDreamLabel')} ·{' '}
+                      {formatMediumDate(new Date(latestDream.createdAt))}
+                    </Text>
+                    <Text
+                      numberOfLines={1}
+                      style={[
+                        TypographyTokens.headline,
+                        { color: theme.colors.primaryText },
+                      ]}
+                    >
+                      {latestDream.title}
+                    </Text>
+                    {latestDream.mood ? (
+                      <Text
+                        numberOfLines={1}
+                        style={[
+                          TypographyTokens.caption,
+                          { color: theme.colors.secondaryText },
+                        ]}
+                      >
+                        {t(`mood.${latestDream.mood}`)}
+                      </Text>
+                    ) : null}
+                  </View>
+                  <Ionicons
+                    name="chevron-forward"
+                    size={ComponentMetrics.iconSizeSmall}
+                    color={theme.colors.mutedText}
+                  />
+                </View>
+              </GlassCard>
+            </Pressable>
+          ) : null}
+
           <SectionHeader title={t('home.quickAccess')} />
 
           <View style={styles.cardGrid}>
             <Pressable
-              onPress={() =>
-                router.push({ pathname: '/analysis/[dreamId]', params: { dreamId: 'preview' } })
-              }
-              style={styles.gridHalf}
+              onPress={() => router.push('/explore/interpretations/search')}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.gridHalf, { opacity: pressed ? 0.84 : 1 }]}
             >
               <GlassCard padding={0}>
                 <View style={styles.featureCard}>
@@ -281,21 +365,27 @@ export function HomeScreen(): React.JSX.Element {
                   </View>
                   <View style={styles.featureText}>
                     <Text
+                      numberOfLines={1}
                       style={[TypographyTokens.caption, { color: theme.colors.primaryText }]}
                     >
-                      {t('analysis.navTitle')}
+                      {t('interpretations.title')}
                     </Text>
                     <Text
+                      numberOfLines={1}
                       style={[TypographyTokens.badge, { color: theme.colors.mutedText }]}
                     >
-                      {t('home.previewTag')}
+                      {t('home.interpretationsSubtitle')}
                     </Text>
                   </View>
                 </View>
               </GlassCard>
             </Pressable>
 
-            <Pressable onPress={() => router.push('/explore')} style={styles.gridHalf}>
+            <Pressable
+              onPress={() => router.push('/explore')}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.gridHalf, { opacity: pressed ? 0.84 : 1 }]}
+            >
               <GlassCard padding={0}>
                 <View style={styles.featureCard}>
                   <View style={styles.thumbWrap}>
@@ -316,14 +406,16 @@ export function HomeScreen(): React.JSX.Element {
                   </View>
                   <View style={styles.featureText}>
                     <Text
+                      numberOfLines={1}
                       style={[TypographyTokens.caption, { color: theme.colors.primaryText }]}
                     >
                       {t('tab.explore')}
                     </Text>
                     <Text
+                      numberOfLines={1}
                       style={[TypographyTokens.badge, { color: theme.colors.mutedText }]}
                     >
-                      23 Türkçe içerik
+                      {t('home.exploreCount', { count: exploreTotalCount })}
                     </Text>
                   </View>
                 </View>
@@ -331,7 +423,11 @@ export function HomeScreen(): React.JSX.Element {
             </Pressable>
           </View>
 
-          <Pressable onPress={() => router.push('/favorites')}>
+          <Pressable
+            onPress={() => router.push('/favorites')}
+            accessibilityRole="button"
+            style={({ pressed }) => ({ opacity: pressed ? 0.84 : 1 })}
+          >
             <GlassCard padding={SpacingTokens.sm}>
               <View style={styles.wideRow}>
                 <Image
@@ -351,6 +447,23 @@ export function HomeScreen(): React.JSX.Element {
                     {t('home.favoritesSubtitle')}
                   </Text>
                 </View>
+                {favoriteCount > 0 ? (
+                  <View
+                    style={[
+                      styles.countBadge,
+                      { backgroundColor: theme.colors.softLavenderSurface },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        TypographyTokens.badge,
+                        { color: theme.colors.primaryAccent },
+                      ]}
+                    >
+                      {favoriteCount}
+                    </Text>
+                  </View>
+                ) : null}
                 <Ionicons
                   name="chevron-forward"
                   size={ComponentMetrics.iconSizeSmall}
@@ -499,5 +612,27 @@ const styles = StyleSheet.create({
   wideText: {
     flex: 1,
     gap: 2,
+  },
+  latestRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SpacingTokens.sm,
+  },
+  latestMoodDot: {
+    width: 10,
+    height: 10,
+    borderRadius: RadiusTokens.pill,
+  },
+  latestCopy: {
+    flex: 1,
+    gap: 2,
+  },
+  countBadge: {
+    minWidth: 26,
+    height: 24,
+    paddingHorizontal: SpacingTokens.xs,
+    borderRadius: RadiusTokens.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

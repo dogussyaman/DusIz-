@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { BlurView } from 'expo-blur';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +8,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +15,7 @@ import {
   EmptyStateView,
   ErrorStateView,
   GlassCard,
+  GlassSearchBar,
   ScreenBackground,
 } from '@/core/designSystem/components';
 import {
@@ -156,66 +155,14 @@ export function DreamInterpretationsScreen(): React.JSX.Element {
   };
 
   const searchBar = (
-    <View
-      style={[
-        styles.searchBox,
-        {
-          borderColor: theme.colors.glassBorder,
-          shadowColor: theme.colors.shadowColor,
-        },
-      ]}
-    >
-      <BlurView
-        intensity={theme.isDark ? 34 : 42}
-        tint={theme.isDark ? 'dark' : 'light'}
-        style={StyleSheet.absoluteFill}
-      />
-      <View
-        pointerEvents="none"
-        style={[
-          StyleSheet.absoluteFill,
-          {
-            backgroundColor: theme.isDark
-              ? 'rgba(32, 30, 50, 0.56)'
-              : 'rgba(255, 255, 255, 0.62)',
-          },
-        ]}
-      />
-      <Ionicons
-        name="search-outline"
-        size={ComponentMetrics.iconSizeSmall}
-        color={theme.colors.secondaryText}
-      />
-      <TextInput
-        value={query}
-        onChangeText={setQuery}
-        placeholder={t('interpretations.searchPlaceholder')}
-        placeholderTextColor={theme.colors.mutedText}
-        returnKeyType="search"
-        autoCapitalize="none"
-        editable={isSupabaseReady}
-        maxLength={100}
-        style={[
-          TypographyTokens.subheadline,
-          styles.searchInput,
-          { color: theme.colors.primaryText },
-        ]}
-      />
-      {query.length > 0 ? (
-        <Pressable
-          onPress={() => setQuery('')}
-          accessibilityRole="button"
-          accessibilityLabel={t('interpretations.clearSearch')}
-          hitSlop={8}
-        >
-          <Ionicons
-            name="close-circle"
-            size={ComponentMetrics.iconSizeSmall}
-            color={theme.colors.mutedText}
-          />
-        </Pressable>
-      ) : null}
-    </View>
+    <GlassSearchBar
+      value={query}
+      onChangeText={setQuery}
+      placeholder={t('interpretations.searchPlaceholder')}
+      clearLabel={t('interpretations.clearSearch')}
+      editable={isSupabaseReady}
+      maxLength={100}
+    />
   );
 
   return (
@@ -418,24 +365,6 @@ const styles = StyleSheet.create({
   },
   intro: {
     gap: SpacingTokens.xs,
-  },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SpacingTokens.xs,
-    minHeight: ComponentMetrics.textFieldMinHeight,
-    borderRadius: RadiusTokens.pill,
-    borderWidth: ComponentMetrics.borderWidth,
-    paddingHorizontal: SpacingTokens.md,
-    overflow: 'hidden',
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
-  },
-  searchInput: {
-    flex: 1,
-    paddingVertical: SpacingTokens.xs,
   },
   prompt: {
     alignItems: 'center',

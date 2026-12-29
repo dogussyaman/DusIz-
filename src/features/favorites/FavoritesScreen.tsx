@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DreamAssets } from '@/core/designSystem/assets';
 import {
   EmptyStateView,
@@ -24,13 +25,20 @@ export function FavoritesScreen(): React.JSX.Element {
   const theme = useAppTheme();
   const router = useRouter();
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const { dreams, isLoading, toggleFavorite } = useDreams();
 
   const favorites = useMemo(() => dreams.filter((d) => d.isFavorite), [dreams]);
 
   return (
     <ScreenBackground>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[
+          styles.content,
+          { paddingBottom: insets.bottom + SpacingTokens.xl },
+        ]}
+      >
         <View style={styles.bannerWrap}>
           <Image
             source={DreamAssets.lighthouseSea}
@@ -71,6 +79,8 @@ export function FavoritesScreen(): React.JSX.Element {
                     params: { dreamId: dream.id },
                   })
                 }
+                accessibilityRole="button"
+                style={({ pressed }) => ({ opacity: pressed ? 0.84 : 1 })}
               >
                 <GlassCard padding={SpacingTokens.md}>
                   <View style={styles.row}>

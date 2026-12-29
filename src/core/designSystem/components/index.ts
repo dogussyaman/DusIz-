@@ -10,12 +10,17 @@ export { DreamOrb, type DreamOrbProps, type DreamOrbState } from './DreamOrb';
 export { EmptyStateView } from './EmptyStateView';
 export { ErrorStateView } from './ErrorStateView';
 export { GlassCard } from './GlassCard';
+export { GlassSearchBar, type GlassSearchBarProps } from './GlassSearchBar';
 export {
   GlassSegmentedTabs,
   type GlassSegmentedTabsProps,
   type GlassTabItem,
 } from './GlassSegmentedTabs';
 export { IconButton } from './IconButton';
+export {
+  LaunchSplashOverlay,
+  type LaunchSplashOverlayProps,
+} from './LaunchSplashOverlay';
 export { LoadingView } from './LoadingView';
 export { PrimaryButton } from './PrimaryButton';
 export { PremiumBadge } from './PremiumBadge';

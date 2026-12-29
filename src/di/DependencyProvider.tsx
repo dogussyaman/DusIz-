@@ -47,6 +47,11 @@ import {
   UnconfiguredSpeechToTextProvider,
 } from '../services/ai/speechToTextService';
 import {
+  SupabaseTextToSpeechProvider,
+  TextToSpeechService,
+  UnconfiguredTextToSpeechProvider,
+} from '../services/ai/textToSpeechService';
+import {
   NoOpAnalyticsService,
   type AnalyticsServiceProtocol,
 } from '../services/analytics/analyticsService';
@@ -88,6 +93,7 @@ export interface AppDependencies {
   storageService: StorageServiceProtocol;
   dreamAnalysisService: DreamAnalysisServiceProtocol;
   speechToTextService: SpeechToTextService;
+  textToSpeechService: TextToSpeechService;
   subscriptionService: SubscriptionServiceProtocol;
   entitlementService: EntitlementServiceProtocol;
   analyticsService: AnalyticsServiceProtocol;
@@ -143,6 +149,11 @@ export function createDependencies(
       ? new UnconfiguredSpeechToTextProvider()
       : new SupabaseSpeechToTextProvider(environment, supabaseProvider),
   );
+  const textToSpeechService = new TextToSpeechService(
+    mockMode
+      ? new UnconfiguredTextToSpeechProvider()
+      : new SupabaseTextToSpeechProvider(environment, supabaseProvider),
+  );
   const subscriptionService = new PlaceholderSubscriptionService();
   const entitlementService = new EntitlementService(subscriptionService);
 
@@ -166,6 +177,7 @@ export function createDependencies(
     storageService,
     dreamAnalysisService,
     speechToTextService,
+    textToSpeechService,
     subscriptionService,
     entitlementService,
     analyticsService: new NoOpAnalyticsService(),

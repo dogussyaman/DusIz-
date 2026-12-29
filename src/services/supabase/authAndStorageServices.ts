@@ -221,11 +221,7 @@ export class SupabaseAuthenticationService implements AuthenticationServiceProto
 
   async signInWithGoogle(): Promise<UserProfile> {
     const client = this.clientProvider.requireClient();
-    const rawRedirectTo = Linking.createURL('auth/callback');
-    const redirectTo = normalizeOAuthRedirectUrl(rawRedirectTo);
-    if (__DEV__) {
-      console.log('[GoogleOAuth] redirectTo =', { rawRedirectTo, redirectTo });
-    }
+    const redirectTo = normalizeOAuthRedirectUrl(Linking.createURL('auth/callback'));
     const { data, error } = await client.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -236,25 +232,10 @@ export class SupabaseAuthenticationService implements AuthenticationServiceProto
     });
 
     if (error || !data.url) {
-      if (__DEV__) {
-        console.log('[GoogleOAuth] init error =', error?.message ?? 'missing url');
-      }
       this.logger.warning('Supabase Google OAuth initialization failed.', 'Supabase');
       throw error
         ? mapSupabaseAuthError(error.message)
         : AppError.invalidInput('Google ile giriş başlatılamadı. Lütfen tekrar dene.');
-    }
-
-    if (__DEV__) {
-      try {
-        const authorizeUrl = new URL(data.url);
-        console.log(
-          '[GoogleOAuth] authorize redirect_to =',
-          authorizeUrl.searchParams.get('redirect_to'),
-        );
-      } catch {
-        console.log('[GoogleOAuth] authorize url parse failed');
-      }
     }
 
     let browserResult: WebBrowser.WebBrowserAuthSessionResult;
@@ -263,24 +244,6 @@ export class SupabaseAuthenticationService implements AuthenticationServiceProto
     } catch {
       this.logger.warning('Google OAuth browser session failed.', 'Supabase');
       throw AppError.networkUnavailable();
-    }
-
-    if (__DEV__) {
-      if (browserResult.type === 'success') {
-        const parsed = Linking.parse(browserResult.url);
-        console.log('[GoogleOAuth] callback =', {
-          type: browserResult.type,
-          scheme: parsed.scheme,
-          hostname: parsed.hostname,
-          path: parsed.path,
-          hasCode: Boolean(parsed.queryParams?.code),
-          error: parsed.queryParams?.error ?? null,
-          errorCode: parsed.queryParams?.error_code ?? null,
-          errorDescription: parsed.queryParams?.error_description ?? null,
-        });
-      } else {
-        console.log('[GoogleOAuth] browserResult =', browserResult.type);
-      }
     }
 
     if (browserResult.type !== 'success') {

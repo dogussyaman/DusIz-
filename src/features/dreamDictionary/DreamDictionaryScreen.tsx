@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
@@ -11,7 +10,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,6 +17,7 @@ import { DreamAssets } from '@/core/designSystem/assets';
 import {
   EmptyStateView,
   GlassCard,
+  GlassSearchBar,
   GlassSegmentedTabs,
   ScreenBackground,
 } from '@/core/designSystem/components';
@@ -45,12 +44,6 @@ export interface DreamDictionaryScreenProps {
   footerSlot?: React.ReactNode;
 }
 
-const CATEGORIES: { key: ExploreCategoryFilter; label: string }[] = [
-  { key: 'all', label: 'Tümü' },
-  { key: 'science', label: 'Uyku Bilimi' },
-  { key: 'symbol', label: 'Rüya Sembolleri' },
-];
-
 export function DreamDictionaryScreen({
   showTabHeader = false,
   footerSlot,
@@ -63,6 +56,15 @@ export function DreamDictionaryScreen({
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ExploreCategoryFilter>('all');
 
+  const categories: { key: ExploreCategoryFilter; label: string }[] = useMemo(
+    () => [
+      { key: 'all', label: t('explore.filterAll') },
+      { key: 'science', label: t('explore.filterScience') },
+      { key: 'symbol', label: t('explore.filterSymbol') },
+    ],
+    [t],
+  );
+
   const catalog = useMemo(
     () => buildExploreCatalog(SLEEP_SCIENCE_ARTICLES, DREAM_SYMBOLS),
     [],
@@ -74,64 +76,12 @@ export function DreamDictionaryScreen({
   );
 
   const searchBar = (
-    <View
-      style={[
-        styles.searchBox,
-        {
-          borderColor: theme.colors.glassBorder,
-          shadowColor: theme.colors.shadowColor,
-        },
-      ]}
-    >
-      <BlurView
-        intensity={theme.isDark ? 34 : 42}
-        tint={theme.isDark ? 'dark' : 'light'}
-        style={StyleSheet.absoluteFill}
-      />
-      <View
-        pointerEvents="none"
-        style={[
-          StyleSheet.absoluteFill,
-          {
-            backgroundColor: theme.isDark
-              ? 'rgba(32, 30, 50, 0.56)'
-              : 'rgba(255, 255, 255, 0.62)',
-          },
-        ]}
-      />
-      <Ionicons
-        name="search-outline"
-        size={ComponentMetrics.iconSizeSmall}
-        color={theme.colors.secondaryText}
-      />
-      <TextInput
-        value={query}
-        onChangeText={setQuery}
-        placeholder="Konu veya sembol ara (ör. REM, su, yılan)..."
-        placeholderTextColor={theme.colors.mutedText}
-        returnKeyType="search"
-        autoCapitalize="none"
-        style={[
-          TypographyTokens.subheadline,
-          styles.searchInput,
-          { color: theme.colors.primaryText },
-        ]}
-      />
-      {query.length > 0 ? (
-        <Pressable
-          onPress={() => setQuery('')}
-          accessibilityRole="button"
-          accessibilityLabel="Aramayı temizle"
-          hitSlop={8}
-        >
-          <Ionicons
-            name="close-circle"
-            size={ComponentMetrics.iconSizeSmall}
-            color={theme.colors.mutedText}
-          />
-        </Pressable>
-      ) : null}
-    </View>
+    <GlassSearchBar
+      value={query}
+      onChangeText={setQuery}
+      placeholder={t('explore.searchPlaceholder')}
+      clearLabel={t('explore.clearSearch')}
+    />
   );
 
   const catalogBody = (
@@ -185,23 +135,23 @@ export function DreamDictionaryScreen({
       </Pressable>
 
       <GlassSegmentedTabs
-        items={CATEGORIES}
+        items={categories}
         value={category}
         onChange={setCategory}
         distribution="proportional"
       />
 
       <Text style={[TypographyTokens.caption, { color: theme.colors.mutedText }]}>
-        {filteredItems.length} içerik gösteriliyor
+        {t('explore.showingCount', { count: filteredItems.length })}
       </Text>
 
       {filteredItems.length === 0 ? (
         <GlassCard>
           <EmptyStateView
             icon="search-outline"
-            title="Sonuç bulunamadı"
-            message="Farklı bir anahtar kelime veya kategori deneyebilirsin."
-            actionTitle="Filtreleri Temizle"
+            title={t('explore.emptyTitle')}
+            message={t('explore.emptyMessage')}
+            actionTitle={t('explore.clearFilters')}
             onActionPress={() => {
               setQuery('');
               setCategory('all');
@@ -242,7 +192,7 @@ export function DreamDictionaryScreen({
                             },
                           ]}
                         >
-                          {isScience ? 'Uyku Bilimi' : 'Rüya Sembolü'}
+                          {isScience ? t('explore.kindScience') : t('explore.kindSymbol')}
                         </Text>
                         <Text
                           style={[TypographyTokens.badge, { color: theme.colors.mutedText }]}
@@ -257,13 +207,11 @@ export function DreamDictionaryScreen({
                       </View>
 
                       <Text
-                        numberOfLines={1}
                         style={[TypographyTokens.headline, { color: theme.colors.primaryText }]}
                       >
                         {item.title}
                       </Text>
                       <Text
-                        numberOfLines={2}
                         style={[
                           TypographyTokens.footnote,
                           { color: theme.colors.secondaryText },
@@ -356,7 +304,7 @@ export function DreamDictionaryScreen({
                   { color: theme.colors.primaryText },
                 ]}
               >
-                Keşfet
+                {t('explore.title')}
               </Text>
               <Text
                 style={[
@@ -364,7 +312,7 @@ export function DreamDictionaryScreen({
                   { color: theme.isDark ? '#E2DCF5' : theme.colors.secondaryText },
                 ]}
               >
-                Uyku bilimi rehberi ve Türkçe rüya sembolleri
+                {t('explore.heroSubtitle')}
               </Text>
             </View>
           </View>
@@ -451,24 +399,6 @@ const styles = StyleSheet.create({
   bodySection: {
     paddingHorizontal: SpacingTokens.md,
     gap: SpacingTokens.md,
-  },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SpacingTokens.xs,
-    minHeight: ComponentMetrics.textFieldMinHeight,
-    borderRadius: RadiusTokens.pill,
-    borderWidth: ComponentMetrics.borderWidth,
-    paddingHorizontal: SpacingTokens.md,
-    overflow: 'hidden',
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
-  },
-  searchInput: {
-    flex: 1,
-    paddingVertical: SpacingTokens.xs,
   },
   list: {
     gap: SpacingTokens.sm,
