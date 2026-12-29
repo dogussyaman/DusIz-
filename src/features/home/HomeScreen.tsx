@@ -581,7 +581,7 @@ const styles = StyleSheet.create({
     borderWidth: ComponentMetrics.borderWidth,
   },
   orbSpacer: {
-    height: 255,
+    height: 205,
   },
   heroCopy: {
     gap: SpacingTokens.xs,
