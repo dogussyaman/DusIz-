@@ -409,7 +409,14 @@
     "zodiacSelectedHint": "Profiline eklendi · Cihazında saklanır",
     "zodiacNotSelected": "Burcunu seçerek kişisel profilini tamamlayabilirsin.",
     "zodiacDisclaimer": "Astrolojik içerikler eğlence ve kişisel düşünme amaçlıdır; rüya analizinin bilimsel girdisi değildir.",
-    "zodiacSigns": { "aries": "Koç", "taurus": "Boğa", "gemini": "İkizler", "cancer": "Yengeç", "leo": "Aslan", "virgo": "Başak", "libra": "Terazi", "scorpio": "Akrep", "sagittarius": "Yay", "capricorn": "Oğlak", "aquarius": "Kova", "pisces": "Balık" }
+    "zodiacSigns": { "aries": "Koç", "taurus": "Boğa", "gemini": "İkizler", "cancer": "Yengeç", "leo": "Aslan", "virgo": "Başak", "libra": "Terazi", "scorpio": "Akrep", "sagittarius": "Yay", "capricorn": "Oğlak", "aquarius": "Kova", "pisces": "Balık" },
+    "dreamPatternsTitle": "Rüya Örüntülerin",
+    "dreamPatternsCount": "{{count}} kayıt üzerinden",
+    "dreamPatternsEmpty": "Rüyalarını kaydettikçe tekrar eden sembol ve duygu temalarını burada görebileceksin.",
+    "dreamPatternsNoRepeat": "Henüz yeterli tekrar yok. Yeni rüyalar ekledikçe ortak semboller burada belirecek.",
+    "dreamPatternRepeat": "{{count}} rüyada",
+    "dreamPatternsMood": "En sık seçtiğin duygu: {{mood}} ({{count}} kayıt)",
+    "dreamPatternsDisclaimer": "Bu özet yalnızca yazdığın rüyalardaki kelime ve duygu etiketlerini sayar; psikolojik veya bilimsel çıkarım değildir."
   },
   "settings": {
     "title": "Ayarlar",
