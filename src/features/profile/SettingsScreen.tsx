@@ -418,6 +418,28 @@ const styles = StyleSheet.create({
   cardList: {
     paddingHorizontal: SpacingTokens.md,
   },
+  themePreference: {
+    paddingVertical: SpacingTokens.md,
+    gap: SpacingTokens.sm,
+  },
+  themePreferenceHeading: {
+    gap: 3,
+  },
+  themeChoices: {
+    flexDirection: 'row',
+    gap: SpacingTokens.xs,
+  },
+  themeChoice: {
+    flex: 1,
+    minHeight: 62,
+    borderWidth: 1,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    paddingHorizontal: 4,
+    paddingVertical: SpacingTokens.xs,
+  },
   actionRow: {
     flexDirection: 'row',
     alignItems: 'center',
